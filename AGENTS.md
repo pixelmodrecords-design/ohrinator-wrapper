@@ -406,6 +406,10 @@ what does not. Stick to that instead of trying it again:
      the gain notes in `catalog.py`/`catalog.json` and this file.
   4. Re-render the example songs, run all tests, and get the user's
      listening verdict before calling it done.
+- **Church Bells tuning:** `church_bells` is slightly out of tune
+  (user's verdict 2026-12-19: it always was a bit). Leave it as is
+  for now; do not retune the engine on your own. Use the bells
+  sparingly and do not build sustained harmony on them.
 - **Run-button playback confirmed** (device test 2026-12-19):
   `pydroid_play.py` via the Run button plays the proof song through
   pygame.mixer; first tone after about 8-10 seconds (render time on
