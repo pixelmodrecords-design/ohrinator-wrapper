@@ -480,11 +480,11 @@ def song_schema() -> dict:
                     "velocity": {"type": "number", "exclusiveMinimum": 0,
                                  "maximum": 1.5, "default": 1.0},
                     "open": {"type": "boolean",
-                             "description": "Only drum=hat"},
+                             "description": "Open hat voice (only drum=hat)"},
                     "ghost": {"type": "boolean",
-                              "description": "Only drum=snare"},
+                              "description": "Ghost snare articulation (only drum=snare)"},
                     "pitch": {"enum": ["high", "mid", "low"],
-                              "description": "Only drum=tom"},
+                              "description": "Tom voice high/mid/low (only drum=tom)"},
                 },
             },
             "sfx_event": {
@@ -541,7 +541,7 @@ def song_schema() -> dict:
                         ]}},
                     "pattern": {
                         "type": "object",
-                        "description": "Drum -> pattern string "
+                        "description": "Drum ID (all 8: kick, snare, rim, cowbell, clap, hat, tom, crash) -> pattern string "
                                        "(x=0.9, X=1.2, o=0.45, ./-=rest)",
                         "additionalProperties": {
                             "type": "string", "pattern": "^[xXo.\\-]+$"}},

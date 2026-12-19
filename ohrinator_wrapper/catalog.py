@@ -1,4 +1,5 @@
-"""Catalog of the one engine: 49 instruments, 8 drums, 6 styles, 14 SFX.
+"""Catalog of the one engine: 49 instruments, 11 drum voices
+(8 drum IDs), 6 styles, 14 SFX.
 
 The catalog is the machine-readable truth for agents: anything not
 listed here is rejected by validation (no silent engine fallbacks).
@@ -42,6 +43,22 @@ _ID_TO_CATEGORY = {
 
 DRUMS = ("kick", "snare", "rim", "cowbell", "clap", "hat", "tom", "crash")
 STYLES = tuple(audio_engine.STYLES)
+
+# 11 percussive voices per style behind the 8 drum IDs: hat and tom
+# carry variants (open hat, three tom tunings); the ghost snare is an
+# articulation on top. Pattern rows exist for all 8 IDs, variant
+# voices are individual events.
+DRUM_VOICES = {
+    "kick": ["kick"],
+    "snare": ["snare", "snare (ghost: true)"],
+    "rim": ["rim"],
+    "cowbell": ["cowbell"],
+    "clap": ["clap"],
+    "hat": ["hat closed", "hat open (open: true)"],
+    "tom": ["tom high (pitch: high)", "tom mid (pitch: mid)",
+            "tom low (pitch: low)"],
+    "crash": ["crash"],
+}
 
 # Optional drum parameters and for which drum the engine evaluates them.
 DRUM_OPTIONS = {
@@ -134,10 +151,15 @@ def build_catalog() -> dict:
         },
         "drums": [
             {"id": drum,
+             "voices": DRUM_VOICES[drum],
              "options": [opt for opt, spec in DRUM_OPTIONS.items()
                          if drum in spec["drums"]]}
             for drum in DRUMS
         ],
+        # The 11 voices; ghost snare is an articulation, not counted.
+        "drum_voices": [voice for drum in DRUMS
+                        for voice in DRUM_VOICES[drum]
+                        if not voice.startswith("snare (ghost")],
         "drum_styles": list(STYLES),
         "drum_velocity": {
             "type": "number", "min_exclusive": 0, "max": 1.5, "default": 1.0,
@@ -145,6 +167,12 @@ def build_catalog() -> dict:
         "drum_options": DRUM_OPTIONS,
         "sfx": sfx_catalog(),
         "notes": [
+            "11 percussive voices per style behind 8 drum IDs: kick, "
+            "snare, rim, cowbell, clap, hat closed, hat open "
+            "(open: true), tom high/mid/low (pitch), crash, plus "
+            "ghost snare (ghost: true) as articulation. Pattern rows "
+            "exist for all 8 IDs; variant voices are individual "
+            "events. Use the full kit, not just kick/snare/hat.",
             "Style 'ek001' has only kick, snare, closed hat, and cowbell; "
             "rim/clap/tom/crash and open hat are silent there (warning).",
             "'meow_additive' (Additive Meow) is deterministic "

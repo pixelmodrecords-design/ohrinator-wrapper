@@ -113,11 +113,11 @@
         },
         "open": {
           "type": "boolean",
-          "description": "Only drum=hat"
+          "description": "Open hat voice (only drum=hat)"
         },
         "ghost": {
           "type": "boolean",
-          "description": "Only drum=snare"
+          "description": "Ghost snare articulation (only drum=snare)"
         },
         "pitch": {
           "enum": [
@@ -125,7 +125,7 @@
             "mid",
             "low"
           ],
-          "description": "Only drum=tom"
+          "description": "Tom voice high/mid/low (only drum=tom)"
         }
       }
     },
@@ -258,7 +258,7 @@
         },
         "pattern": {
           "type": "object",
-          "description": "Drum -> pattern string (x=0.9, X=1.2, o=0.45, ./-=rest)",
+          "description": "Drum ID (all 8: kick, snare, rim, cowbell, clap, hat, tom, crash) -> pattern string (x=0.9, X=1.2, o=0.45, ./-=rest)",
           "additionalProperties": {
             "type": "string",
             "pattern": "^[xXo.\\-]+$"

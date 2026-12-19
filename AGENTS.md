@@ -21,7 +21,8 @@ division of labor:
 - **The user** listens to the result and gives feedback; you work
   it into the YAML.
 
-Inventory: **49 instruments, 8 drums in 6 styles, 14 SFX**. Among them
+Inventory: **49 instruments, 11 drum voices (8 drum IDs) in 6 styles,
+14 SFX**. Among them
 `meow_additive` (Additive Meow, the cat – a signature sound of the
 user, firmly in the system). All 14 SFX are game SFX – including `tone`
 and `bass_fart`, which were called from outside the MarbleTone module
@@ -189,9 +190,20 @@ tracks:
   default 4) and `repeat` (how often the pattern runs), **or**
   individual `events` with `beat`, `drum` and `velocity` (>0 up to 1.5,
   default 1.0). `style` is one of `pop`, `rock`, `jazz`,
-  `bossanova`, `techno`, `ek001` (default `pop`). Special fields:
-  `open` only on `hat`, `ghost` only on `snare`, `pitch`
-  (`high`/`mid`/`low`) only on `tom`.
+  `bossanova`, `techno`, `ek001` (default `pop`).
+  **The kit has 11 percussive voices per style**, addressed through
+  8 drum IDs: `kick`, `snare`, `rim`, `cowbell`, `clap`,
+  `hat` (closed, or open with `open: true`), `tom` (three tunings
+  via `pitch: high|mid|low`) and `crash` – plus the ghost snare
+  (`snare` with `ghost: true`) as an articulation. Pattern rows are
+  possible for all 8 IDs (kick, snare, rim, cowbell, clap, hat, tom,
+  crash); the variant voices (open hat, tom tunings, ghost snare)
+  are written as individual events. **Use the full kit**, genre
+  permitting – do not default to kick/snare/hat only; rim, cowbell
+  and clap are part of the groove (e.g. cowbell/clap in funk,
+  rim in bossa/jazz). Exception: style `ek001` has only 4 active
+  voices (kick, snare, closed hat, cowbell); everything else is
+  silent there and produces a warning.
 - **SFX events:** `beat`, `sfx` (ID from the catalog), optional
   `gain` (0–2) and **`pitch` in semitones, -24 to +24** (decimal
   values too), relative to the in-game sound: `pitch: 0` is the
@@ -281,7 +293,9 @@ Missing information and defaults:
   if it fits or is wanted – then gladly as the
   melody.
 - **Drums:** default yes, style matching the genre (`rock`, `pop`,
-  `jazz`, `bossanova`, `techno`, `ek001`). "Calm/ambient" means
+  `jazz`, `bossanova`, `techno`, `ek001`), using the full 11-voice
+  kit as the genre allows (rim/cowbell/clap/open hat/toms/crash,
+  not just kick/snare/hat). "Calm/ambient" means
   rather no drums or very quiet ones.
 - **SFX:** default none. Only on request or if the task sounds like a
   game/retro; then sparingly (1–3 uses).

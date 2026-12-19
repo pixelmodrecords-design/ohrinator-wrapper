@@ -38,9 +38,13 @@ def cmd_catalog(args) -> int:
         print(f"\nInstruments ({len(data['instruments'])}):")
         for inst in data["instruments"]:
             print(f"  {inst['id']:<22} {inst['label']:<22} {inst['category']}")
-        print(f"\nDrums ({len(data['drums'])}): "
+        print(f"\nDrums ({len(data['drums'])} IDs, "
+              f"{len(data['drum_voices'])} voices): "
               + ", ".join(d["id"] for d in data["drums"]))
-        print("Styles: " + ", ".join(data["drum_styles"]))
+        print("Voices: " + ", ".join(data["drum_voices"])
+              + ", plus ghost snare (ghost: true)")
+        print("Styles: " + ", ".join(data["drum_styles"])
+              + " (ek001: only kick, snare, closed hat, cowbell)")
         print(f"\nSFX ({len(data['sfx'])}):")
         for sfx in data["sfx"]:
             params = ", ".join(

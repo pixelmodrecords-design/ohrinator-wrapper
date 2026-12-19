@@ -20,7 +20,8 @@ With it, an agent can get started right away without reading the code.
 
 **Is:** proof of the whole chain (catalog → YAML song → strict
 validation → deterministic render → report) with the one engine:
-49 instruments, 8 drums in 6 styles, 14 SFX. Kept lean, but
+49 instruments, 11 drum voices (8 drum IDs) in 6 styles, 14 SFX.
+Kept lean, but
 real: no mock, no placeholders.
 
 **MarbleTone finding:** The supplied MarbleTone file (1,429 lines)
@@ -79,7 +80,8 @@ three-week project – it just has to do what it should.
 ```
 proof-slice/
 ├── ohrinator_wrapper/
-│   ├── catalog.py     Catalog: 49 instruments, 8 drums, 6 styles, 14 SFX
+│   ├── catalog.py     Catalog: 49 instruments, 11 drum voices (8 IDs),
+│   │                  6 styles, 14 SFX
 │   ├── song.py        Load YAML, strict validation, canonical form,
 │   │                  JSON schema
 │   ├── render.py      Stereo mix 44.1 kHz, seed RNG, note cache,
@@ -249,7 +251,11 @@ tracks:
   a list of at least 2 notes. Exactly one of `note`/`chord`.
 - Drum velocity is a number >0 up to 1.5. `open` only works on `hat`,
   `ghost` only on `snare`, `pitch` (`high`/`mid`/`low`) only on `tom` –
-  exactly as the engine provides it.
+  exactly as the engine provides it. That makes **11 percussive voices
+  per style** (kick, snare, rim, cowbell, clap, closed hat, open hat,
+  tom high/mid/low, crash, plus ghost snare as articulation) behind
+  8 drum IDs; pattern rows exist for all 8 IDs, variant voices are
+  individual events. Use the full kit, not just kick/snare/hat.
 - Pattern lines must be the same length; in the canonical JSON form
   they are expanded into explicit events (`"source": "pattern"`).
 - Style `ek001` only has kick, snare, closed hat and cowbell;

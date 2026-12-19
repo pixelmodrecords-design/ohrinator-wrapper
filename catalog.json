@@ -308,42 +308,83 @@
   "drums": [
     {
       "id": "kick",
+      "voices": [
+        "kick"
+      ],
       "options": []
     },
     {
       "id": "snare",
+      "voices": [
+        "snare",
+        "snare (ghost: true)"
+      ],
       "options": [
         "ghost"
       ]
     },
     {
       "id": "rim",
+      "voices": [
+        "rim"
+      ],
       "options": []
     },
     {
       "id": "cowbell",
+      "voices": [
+        "cowbell"
+      ],
       "options": []
     },
     {
       "id": "clap",
+      "voices": [
+        "clap"
+      ],
       "options": []
     },
     {
       "id": "hat",
+      "voices": [
+        "hat closed",
+        "hat open (open: true)"
+      ],
       "options": [
         "open"
       ]
     },
     {
       "id": "tom",
+      "voices": [
+        "tom high (pitch: high)",
+        "tom mid (pitch: mid)",
+        "tom low (pitch: low)"
+      ],
       "options": [
         "pitch"
       ]
     },
     {
       "id": "crash",
+      "voices": [
+        "crash"
+      ],
       "options": []
     }
+  ],
+  "drum_voices": [
+    "kick",
+    "snare",
+    "rim",
+    "cowbell",
+    "clap",
+    "hat closed",
+    "hat open (open: true)",
+    "tom high (pitch: high)",
+    "tom mid (pitch: mid)",
+    "tom low (pitch: low)",
+    "crash"
   ],
   "drum_styles": [
     "pop",
@@ -699,6 +740,7 @@
     }
   ],
   "notes": [
+    "11 percussive voices per style behind 8 drum IDs: kick, snare, rim, cowbell, clap, hat closed, hat open (open: true), tom high/mid/low (pitch), crash, plus ghost snare (ghost: true) as articulation. Pattern rows exist for all 8 IDs; variant voices are individual events. Use the full kit, not just kick/snare/hat.",
     "Style 'ek001' has only kick, snare, closed hat, and cowbell; rim/clap/tom/crash and open hat are silent there (warning).",
     "'meow_additive' (Additive Meow) is deterministic (seeded breath RNG) and gain-calibrated to RMS 0.085 like the other instruments.",
     "All 14 SFX play one octave lower by default and twice as long as the raw generator sequence (in-game sound, confirmed by ear by kptnnss 2026-12-19); tone/bass_fart are game SFX that were called from outside. SFX pitch (semitones -24..+24) is relative to that: pitch 0 = in-game sound, pitch +12 = raw sequence; resampling, duration scales.",
