@@ -385,13 +385,27 @@ what does not. Stick to that instead of trying it again:
 
 ## Open points (name them honestly, do not paper over them)
 
-- **Gain philosophy open:** all 49 instruments are measured-calibrated
-  to the same RMS mean (0.085), but the user's listening verdict
-  (2026-12-19) is that Meow, PT-20 and others still sound too loud
-  despite equal RMS. He is against aligning all instruments exactly
-  to one level, especially since songs will still be mixed and
-  mastered. How gains should be set instead is not decided yet;
-  do not present the current calibration as final or approved.
+- **Gain philosophy open (loudness question):** all 49 instruments
+  are measured-calibrated to the same RMS mean (0.085 at velocity 2,
+  0.5 s notes, MIDI 48/60/72), guarded by a catalog-wide test. The
+  user's listening verdict (2026-12-19) is that Meow (`meow_additive`),
+  the PT-20 instruments and others still sound too loud despite equal
+  RMS – perceived loudness is not RMS. He is against aligning all
+  instruments exactly to one level, especially since songs will still
+  be mixed and mastered. Do not present the current calibration as
+  final or ear-approved, and do not change any gain on your own.
+  If the user raises loudness again, this is the agreed direction to
+  propose (explain first, implement only after his okay):
+  1. Only catch coarse level outliers in the engine; reduce Meow/PT-20
+     by ear in small steps, using an A/B listening sample (same phrase,
+     piano reference first/last, like `examples/pt20_and_bells.yaml`).
+  2. Do the real balance through track `gain`, velocity, mix and
+     mastering, not through exact per-instrument alignment.
+  3. Loosen or replace the catalog-wide RMS 0.085 test (e.g. a wide
+     outlier range) so it stops enforcing exact alignment, and update
+     the gain notes in `catalog.py`/`catalog.json` and this file.
+  4. Re-render the example songs, run all tests, and get the user's
+     listening verdict before calling it done.
 - **Run-button device test:** Whether playback via
   `pydroid_play.py` + Run button on the phone really produces sound
   is not yet confirmed. Until then: rendering is
