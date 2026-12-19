@@ -423,6 +423,7 @@ desktop players.
   pygame.mixer backend built (optional, synthesis stays
   pygame-free); mixer init in the terminal fails with the SDL_main
   error, so playback is via `pydroid_play.py` and the
-  Run button; the device test by kptnnss is still outstanding.
+  Run button; confirmed working on kptnnss's phone 2026-12-19,
+  first tone after about 8-10 seconds of rendering.
 - Clarify the origin modules.
 - MCP server and VS Code extension only if they are worth it.

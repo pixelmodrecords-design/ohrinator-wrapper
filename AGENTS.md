@@ -406,10 +406,11 @@ what does not. Stick to that instead of trying it again:
      the gain notes in `catalog.py`/`catalog.json` and this file.
   4. Re-render the example songs, run all tests, and get the user's
      listening verdict before calling it done.
-- **Run-button device test:** Whether playback via
-  `pydroid_play.py` + Run button on the phone really produces sound
-  is not yet confirmed. Until then: rendering is
-  proven, playback on the phone is the open point.
+- **Run-button playback confirmed** (device test 2026-12-19):
+  `pydroid_play.py` via the Run button plays the proof song through
+  pygame.mixer; first tone after about 8-10 seconds (render time on
+  the phone). Tell the user to expect that wait instead of assuming
+  it hung.
 - There is no MCP server or VS Code extension yet; they will only come
   if they are worth it. Until then you are the agent layer
   and the CLI is your tool.
