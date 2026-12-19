@@ -5,13 +5,13 @@
 Sound-source catalog taken from the OHRINATOR Wizard v11.32 catalog groups.
 Wizard/MEL4/Drum logic stays outside this neutral sibling component.
 
-Abweichungen dieser Paket-Kopie vom Original (vereinheitlichte Engine,
-2026-12-19): Bei Additive Meow laeuft das Atemrauschen ueber einen
-gesaeten RNG statt ungesaetem np.random.normal, damit die Katze
-deterministisch rendert. Ausserdem sind die Output-Gains von Meow,
-Church Bells und den PT-20-Instrumenten auf RMS-Mittel 0,085
-kalibriert (Vel. 2, 0,5 s, MIDI 48/60/72) wie die anderen
-Instrumente. Klangcharakter unveraendert.
+Deviations of this package copy from the original (unified engine,
+2026-12-19): for Additive Meow, the breath noise runs through a
+seeded RNG instead of unseeded np.random.normal, so the cat
+renders deterministically. In addition, the output gains of Meow,
+Church Bells and the PT-20 instruments are calibrated to a mean
+RMS of 0.085 (velocity 2, 0.5 s, MIDI 48/60/72), like the other
+instruments. Timbre unchanged.
 """
 from __future__ import annotations
 
@@ -27,9 +27,9 @@ ENGINE_SOURCE = "OHRINATOR Wizard v11.32 · full sound-source catalog"
 # Binding sound-source inventory from v11.32 V11_CATALOG_GROUPS, deduplicated.
 # Roles/playstyles remain deliberately separate and are not exposed in v0.1.12.
 INSTRUMENT_CATALOG = (
-    # Tasteninstrumente
+    # Keyboard instruments
     ("piano", "Piano"),
-    # Elektrische / elektronische Tasteninstrumente
+    # Electric / electronic keyboard instruments
     ("electric_piano", "E-Piano"),
     ("organ", "Organ"),
     ("rhodes", "Rhodes"),
@@ -56,17 +56,17 @@ INSTRUMENT_CATALOG = (
     ("ek001_organ", "EK-001 Organ"),
     ("ek001_piano", "EK-001 Piano"),
     ("ek001_violin", "EK-001 Violin"),
-    # Echte Saiteninstrumente
+    # Real string instruments
     ("clean_guitar", "Clean Guitar"),
     ("electric_bass", "E-Bass"),
     ("contrabass", "Kontrabass"),
     ("bossa_guitar", "Nylon Guitar"),
     ("rock_guitar", "Rock Guitar"),
     ("strings", "Strings"),
-    # Blasinstrumente
+    # Wind instruments
     ("flute", "Flöte"),
     ("saxophone", "Saxophon"),
-    # Weitere final abgenommene Instrumente
+    # Other finally approved instruments
     ("voice_aah", "Voice AAH"),
     ("xylophone", "Xylophon"),
     # Casio PT-20 reconstructed additions
@@ -139,15 +139,15 @@ INSTRUMENT_OUTPUT_GAIN = {
     "saxophone": 0.620,
     "voice_aah": 1.588,
     "xylophone": 1.000,
-    # Church Bells nachkalibriert 2026-12-19: RMS-Mittel Vel. 2 war
-    # 0,0612 bei Gain 1.000, Ziel 0,085 -> 1.388.
+    # Church Bells recalibrated 2026-12-19: mean RMS at velocity 2 was
+    # 0.0612 at gain 1.000, target 0.085 -> 1.388.
     "church_bells": 1.388,
-    # Meow nachkalibriert 2026-12-19: RMS-Mittel Vel. 2 war 0,0712
-    # bei Gain 1.150, Ziel 0,085 -> 1.374 (Paket-Kopie, s. Modulkopf).
+    # Meow recalibrated 2026-12-19: mean RMS at velocity 2 was 0.0712
+    # at gain 1.150, target 0.085 -> 1.374 (package copy, see module header).
     "meow_additive": 1.374,
-    # PT-20 nachkalibriert 2026-12-19 (vorher alle Gain 1.000, d. h.
-    # kein Eintrag): RMS-Mittel Vel. 2 lagen bei 0,089-0,178 statt
-    # Ziel 0,085, die meisten also deutlich zu laut.
+    # PT-20 recalibrated 2026-12-19 (previously all at gain 1.000, i.e.
+    # no entry): mean RMS at velocity 2 was 0.089-0.178 instead of the
+    # 0.085 target, so most were clearly too loud.
     "pt20_piano": 0.477,
     "pt20_organ": 0.951,
     "pt20_flute": 0.608,
@@ -411,8 +411,8 @@ def _meow_additive(freq, length, amp):
         )
         voice += h_amp * gain * np.sin(2.0 * np.pi * harmonic * phase)
 
-    # Gesaeter RNG statt ungesaetem np.random.normal (Original):
-    # gleiches Atemrauschen, aber deterministisch pro Render.
+    # Seeded RNG instead of unseeded np.random.normal (original):
+    # same breath noise, but deterministic per render.
     noise = np.convolve(
         np.random.default_rng(20261219).standard_normal(len(t)),
         np.ones(5) / 5,
@@ -886,7 +886,7 @@ def _android_play(path):
         errors.append("androidhelper: " + repr(exc))
 
     raise RuntimeError(
-        "Interne Android-Wiedergabe nicht verfügbar · " + " | ".join(errors)
+        "Internal Android playback not available · " + " | ".join(errors)
     )
 
 

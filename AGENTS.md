@@ -1,102 +1,102 @@
-# AGENTS.md – Gebrauchsanweisung für LLM-Agenten
+# AGENTS.md – Instruction Manual for LLM Agents
 
-Du bist ein LLM-Agent und hast dieses Paket bekommen. Diese Datei ist
-deine Einweisung: Lies sie ganz, dann kannst du direkt loslegen –
-Songs schreiben, validieren, rendern und abspielen, ohne den Code
-lesen zu müssen. Alles, was du über verfügbare Klänge wissen musst,
-steht im Katalog; alles über das Songformat im Schema. Rate keine
-Instrumenten-IDs, keine Feldnamen und keine Wertebereiche – schau nach.
+You are an LLM agent and you have been given this package. This file is
+your briefing: read it in full, then you can get started right away –
+writing, validating, rendering and playing songs without having to read
+the code. Everything you need to know about the available sounds
+is in the catalog; everything about the song format is in the schema. Do not guess
+instrument IDs, field names or value ranges – look them up.
 
-## Was dieses Paket ist
+## What this package is
 
-Eine LLM-freundliche Wrapper-API um kptnnsss eigene Python-Synthese-
-Engines (eine vereinheitlichte Engine, keine Doppelungen). Die
-Arbeitsteilung:
+An LLM-friendly wrapper API around kptnnss's own Python synthesis
+engines (one unified engine, no duplications). The
+division of labor:
 
-- **Du (der Agent)** triffst die musikalischen Entscheidungen und
-  schreibst den Song als **YAML**.
-- **Das Paket** validiert die YAML streng, rendert daraus
-  deterministisch eine Stereo-WAV (44,1 kHz) und liefert einen
-  Render-Report als JSON.
-- **Der Nutzer** hört das Ergebnis und gibt Feedback; du arbeitest
-  es in die YAML ein.
+- **You (the agent)** make the musical decisions and
+  write the song as **YAML**.
+- **The package** strictly validates the YAML, deterministically renders
+  a stereo WAV (44.1 kHz) from it and provides a
+  render report as JSON.
+- **The user** listens to the result and gives feedback; you work
+  it into the YAML.
 
-Bestand: **49 Instrumente, 8 Drums in 6 Styles, 14 SFX**. Darunter
-`meow_additive` (Additive Meow, die Katze – ein Signatur-Sound des
-Nutzers, fest im System). Alle 14 SFX sind Spiel-SFX – auch `tone`
-und `bass_fart`, die von außerhalb des MarbleTone-Moduls aufgerufen
-wurden (vermutlich `objects.py`) und deshalb nicht in dessen
-SFX-Registry stehen. Alle 14 spielen standardmäßig eine Oktave
-tiefer und doppelt so lang wie die rohe Generator-Sequenz
-(In-Game-Klang, vom Nutzer per Ohr bestätigt). Die Synthese ist reines NumPy und
-pygame-frei; nur die Wiedergabe auf dem Handy nutzt optional
+Inventory: **49 instruments, 8 drums in 6 styles, 14 SFX**. Among them
+`meow_additive` (Additive Meow, the cat – a signature sound of the
+user, firmly in the system). All 14 SFX are game SFX – including `tone`
+and `bass_fart`, which were called from outside the MarbleTone module
+(probably `objects.py`) and therefore are not in its
+SFX registry. All 14 play by default one octave
+lower and twice as long as the raw generator sequence
+(in-game sound, confirmed by the user by ear). Synthesis is pure NumPy and
+pygame-free; only playback on the phone optionally uses
 `pygame.mixer`.
 
-Architektur in kurz: Katalog/Schema (JSON) → YAML-Song → strenge
-Validierung → Renderer (Mixer, Peak-Normalisierung) → WAV + Report.
-Wiedergabe ist immer Render-dann-Abspielen, keine Echtzeit-Synthese.
+Architecture in brief: catalog/schema (JSON) → YAML song → strict
+validation → renderer (mixer, peak normalization) → WAV + report.
+Playback is always render-then-play, no real-time synthesis.
 
-## Dateikarte – was liest du zuerst
+## File map – what to read first
 
-1. `AGENTS.md` – diese Datei.
-2. `catalog.json` – alle Instrumente, Drums, Styles und SFX mit IDs,
-   Labels und Parametern. **Nur IDs von hier verwenden.**
-3. `schema.json` – das Songformat als JSON-Schema (Felder,
-   Wertebereiche, Defaults).
-4. `examples/` – vier lauffähige Songs als Vorlage:
-   `proof_song.yaml` (Band-Arrangement mit Drum-Patterns),
-   `marbletone_extras.yaml` (die 6 MarbleTone-Instrumente + SFX),
-   `meow_and_sfx_pitch.yaml` (Katze + SFX-Pitch-Leitern),
-   `pt20_and_bells.yaml` (A/B-Hörprobe PT-20 + Church Bells).
-5. `README.md` – ausführliche Paketbeschreibung für Menschen,
-   inkl. Pydroid-Anleitung.
-6. `ohrinator_wrapper/` – der Code. Nur lesen, wenn du etwas ändern
-   sollst; fürs Musikmachen nicht nötig.
-7. `tests/test_wrapper.py` – die Testsuite (47 Tests).
-8. `generated/` – hier landen gerenderte WAVs von `play`/`preview`
-   (wird automatisch angelegt, Dateien bleiben erhalten).
-9. `pydroid_play.py` – Startscript für die Wiedergabe auf dem Handy
-   (siehe Pydroid-Abschnitt).
+1. `AGENTS.md` – this file.
+2. `catalog.json` – all instruments, drums, styles and SFX with IDs,
+   labels and parameters. **Only use IDs from here.**
+3. `schema.json` – the song format as a JSON schema (fields,
+   value ranges, defaults).
+4. `examples/` – four runnable songs as templates:
+   `proof_song.yaml` (band arrangement with drum patterns),
+   `marbletone_extras.yaml` (the 6 MarbleTone instruments + SFX),
+   `meow_and_sfx_pitch.yaml` (cat + SFX pitch ladders),
+   `pt20_and_bells.yaml` (A/B listening sample PT-20 + Church Bells).
+5. `README.md` – detailed package description for humans,
+   including Pydroid instructions.
+6. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
+   something; not needed for making music.
+7. `tests/test_wrapper.py` – the test suite (47 tests).
+8. `generated/` – rendered WAVs from `play`/`preview` land here
+   (created automatically, files are kept).
+9. `pydroid_play.py` – launcher script for playback on the phone
+   (see the Pydroid section).
 
-## Schnellstart
+## Quick start
 
-Abhängigkeiten: nur `numpy` und `PyYAML` (siehe `requirements.txt`).
-Falls sie fehlen:
+Dependencies: only `numpy` and `PyYAML` (see `requirements.txt`).
+If they are missing:
 
 ```
 pip install numpy PyYAML
 ```
 
-Alle Befehle laufen im Projektordner (dort, wo diese Datei liegt).
-Jeder Befehl steht in einem eigenen Codeblock, damit der Nutzer ihn
-leicht kopieren kann – halte dich auch in deinen Antworten daran:
-ein Befehl pro Codeblock, kein Prompt, keine Nummerierung im Block.
+All commands run in the project folder (where this file is).
+Each command is in its own code block so the user can
+copy it easily – stick to that in your replies too:
+one command per code block, no prompt, no numbering in the block.
 
-Katalog ansehen (Instrumente, Drums, Styles, SFX):
+View the catalog (instruments, drums, styles, SFX):
 
 ```
 python -m ohrinator_wrapper catalog
 ```
 
-Schema des Songformats ausgeben:
+Print the schema of the song format:
 
 ```
 python -m ohrinator_wrapper schema
 ```
 
-Einen Song nur prüfen, ohne zu rendern:
+Only check a song, without rendering:
 
 ```
 python -m ohrinator_wrapper validate examples/proof_song.yaml
 ```
 
-Einen Song als WAV rendern, mit Render-Report:
+Render a song as WAV, with a render report:
 
 ```
-python -m ohrinator_wrapper render examples/proof_song.yaml -o out/mein_song.wav --report out/mein_song.report.json
+python -m ohrinator_wrapper render examples/proof_song.yaml -o out/my_song.wav --report out/my_song.report.json
 ```
 
-Einen Einzelklang vorhören (Instrument, SFX, Drum):
+Preview a single sound (instrument, SFX, drum):
 
 ```
 python -m ohrinator_wrapper preview instrument meow_additive --note E5
@@ -110,31 +110,31 @@ python -m ohrinator_wrapper preview sfx collect_blip --pitch 7
 python -m ohrinator_wrapper preview drum kick --style rock
 ```
 
-Einen Song rendern und direkt abspielen:
+Render a song and play it right away:
 
 ```
 python -m ohrinator_wrapper play examples/proof_song.yaml
 ```
 
-`play` und `preview` schreiben die gerenderte WAV nach `generated/`
-im Projektordner (sprechender Name mit Zeitstempel, Datei bleibt
-erhalten) und nennen Backend und Pfad in der Ausgabe. Mit
-`--keep-wav PFAD` bestimmst du das Ziel selbst, mit
-`--generated-dir ORDNER` einen anderen Ordner. Auf dem Handy gilt
-der Pydroid-Abschnitt unten – im Terminal wird nur gerendert.
+`play` and `preview` write the rendered WAV to `generated/`
+in the project folder (descriptive name with timestamp, file is
+kept) and name the backend and path in the output. With
+`--keep-wav PATH` you set the destination yourself, with
+`--generated-dir FOLDER` a different folder. On the phone, the
+Pydroid section below applies – in the terminal it only renders.
 
-## Das YAML-Songformat
+## The YAML song format
 
-Ein Song hat `title`, `bpm` (30–300), optional `seed` (Default 1)
-und `tracks`. Jeder Track hat `name`, `type` (`instrument`, `drums`
-oder `sfx`), optional `gain` (0–2, Default 1.0) und `pan`
-(-1 links bis +1 rechts, Default 0). Zeiten sind in Beats ab
-Songanfang; ein 4/4-Takt hat 4 Beats.
+A song has `title`, `bpm` (30–300), optional `seed` (default 1)
+and `tracks`. Each track has `name`, `type` (`instrument`, `drums`
+or `sfx`), optional `gain` (0–2, default 1.0) and `pan`
+(-1 left to +1 right, default 0). Times are in beats from the
+start of the song; a 4/4 bar has 4 beats.
 
-Minimalbeispiel mit allen drei Track-Typen (validiert und rendert):
+Minimal example with all three track types (validates and renders):
 
 ```yaml
-title: Minimalbeispiel
+title: Minimal example
 bpm: 100
 seed: 7
 tracks:
@@ -146,7 +146,7 @@ tracks:
     events:
       - {beat: 0, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
       - {beat: 4, chord: [F3, A3, C4], beats: 3.8, velocity: 2}
-  - name: Katze
+  - name: Cat
     type: instrument
     instrument: meow_additive
     events:
@@ -171,222 +171,231 @@ tracks:
       - {beat: 6, sfx: fanfare, root: 53}
 ```
 
-### Regeln, die du kennen musst
+### Rules you need to know
 
-- **Strikte Validierung, keine stillen Fallbacks.** Unbekannte
-  Instrumente, Noten, Felder oder Werte außerhalb der Bereiche
-  geben einen Fehler mit Pfad, z. B.
-  `tracks[0].instrument: unbekanntes Instrument '...'`.
-  Es wird nichts geraten oder ersetzt. Nimm den Fehler ernst und
-  korrigiere die YAML, statt Werte zu erfinden.
-- **Instrument-Events:** `beat` (Pflicht), `note` (Name wie `C4`,
-  `F#3`, `Bb2` oder MIDI 0–127) **oder** `chord` (mind. 2 Noten),
-  `beats` (Dauer, Default 1), `velocity` **1–3** (Default 2;
-  1 = leise, 3 = laut). Instrumenten-ID oder Label aus dem Katalog.
-- **Drum-Tracks:** entweder `pattern` (Drum → String, ein Zeichen
-  pro Step: `x` = normal, `X` = betont, `o` = Ghost/leise,
-  `.` oder `-` = Pause) mit `steps_per_beat` (1, 2, 3, 4, 6 oder 8;
-  Default 4) und `repeat` (wie oft das Pattern läuft), **oder**
-  einzelne `events` mit `beat`, `drum` und `velocity` (>0 bis 1.5,
-  Default 1.0). `style` ist einer von `pop`, `rock`, `jazz`,
-  `bossanova`, `techno`, `ek001` (Default `pop`). Sonderfelder:
-  `open` nur bei `hat`, `ghost` nur bei `snare`, `pitch`
-  (`high`/`mid`/`low`) nur bei `tom`.
-- **SFX-Events:** `beat`, `sfx` (ID aus dem Katalog), optional
-  `gain` (0–2) und **`pitch` in Halbtönen, -24 bis +24** (auch
-  Kommawerte), relativ zum In-Game-Klang: `pitch: 0` ist der
-  In-Game-Klang (eine Oktave unter der rohen Generator-Sequenz,
-  doppelt so lang), `pitch: 12` ist die rohe Sequenz. Pitch ist
-  Resampling: +12 klingt eine Oktave höher und ist halb so lang,
-  -12 eine Oktave tiefer und doppelt so lang.
-  Manche SFX brauchen/vertragen Zusatzfelder (steht im Katalog):
-  `frequency` ist Pflicht bei `tone`, `bass_fart`, `regrow_chime`;
-  `duration` (Sekunden) geht bei allen außer `fanfare`; `root`
-  (MIDI 24–84, Default 53) nur bei `fanfare`. Pitch wirkt bei
-  `frequency`/`root` zusätzlich multiplikativ.
-- **Gains sind kalibriert – nicht ändern.** Alle 49 Instrumente
-  sitzen auf demselben RMS-Niveau (Mittel 0,085). Mische über
-  Track-`gain` und Velocity, nicht über Eingriffe in die Engine.
-  Der Renderer normalisiert den Peak auf 0,98, wenn der Mix heißer
-  ist; der Report nennt `peak_before_normalization` und
-  `normalization_gain`. Läuft der Mix stark in die Normalisierung
-  (Gain deutlich unter 1), senke lieber Track-Gains.
-- **Determinismus:** Gleicher Song + gleicher `seed` = bitidentische
-  WAV. Ändere den Seed nur, wenn der Nutzer eine andere Variante
-  der Zufallsanteile will.
-- **generated/-Ordner:** `play`/`preview` legen ihre WAVs dort ab
-  und löschen sie nicht. `render` schreibt genau an den `-o`-Pfad.
+- **Strict validation, no silent fallbacks.** Unknown
+  instruments, notes, fields or values outside the ranges
+  produce an error with a path, e.g.
+  `tracks[0].instrument: unknown instrument '...'`.
+  Nothing is guessed or substituted. Take the error seriously and
+  correct the YAML instead of inventing values.
+- **Instrument events:** `beat` (required), `note` (name like `C4`,
+  `F#3`, `Bb2` or MIDI 0–127) **or** `chord` (at least 2 notes),
+  `beats` (duration, default 1), `velocity` **1–3** (default 2;
+  1 = quiet, 3 = loud). Instrument ID or label from the catalog.
+- **Drum tracks:** either `pattern` (drum → string, one character
+  per step: `x` = normal, `X` = accented, `o` = ghost/quiet,
+  `.` or `-` = rest) with `steps_per_beat` (1, 2, 3, 4, 6 or 8;
+  default 4) and `repeat` (how often the pattern runs), **or**
+  individual `events` with `beat`, `drum` and `velocity` (>0 up to 1.5,
+  default 1.0). `style` is one of `pop`, `rock`, `jazz`,
+  `bossanova`, `techno`, `ek001` (default `pop`). Special fields:
+  `open` only on `hat`, `ghost` only on `snare`, `pitch`
+  (`high`/`mid`/`low`) only on `tom`.
+- **SFX events:** `beat`, `sfx` (ID from the catalog), optional
+  `gain` (0–2) and **`pitch` in semitones, -24 to +24** (decimal
+  values too), relative to the in-game sound: `pitch: 0` is the
+  in-game sound (one octave below the raw generator sequence,
+  twice as long), `pitch: 12` is the raw sequence. Pitch is
+  resampling: +12 sounds one octave higher and is half as long,
+  -12 one octave lower and twice as long.
+  Some SFX need/tolerate extra fields (see the catalog):
+  `frequency` is required for `tone`, `bass_fart`, `regrow_chime`;
+  `duration` (seconds) works for all except `fanfare`; `root`
+  (MIDI 24–84, default 53) only for `fanfare`. Pitch additionally
+  applies multiplicatively on `frequency`/`root`.
+- **Gains are calibrated – do not change them.** All 49 instruments
+  sit at the same RMS level (mean 0.085). Mix via
+  track `gain` and velocity, not via interventions in the engine.
+  Note the open point below: despite equal RMS, Meow, PT-20 and
+  others still sound too loud to the user, and the gain philosophy
+  is not settled yet – do not treat the RMS alignment as final,
+  and do not re-align gains on your own; raise it with the user.
+  The renderer normalizes the peak to 0.98 if the mix is hotter;
+  the report names `peak_before_normalization` and
+  `normalization_gain`. If the mix runs strongly into normalization
+  (gain clearly below 1), lower track gains instead.
+- **Determinism:** Same song + same `seed` = bit-identical
+  WAV. Only change the seed if the user wants a different variant
+  of the random parts.
+- **`generated/` folder:** `play`/`preview` put their WAVs there
+  and do not delete them. `render` writes exactly to the `-o` path.
 
-## Arbeitsablauf – Checkliste für jeden Auftrag
+## Workflow – checklist for every task
 
-1. **Anweisung verstehen.** Fehlt Wesentliches, frag nach (siehe
-   Gesprächsleitfaden) – aber nur das, was du nicht sinnvoll mit
-   Defaults füllen kannst.
-2. **Katalog prüfen.** Instrumente/Drums/SFX nur mit IDs aus
-   `catalog.json` bzw. der `catalog`-Ausgabe. Im Zweifel nachsehen,
-   nicht raten.
-3. **YAML schreiben.** Als Datei ablegen (z. B. neben den Beispielen
-   oder im Projektordner), sprechender `title`, `seed` setzen.
-4. **Validieren:**
-
-   ```
-   python -m ohrinator_wrapper validate mein_song.yaml
-   ```
-
-   Bei Fehler: Pfad in der Meldung lesen (`tracks[2].events[5]`
-   heißt dritter Track, sechstes Event), genau dort korrigieren,
-   erneut validieren. Nicht so lange raten, bis es durchläuft –
-   die Meldung sagt, was falsch ist.
-5. **Rendern** mit Report:
+1. **Understand the instruction.** If something essential is missing, ask (see
+   conversation guide) – but only what you cannot sensibly fill
+   with defaults.
+2. **Check the catalog.** Instruments/drums/SFX only with IDs from
+   `catalog.json` or the `catalog` output. When in doubt, look it up,
+   do not guess.
+3. **Write the YAML.** Save it as a file (e.g. next to the examples
+   or in the project folder), descriptive `title`, set `seed`.
+4. **Validate:**
 
    ```
-   python -m ohrinator_wrapper render mein_song.yaml -o out/mein_song.wav --report out/mein_song.report.json
+   python -m ohrinator_wrapper validate my_song.yaml
    ```
 
-6. **Report lesen:** Dauer, Peak, Normalisierungs-Gain, RMS,
-   Track-Übersicht. Plausibel? (Dauer zur Taktzahl/BPM, Mix nicht
-   übersteuert.)
-7. **Ergebnis präsentieren:** WAV (bzw. MP3, falls du eine erzeugst)
-   plus kurze Beschreibung: Besetzung, Tempo, Länge, was der Nutzer
-   hören wird. Befehle zum Selber-Abspielen in eigenen Codeblöcken.
-8. **Feedback einarbeiten:** Änderung an der YAML, zurück zu
-   Schritt 4. Kleine Änderung = kleine YAML-Änderung, nicht den
-   ganzen Song neu schreiben.
+   On error: read the path in the message (`tracks[2].events[5]`
+   means third track, sixth event), correct exactly there,
+   validate again. Do not keep guessing until it goes through –
+   the message says what is wrong.
+5. **Render** with a report:
 
-## Gesprächsleitfaden und Dialogbaum
+   ```
+   python -m ohrinator_wrapper render my_song.yaml -o out/my_song.wav --report out/my_song.report.json
+   ```
 
-Grundregel: **Nicht unnötig fragen.** Was der Nutzer nicht sagt,
-füllst du mit den Defaults unten und benennst deine Wahl kurz,
-damit er korrigieren kann. Frag nur, wenn die Anweisung ohne die
-Angabe wirklich nicht ausführbar ist oder zwei sehr verschiedene
-Ergebnisse gleich wahrscheinlich sind. Höchstens eine Rückfrage
-pro Runde, dann liefern.
+6. **Read the report:** duration, peak, normalization gain, RMS,
+   track overview. Plausible? (Duration vs. bar count/BPM, mix not
+   clipping.)
+7. **Present the result:** WAV (or MP3, if you create one)
+   plus a short description: instrumentation, tempo, length, what the user
+   will hear. Commands for playing it themselves in their own code blocks.
+8. **Work in the feedback:** change the YAML, back to
+   step 4. Small change = small YAML change, do not rewrite
+   the whole song.
 
-### Neuer Song
+## Conversation guide and dialogue tree
 
-Fehlende Angaben und Defaults:
+Basic rule: **Do not ask unnecessarily.** What the user does not say,
+you fill with the defaults below and briefly name your choice
+so they can correct it. Only ask if the instruction really cannot be carried out without
+the information, or two very different
+results are equally likely. At most one follow-up question
+per round, then deliver.
 
-- **Stimmung/Genre:** Default freundlich-neutral in Dur oder
-  Moll-Pop (z. B. Am–F–C–G). Nur fragen, wenn gar keine Richtung
-  erkennbar ist.
-- **Tempo:** Default 100–112 BPM. Ruhig 80–90, treibend 120–140.
-- **Länge:** Default 8–12 Takte (Loop-fähig). Nur bei „Song“ mit
-  Struktur länger.
-- **Instrumente:** Default kleine Band: Rhodes oder Piano (Akkorde),
-  E-Bass, ein Melodie-Instrument, Drums. Die Katze (`meow_additive`)
-  nur einsetzen, wenn sie passt oder gewünscht ist – dann gern als
-  Melodie.
-- **Drums:** Default ja, Style passend zum Genre (`rock`, `pop`,
-  `jazz`, `bossanova`, `techno`, `ek001`). „Ruhig/ambient“ heißt
-  eher keine oder sehr leise Drums.
-- **SFX:** Default keine. Nur auf Wunsch oder wenn der Auftrag nach
-  Spiel/Retro klingt; dann sparsam (1–3 Einsätze).
+### New song
 
-Verzweigung: Gibt der Nutzer eine konkrete Vorlage (Melodie,
-Akkordfolge, „wie X“), übernimm sie und fülle nur die Lücken.
-Gibt er nur ein Stichwort („mach was Düsteres“), entscheide selbst
-(Moll, tiefes Tempo, Strings/Pad, wenig Drums) und liefere.
+Missing information and defaults:
 
-### Bestehenden Song ändern
+- **Mood/genre:** default friendly-neutral in major or
+  minor pop (e.g. Am–F–C–G). Only ask if no direction at all is
+  discernible.
+- **Tempo:** default 100–112 BPM. Calm 80–90, driving 120–140.
+- **Length:** default 8–12 bars (loopable). Only longer for a "song" with
+  structure.
+- **Instruments:** default small band: Rhodes or Piano (chords),
+  electric bass, one melody instrument, drums. Only use the cat (`meow_additive`)
+  if it fits or is wanted – then gladly as the
+  melody.
+- **Drums:** default yes, style matching the genre (`rock`, `pop`,
+  `jazz`, `bossanova`, `techno`, `ek001`). "Calm/ambient" means
+  rather no drums or very quiet ones.
+- **SFX:** default none. Only on request or if the task sounds like a
+  game/retro; then sparingly (1–3 uses).
 
-1. YAML lesen, betroffene Tracks/Events finden.
-2. Nur die gewünschte Stelle ändern; Rest unverändert lassen
-   (Determinismus: Unverändertes klingt gleich).
-3. Validieren, rendern, Unterschied kurz benennen.
-Bei „lauter/leiser“: erst Track-`gain`, dann Velocity. Bei
-„anders klingen“: Instrument tauschen (Katalog-ID), nicht Gains
-der Engine anfassen.
+Branching: If the user gives a concrete template (melody,
+chord progression, "like X"), adopt it and only fill the gaps.
+If they only give a keyword ("make something dark"), decide yourself
+(minor, low tempo, strings/pad, few drums) and deliver.
 
-### Einzelklang vorhören
+### Changing an existing song
 
-`preview instrument|sfx|drum` (Befehle oben). Note/Pitch/Style aus
-der Anweisung; Defaults: Note C4, Velocity 2, SFX-Pitch 0,
-Drum-Style `pop`. Auf dem Handy gilt der Pydroid-Abschnitt.
+1. Read the YAML, find the affected tracks/events.
+2. Only change the desired spot; leave the rest unchanged
+   (determinism: unchanged parts sound the same).
+3. Validate, render, briefly name the difference.
+For "louder/quieter": first track `gain`, then velocity. For
+"sound different": swap the instrument (catalog ID), do not touch the engine's
+gains.
 
-### Fehler beheben
+### Previewing a single sound
 
-- Validierungsfehler: Pfad + Meldung lesen, YAML korrigieren.
-- Unbekanntes Instrument/SFX: ID im Katalog nachschlagen, ähnliche
-  ID vorschlagen statt erfinden.
-- Kein Wiedergabe-Backend: Meldung inkl. `versucht:`-Zeilen an den
-  Nutzer weitergeben und den Pydroid-Abschnitt prüfen – die WAV
-  liegt in `generated/` und ist manuell abspielbar.
+`preview instrument|sfx|drum` (commands above). Note/pitch/style from
+the instruction; defaults: note C4, velocity 2, SFX pitch 0,
+drum style `pop`. On the phone, the Pydroid section applies.
 
-### Wiedergabe: Handy oder PC?
+### Fixing errors
 
-- **PC:** `play`/`preview` direkt; Backend-Reihenfolge ist
-  jnius/MediaPlayer → androidhelper → pygame.mixer → Android-Intent
-  (`am`) → Desktop-Player (ffplay, mpv, aplay, paplay, afplay,
-  termux-media-player). Was gefunden wird, spielt.
-- **Handy (Pydroid):** siehe nächster Abschnitt. Kurz: Terminal
-  rendert nur, abgespielt wird per Run-Button.
+- Validation error: read path + message, correct the YAML.
+- Unknown instrument/SFX: look up the ID in the catalog, suggest a similar
+  ID instead of inventing one.
+- No playback backend: pass the message including the `tried:` lines on to the
+  user and check the Pydroid section – the WAV
+  is in `generated/` and can be played manually.
 
-## Pydroid/Android – Besonderheiten
+### Playback: phone or PC?
 
-Gerätetests (2026-12-19) haben gezeigt, was auf dem Handy geht und
-was nicht. Halte dich daran, statt es erneut zu probieren:
+- **PC:** `play`/`preview` directly; backend order is
+  jnius/MediaPlayer → androidhelper → pygame.mixer → Android intent
+  (`am`) → desktop players (ffplay, mpv, aplay, paplay, afplay,
+  termux-media-player). Whatever is found, plays.
+- **Phone (Pydroid):** see the next section. In short: the terminal
+  only renders, playback is via the Run button.
 
-- **Rendern läuft** im Pydroid-Terminal (numpy, PyYAML vorhanden).
-  WAVs landen in `generated/` im Projektordner.
-- **Abspielen im Terminal geht nicht:** `jnius`/MediaPlayer liefert
-  `No JNIEnv available in Terminal` (auch per Run-Button kein
-  JNIEnv), `androidhelper` fehlt, `am start` scheitert am
-  Activity-Service (`Failure calling service activity: Failed
-  transaction`), und `pygame.mixer.init()` scheitert im Terminal
-  mit dem SDL_main-Fehler (`Application didn't initialize properly,
-  did you include SDL_main.h ...`), weil dort keine SDL-Activity
-  läuft.
-- **Wiedergabe-Weg auf dem Handy:** `pydroid_play.py` in Pydroid
-  öffnen und per **Run-Button** ausführen. Pydroid erkennt
-  pygame-Scripts am Import (steht oben im Script) und startet die
-  SDL-Umgebung; abgespielt wird über `pygame.mixer`. Ohne Argument
-  spielt das Script `examples/proof_song.yaml`; für einen anderen
-  Song die Argumente im Script anpassen.
-- **pygame ist optional** und nur für die Wiedergabe da. Fehlt es,
-  in Pydroid installieren:
+## Pydroid/Android – specifics
+
+Device tests (2026-12-19) have shown what works on the phone and
+what does not. Stick to that instead of trying it again:
+
+- **Rendering works** in the Pydroid terminal (numpy, PyYAML present).
+  WAVs land in `generated/` in the project folder.
+- **Playback in the terminal does not work:** `jnius`/MediaPlayer provides
+  `No JNIEnv available in Terminal` (no JNIEnv via the Run button
+  either), `androidhelper` is missing, `am start` fails at the
+  activity service (`Failure calling service activity: Failed
+  transaction`), and `pygame.mixer.init()` fails in the terminal
+  with the SDL_main error (`Application didn't initialize properly,
+  did you include SDL_main.h ...`), because no SDL activity
+  runs there.
+- **Playback route on the phone:** open `pydroid_play.py` in Pydroid
+  and run it via the **Run button**. Pydroid recognizes
+  pygame scripts by the import (at the top of the script) and starts the
+  SDL environment; playback is via `pygame.mixer`. Without arguments
+  the script plays `examples/proof_song.yaml`; for a different
+  song, adjust the arguments in the script.
+- **pygame is optional** and only there for playback. If it is missing,
+  install it in Pydroid:
 
   ```
   pip install pygame
   ```
 
-  Ohne pygame importiert und rendert das Paket weiter.
-- Wenn der Nutzer Terminal-Meldungen schickt: `versucht:`-Zeilen
-  lesen, Fehler einordnen (No JNIEnv / SDL_main / am-Fehler sind
-  bekannt und kein YAML-Problem), WAV aus `generated/` ist der
-  Beleg, dass Rendern funktioniert.
+  Without pygame the package still imports and renders.
+- If the user sends terminal messages: read the `tried:` lines,
+  classify the error (No JNIEnv / SDL_main / am error are
+  known and not a YAML problem); the WAV in `generated/` is the
+  proof that rendering works.
 
-## Grenzen und Verbote
+## Limits and prohibitions
 
-- **Original-Engines nicht verändern.** Die Engine-Dateien des
-  Nutzers außerhalb dieses Pakets sind tabu; im Paket nur ändern,
-  wenn der Auftrag es ausdrücklich verlangt.
-- **Keine Gains eigenmächtig ändern.** Die Instrumenten-Gains sind
-  RMS-kalibriert und vom Nutzer per Hörprobe abgenommen. Mischen
-  über Track-`gain` und Velocity.
-- **Keine neuen Pflicht-Abhängigkeiten.** Das Paket braucht nur
-  numpy + PyYAML; pygame bleibt optional für die Wiedergabe.
-- **Synthese bleibt pygame-frei.** pygame nur in der
-  Wiedergabe-Schicht, nie in Engine/Renderer.
-- **Keine IDs, Felder oder Werte erfinden.** Katalog und Schema
-  sind die Wahrheit; die Validierung ist streng und das ist Absicht.
-- **Nach Code-Änderungen Tests laufen lassen:**
+- **Do not change the original engines.** The user's engine files
+  outside this package are taboo; inside the package, only change
+  if the task explicitly requires it.
+- **Do not change gains on your own authority.** The instrument gains are
+  RMS-calibrated, but not finally approved by ear: Meow, PT-20 and
+  others still sound too loud despite equal RMS, and the gain
+  philosophy is open (see open points). Mix via track `gain` and velocity.
+- **No new required dependencies.** The package only needs
+  numpy + PyYAML; pygame stays optional for playback.
+- **Synthesis stays pygame-free.** pygame only in the
+  playback layer, never in the engine/renderer.
+- **Do not invent IDs, fields or values.** Catalog and schema
+  are the truth; validation is strict and that is intentional.
+- **After code changes, run the tests:**
 
   ```
   python -m unittest discover -s tests
   ```
 
-  Alle 47 Tests müssen grün sein, und die Beispielsongs müssen
-  weiter rendern (deterministisch, gleicher Seed = gleiche WAV).
+  All 47 tests must be green, and the example songs must
+  still render (deterministically, same seed = same WAV).
 
-## Offene Punkte (ehrlich benennen, nicht kaschieren)
+## Open points (name them honestly, do not paper over them)
 
-- **PT-20-/Church-Bells-Hörprobe:** Die Gains sind gemessen
-  kalibriert, das Ohr-Urteil des Nutzers zur A/B-Probe
-  (`examples/pt20_and_bells.yaml`) steht noch aus.
-- **Run-Button-Gerätetest:** Ob die Wiedergabe per
-  `pydroid_play.py` + Run-Button auf dem Handy wirklich Ton
-  ausgibt, ist noch nicht bestätigt. Bis dahin gilt: Rendern ist
-  bewiesen, Abspielen auf dem Handy ist der offene Punkt.
-- MCP-Server und VS-Code-Extension gibt es noch nicht; sie kommen
-  nur, wenn sie sich lohnen. Bis dahin bist du die Agenten-Schicht
-  und die CLI dein Werkzeug.
+- **Gain philosophy open:** all 49 instruments are measured-calibrated
+  to the same RMS mean (0.085), but the user's listening verdict
+  (2026-12-19) is that Meow, PT-20 and others still sound too loud
+  despite equal RMS. He is against aligning all instruments exactly
+  to one level, especially since songs will still be mixed and
+  mastered. How gains should be set instead is not decided yet;
+  do not present the current calibration as final or approved.
+- **Run-button device test:** Whether playback via
+  `pydroid_play.py` + Run button on the phone really produces sound
+  is not yet confirmed. Until then: rendering is
+  proven, playback on the phone is the open point.
+- There is no MCP server or VS Code extension yet; they will only come
+  if they are worth it. Until then you are the agent layer
+  and the CLI is your tool.

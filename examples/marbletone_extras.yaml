@@ -1,7 +1,7 @@
-# MarbleTone-Extras: die 6 zusaetzlichen Instrumente + SFX in der einen
-# Engine. Jeder Abschnitt stellt ein Instrument vor (alle 4 Beats):
+# MarbleTone extras: the 6 additional instruments + SFX in the one
+# engine. Each section introduces one instrument (every 4 beats):
 # MT70 Chorus -> Jazz Organ 1 -> Wood Wind -> MT70 Xylophone ->
-# Casio Honky Tonk -> Violin, dazu Bass/Drums und ein SFX-Track.
+# Casio Honky Tonk -> Violin, plus bass/drums and an SFX track.
 title: MarbleTone Extras Demo
 bpm: 96
 seed: 7
@@ -60,7 +60,7 @@ tracks:
     events:
       - {beat: 28, note: A4, beats: 1.8, velocity: 1}
       - {beat: 30, note: E5, beats: 1.8, velocity: 3}
-  - name: E-Bass
+  - name: Electric Bass
     type: instrument
     instrument: electric_bass
     gain: 0.8
@@ -100,7 +100,7 @@ tracks:
       - {beat: 8, sfx: wall_tick}
       - {beat: 9, sfx: wall_tick}
       - {beat: 12, sfx: regrow_chime, frequency: 659.25}
-      - {beat: 16, sfx: magnet_whirr, duration: 1.0, gain: 0.7}  # klingt 2 s (Oktaven-Korrektur)
+      - {beat: 16, sfx: magnet_whirr, duration: 1.0, gain: 0.7}  # sounds for 2 s (octave correction)
       - {beat: 20, sfx: scare, gain: 0.7}
       - {beat: 24, sfx: super_launch}
       - {beat: 27.5, sfx: explosion_puff, gain: 0.5}

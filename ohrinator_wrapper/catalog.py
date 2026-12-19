@@ -1,7 +1,7 @@
-"""Katalog der einen Engine: 49 Instrumente, 8 Drums, 6 Styles, 14 SFX.
+"""Catalog of the one engine: 49 instruments, 8 drums, 6 styles, 14 SFX.
 
-Der Katalog ist die maschinenlesbare Wahrheit fuer Agenten: Was hier nicht
-steht, lehnt die Validierung ab (keine stillen Fallbacks der Engines).
+The catalog is the machine-readable truth for agents: anything not
+listed here is rejected by validation (no silent engine fallbacks).
 """
 from __future__ import annotations
 
@@ -9,10 +9,10 @@ from .engines import audio_engine, instrument_engine, marbletone_extras
 
 SAMPLE_RATE = 44100
 
-# Kategorien aus den Kommentargruppen von INSTRUMENT_CATALOG uebernommen.
+# Categories taken from the comment groups of INSTRUMENT_CATALOG.
 _CATEGORIES = {
-    "Tasteninstrumente": ["piano"],
-    "Elektrische/elektronische Tasteninstrumente": [
+    "Keyboard instruments": ["piano"],
+    "Electric/electronic keyboard instruments": [
         "electric_piano", "organ", "rhodes",
     ],
     "Synthesizer": [
@@ -25,13 +25,13 @@ _CATEGORIES = {
         "ek001_banjo", "ek001_flute", "ek001_guitar", "ek001_horn",
         "ek001_music_box", "ek001_organ", "ek001_piano", "ek001_violin",
     ],
-    "Saiteninstrumente": [
+    "String instruments": [
         "clean_guitar", "electric_bass", "contrabass", "bossa_guitar",
         "rock_guitar", "strings",
     ],
-    "Blasinstrumente": ["flute", "saxophone"],
-    "Weitere Instrumente": ["voice_aah", "xylophone"],
-    "Casio PT-20 (Rekonstruktion)": [
+    "Wind instruments": ["flute", "saxophone"],
+    "Other instruments": ["voice_aah", "xylophone"],
+    "Casio PT-20 (reconstruction)": [
         "pt20_piano", "pt20_organ", "pt20_flute", "pt20_guitar",
         "pt20_violin", "pt20_harpsichord", "pt20_horn", "pt20_banjo",
     ],
@@ -43,26 +43,26 @@ _ID_TO_CATEGORY = {
 DRUMS = ("kick", "snare", "rim", "cowbell", "clap", "hat", "tom", "crash")
 STYLES = tuple(audio_engine.STYLES)
 
-# Optionale Drum-Parameter und fuer welche Drum die Engine sie auswertet.
+# Optional drum parameters and for which drum the engine evaluates them.
 DRUM_OPTIONS = {
     "open": {"drums": ["hat"], "type": "boolean",
-             "description": "Offene Hi-Hat (nur hat)."},
+             "description": "Open hi-hat (hat only)."},
     "ghost": {"drums": ["snare"], "type": "boolean",
-              "description": "Ghost-Note (nur snare)."},
+              "description": "Ghost note (snare only)."},
     "pitch": {"drums": ["tom"], "type": "string",
               "enum": ["high", "mid", "low"],
-              "description": "Tom-Stimmung (nur tom)."},
+              "description": "Tom tuning (tom only)."},
 }
 
-# EK-001 hat nur vier rekonstruierte Stimmen; der Rest ist dort stumm.
+# EK-001 has only four reconstructed voices; the rest is silent there.
 EK001_AUDIBLE = ("kick", "snare", "hat", "cowbell")
 
 
 def instruments() -> list[dict]:
-    """Alle 49 Instrumente (43 Engine + 6 MarbleTone-Extras)."""
+    """All 49 instruments (43 engine + 6 MarbleTone extras)."""
     result = [
         {"id": iid, "label": label,
-         "category": _ID_TO_CATEGORY.get(iid, "Sonstige"),
+         "category": _ID_TO_CATEGORY.get(iid, "Other"),
          "source": "instrument_engine"}
         for iid, label in instrument_engine.INSTRUMENT_CATALOG
     ]
@@ -81,7 +81,7 @@ def instrument_ids() -> set[str]:
 
 
 def resolve_instrument(name) -> str | None:
-    """Instrumenten-ID oder Label -> kanonische ID, sonst None."""
+    """Instrument ID or label -> canonical ID, otherwise None."""
     if not isinstance(name, str):
         return None
     if name in instrument_ids():
@@ -96,10 +96,10 @@ SFX = tuple(marbletone_extras.SFX)
 
 
 def sfx_catalog() -> list[dict]:
-    """Alle SFX mit Parametern (Pflicht/Default/Bereich) als Dicts.
+    """All SFX with parameters (required/default/range) as dicts.
 
-    pitch (Halbtoene, Resampling) geht bei jedem SFX und steht
-    deshalb bei allen in den Parametern.
+    pitch (semitones, resampling) works for every SFX and is
+    therefore listed in the parameters of all of them.
     """
     result = []
     for sid, (_gen, spec, description, legacy) \
@@ -121,7 +121,7 @@ def sfx_catalog() -> list[dict]:
 
 
 def build_catalog() -> dict:
-    """Vollstaendiger Katalog als JSON-faehiges Dict."""
+    """Complete catalog as a JSON-ready dict."""
     return {
         "catalog_version": "proof-slice-3",
         "sample_rate": SAMPLE_RATE,
@@ -129,8 +129,8 @@ def build_catalog() -> dict:
         "instruments": instruments(),
         "instrument_velocity": {
             "type": "integer", "min": 1, "max": 3, "default": 2,
-            "description": "Velocity-Stufen 1-3, gemeinsame Kurve "
-                           "(0.58/0.82/1.0) inkl. MT-70/Violine/Casio.",
+            "description": "Velocity levels 1-3, shared curve "
+                           "(0.58/0.82/1.0) incl. MT-70/violin/Casio.",
         },
         "drums": [
             {"id": drum,
@@ -145,23 +145,23 @@ def build_catalog() -> dict:
         "drum_options": DRUM_OPTIONS,
         "sfx": sfx_catalog(),
         "notes": [
-            "Style 'ek001' hat nur kick, snare, geschlossene hat und cowbell; "
-            "rim/clap/tom/crash und offene hat sind dort stumm (Warnung).",
-            "'meow_additive' (Additive Meow) ist deterministisch "
-            "(gesaeter Atem-RNG) und gain-kalibriert auf RMS 0,085 "
-            "wie die anderen Instrumente.",
-            "Alle 14 SFX spielen standardmaessig eine Oktave tiefer "
-            "und doppelt so lang wie die rohe Generator-Sequenz "
-            "(In-Game-Klang, von kptnnss per Ohr bestaetigt "
-            "2026-12-19); tone/bass_fart sind Spiel-SFX, die von "
-            "ausserhalb aufgerufen wurden. SFX-pitch (Halbtoene "
-            "-24..+24) ist relativ dazu: pitch 0 = In-Game-Klang, "
-            "pitch +12 = rohe Sequenz; Resampling, Dauer skaliert.",
-            "Alle 49 Instrumente sind gain-kalibriert auf "
-            "RMS-Mittel 0,085 (Vel. 2, 0,5 s, MIDI 48/60/72), "
-            "zuletzt PT-20 und Church Bells am 2026-12-19.",
-            "MarbleTone-Extras (6 Instrumente, 14 SFX) sind pygame-frei "
-            "extrahiert; Doppelungen der MarbleTone-Datei wurden nicht "
-            "uebernommen.",
+            "Style 'ek001' has only kick, snare, closed hat, and cowbell; "
+            "rim/clap/tom/crash and open hat are silent there (warning).",
+            "'meow_additive' (Additive Meow) is deterministic "
+            "(seeded breath RNG) and gain-calibrated to RMS 0.085 "
+            "like the other instruments.",
+            "All 14 SFX play one octave lower by default "
+            "and twice as long as the raw generator sequence "
+            "(in-game sound, confirmed by ear by kptnnss "
+            "2026-12-19); tone/bass_fart are game SFX that were "
+            "called from outside. SFX pitch (semitones "
+            "-24..+24) is relative to that: pitch 0 = in-game sound, "
+            "pitch +12 = raw sequence; resampling, duration scales.",
+            "All 49 instruments are gain-calibrated to "
+            "RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), "
+            "most recently PT-20 and Church Bells on 2026-12-19.",
+            "MarbleTone extras (6 instruments, 14 SFX) were extracted "
+            "pygame-free; duplicates from the MarbleTone file were not "
+            "taken over.",
         ],
     }

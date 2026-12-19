@@ -1,6 +1,6 @@
-# Proof-Song: beweist die Kette YAML -> Validierung -> Render.
-# 12 Takte Am-F-C-G, Rhodes + E-Bass + Rock Guitar + Strings +
-# Synth Lead (ab Takt 9) + Rock-Drums aus Pattern-Strings.
+# Proof song: proves the chain YAML -> validation -> render.
+# 12 bars of Am-F-C-G, Rhodes + electric bass + rock guitar + strings +
+# synth lead (from bar 9) + rock drums from pattern strings.
 title: Proof-Slice Demo
 bpm: 112
 seed: 42
@@ -23,7 +23,7 @@ tracks:
       - {beat: 36, chord: [F3, A3, C4], beats: 3.8, velocity: 2}
       - {beat: 40, chord: [C4, E4, G4], beats: 3.8, velocity: 2}
       - {beat: 44, chord: [G3, B3, D4], beats: 3.8, velocity: 2}
-  - name: E-Bass
+  - name: Electric Bass
     type: instrument
     instrument: electric_bass
     gain: 0.95

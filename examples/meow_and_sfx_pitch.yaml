@@ -1,15 +1,15 @@
-# Katze + SFX-Pitch: Additive Meow (meow_additive, deterministisch und
-# gain-kalibriert) mit Melodie ueber mehrere Tonhoehen/Velocities,
-# dazu Pitch-Leitern fuer collect_blip und pop (-12/-5/0/+7/+12
-# Halbtoene). Pitch ist relativ zum In-Game-Klang (pitch 0 = eine
-# Oktave unter der rohen Generator-Sequenz, pitch +12 = rohe
-# Sequenz) und Resampling: +12 klingt eine Oktave hoeher und ist
-# halb so lang, -12 eine Oktave tiefer und doppelt so lang.
-title: Katze und SFX-Pitch
+# Cat + SFX pitch: Additive Meow (meow_additive, deterministic and
+# gain-calibrated) with a melody across several pitches/velocities,
+# plus pitch ladders for collect_blip and pop (-12/-5/0/+7/+12
+# semitones). Pitch is relative to the in-game sound (pitch 0 = one
+# octave below the raw generator sequence, pitch +12 = raw
+# sequence) and resampling: +12 sounds one octave higher and is
+# half as long, -12 one octave lower and twice as long.
+title: Cat and SFX Pitch
 bpm: 96
 seed: 19
 tracks:
-  - name: Katze
+  - name: Cat
     type: instrument
     instrument: meow_additive
     gain: 1.0
@@ -37,7 +37,7 @@ tracks:
       - {beat: 12, chord: [G3, B3, D4], beats: 3.8, velocity: 2}
       - {beat: 16, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
       - {beat: 28, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
-  - name: E-Bass
+  - name: Electric Bass
     type: instrument
     instrument: electric_bass
     gain: 0.7
@@ -66,18 +66,18 @@ tracks:
     type: sfx
     gain: 0.9
     events:
-      # collect_blip: -12 / -5 / 0 / +7 / +12 Halbtoene
+      # collect_blip: -12 / -5 / 0 / +7 / +12 semitones
       - {beat: 20, sfx: collect_blip, pitch: -12}
       - {beat: 21, sfx: collect_blip, pitch: -5}
       - {beat: 22, sfx: collect_blip, pitch: 0}
       - {beat: 23, sfx: collect_blip, pitch: 7}
       - {beat: 24, sfx: collect_blip, pitch: 12}
-      # pop: dieselbe Leiter
+      # pop: same ladder
       - {beat: 25, sfx: pop, pitch: -12}
       - {beat: 26, sfx: pop, pitch: -5}
       - {beat: 27, sfx: pop, pitch: 0}
       - {beat: 28, sfx: pop, pitch: 7}
       - {beat: 29, sfx: pop, pitch: 12}
-      # frequency-SFX: pitch wirkt multiplikativ zur Frequenz
+      # frequency SFX: pitch acts multiplicatively on the frequency
       - {beat: 30, sfx: regrow_chime, frequency: 659.25, pitch: 12}
       - {beat: 31, sfx: fanfare, pitch: 0}

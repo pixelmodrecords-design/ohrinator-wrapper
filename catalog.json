@@ -6,25 +6,25 @@
     {
       "id": "piano",
       "label": "Piano",
-      "category": "Tasteninstrumente",
+      "category": "Keyboard instruments",
       "source": "instrument_engine"
     },
     {
       "id": "electric_piano",
       "label": "E-Piano",
-      "category": "Elektrische/elektronische Tasteninstrumente",
+      "category": "Electric/electronic keyboard instruments",
       "source": "instrument_engine"
     },
     {
       "id": "organ",
       "label": "Organ",
-      "category": "Elektrische/elektronische Tasteninstrumente",
+      "category": "Electric/electronic keyboard instruments",
       "source": "instrument_engine"
     },
     {
       "id": "rhodes",
       "label": "Rhodes",
-      "category": "Elektrische/elektronische Tasteninstrumente",
+      "category": "Electric/electronic keyboard instruments",
       "source": "instrument_engine"
     },
     {
@@ -156,109 +156,109 @@
     {
       "id": "clean_guitar",
       "label": "Clean Guitar",
-      "category": "Saiteninstrumente",
+      "category": "String instruments",
       "source": "instrument_engine"
     },
     {
       "id": "electric_bass",
       "label": "E-Bass",
-      "category": "Saiteninstrumente",
+      "category": "String instruments",
       "source": "instrument_engine"
     },
     {
       "id": "contrabass",
       "label": "Kontrabass",
-      "category": "Saiteninstrumente",
+      "category": "String instruments",
       "source": "instrument_engine"
     },
     {
       "id": "bossa_guitar",
       "label": "Nylon Guitar",
-      "category": "Saiteninstrumente",
+      "category": "String instruments",
       "source": "instrument_engine"
     },
     {
       "id": "rock_guitar",
       "label": "Rock Guitar",
-      "category": "Saiteninstrumente",
+      "category": "String instruments",
       "source": "instrument_engine"
     },
     {
       "id": "strings",
       "label": "Strings",
-      "category": "Saiteninstrumente",
+      "category": "String instruments",
       "source": "instrument_engine"
     },
     {
       "id": "flute",
       "label": "Flöte",
-      "category": "Blasinstrumente",
+      "category": "Wind instruments",
       "source": "instrument_engine"
     },
     {
       "id": "saxophone",
       "label": "Saxophon",
-      "category": "Blasinstrumente",
+      "category": "Wind instruments",
       "source": "instrument_engine"
     },
     {
       "id": "voice_aah",
       "label": "Voice AAH",
-      "category": "Weitere Instrumente",
+      "category": "Other instruments",
       "source": "instrument_engine"
     },
     {
       "id": "xylophone",
       "label": "Xylophon",
-      "category": "Weitere Instrumente",
+      "category": "Other instruments",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_piano",
       "label": "PT-20 Piano",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_organ",
       "label": "PT-20 Organ",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_flute",
       "label": "PT-20 Flute",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_guitar",
       "label": "PT-20 Guitar",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_violin",
       "label": "PT-20 Violin",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_harpsichord",
       "label": "PT-20 Harpsichord",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_horn",
       "label": "PT-20 Horn",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
       "id": "pt20_banjo",
       "label": "PT-20 Banjo",
-      "category": "Casio PT-20 (Rekonstruktion)",
+      "category": "Casio PT-20 (reconstruction)",
       "source": "instrument_engine"
     },
     {
@@ -294,7 +294,7 @@
     {
       "id": "violin_bowed",
       "label": "Violin",
-      "category": "MarbleTone (Violine)",
+      "category": "MarbleTone (Violin)",
       "source": "marbletone_extras"
     }
   ],
@@ -303,7 +303,7 @@
     "min": 1,
     "max": 3,
     "default": 2,
-    "description": "Velocity-Stufen 1-3, gemeinsame Kurve (0.58/0.82/1.0) inkl. MT-70/Violine/Casio."
+    "description": "Velocity levels 1-3, shared curve (0.58/0.82/1.0) incl. MT-70/violin/Casio."
   },
   "drums": [
     {
@@ -365,14 +365,14 @@
         "hat"
       ],
       "type": "boolean",
-      "description": "Offene Hi-Hat (nur hat)."
+      "description": "Open hi-hat (hat only)."
     },
     "ghost": {
       "drums": [
         "snare"
       ],
       "type": "boolean",
-      "description": "Ghost-Note (nur snare)."
+      "description": "Ghost note (snare only)."
     },
     "pitch": {
       "drums": [
@@ -384,13 +384,13 @@
         "mid",
         "low"
       ],
-      "description": "Tom-Stimmung (nur tom)."
+      "description": "Tom tuning (tom only)."
     }
   },
   "sfx": [
     {
       "id": "pop",
-      "description": "Platzen: Rausch-Pop mit fallendem Sinus",
+      "description": "Burst: noise pop with falling sine",
       "legacy": false,
       "params": {
         "pitch": {
@@ -398,7 +398,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -411,7 +411,7 @@
     },
     {
       "id": "collect_blip",
-      "description": "Aufsteigender Doppel-Blip (620/930 Hz)",
+      "description": "Rising double blip (620/930 Hz)",
       "legacy": false,
       "params": {
         "pitch": {
@@ -419,7 +419,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -432,7 +432,7 @@
     },
     {
       "id": "magnet_whirr",
-      "description": "Magnet-Surren, 90 Hz mit Vibrato",
+      "description": "Magnet whirr, 90 Hz with vibrato",
       "legacy": false,
       "params": {
         "pitch": {
@@ -440,7 +440,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -453,7 +453,7 @@
     },
     {
       "id": "high_tom",
-      "description": "Hohe Tom, Pitch faellt von 260 Hz",
+      "description": "High tom, pitch falls from 260 Hz",
       "legacy": false,
       "params": {
         "pitch": {
@@ -461,7 +461,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -474,7 +474,7 @@
     },
     {
       "id": "scare",
-      "description": "Hohes Quieken mit Vibrato",
+      "description": "High squeak with vibrato",
       "legacy": false,
       "params": {
         "pitch": {
@@ -482,7 +482,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -495,7 +495,7 @@
     },
     {
       "id": "super_end",
-      "description": "Abfallender Glide (Superkraft verpufft)",
+      "description": "Falling glide (superpower fizzles out)",
       "legacy": false,
       "params": {
         "pitch": {
@@ -503,7 +503,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -516,7 +516,7 @@
     },
     {
       "id": "wall_tick",
-      "description": "Kurzer Wand-Tick (1050/2600 Hz)",
+      "description": "Short wall tick (1050/2600 Hz)",
       "legacy": false,
       "params": {
         "pitch": {
@@ -524,7 +524,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -537,7 +537,7 @@
     },
     {
       "id": "regrow_chime",
-      "description": "Weiche Glocke auf gegebener Frequenz",
+      "description": "Soft bell at the given frequency",
       "legacy": false,
       "params": {
         "pitch": {
@@ -545,7 +545,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "frequency": {
           "required": true,
@@ -563,7 +563,7 @@
     },
     {
       "id": "explosion_puff",
-      "description": "Gefiltertes Rausch-Puff mit Bass-Thump",
+      "description": "Filtered noise puff with bass thump",
       "legacy": false,
       "params": {
         "pitch": {
@@ -571,7 +571,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -584,7 +584,7 @@
     },
     {
       "id": "super_launch",
-      "description": "Aufsteigender Launch-Sweep mit Rauschen",
+      "description": "Rising launch sweep with noise",
       "legacy": false,
       "params": {
         "pitch": {
@@ -592,7 +592,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -605,7 +605,7 @@
     },
     {
       "id": "fanfare",
-      "description": "Victory-Fanfare (Dur-Skala ab root, Default F3)",
+      "description": "Victory fanfare (major scale from root, default F3)",
       "legacy": false,
       "params": {
         "pitch": {
@@ -613,7 +613,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "root": {
           "required": false,
@@ -626,7 +626,7 @@
     },
     {
       "id": "miss",
-      "description": "Fallender Fehl-Ton",
+      "description": "Falling miss tone",
       "legacy": false,
       "params": {
         "pitch": {
@@ -634,7 +634,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "duration": {
           "required": false,
@@ -647,7 +647,7 @@
     },
     {
       "id": "tone",
-      "description": "Spiel-SFX (von aussen aufgerufen): Sinus + Oktave, Decay",
+      "description": "Game SFX (called from outside): sine + octave, decay",
       "legacy": true,
       "params": {
         "pitch": {
@@ -655,7 +655,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "frequency": {
           "required": true,
@@ -673,7 +673,7 @@
     },
     {
       "id": "bass_fart",
-      "description": "Spiel-SFX (von aussen aufgerufen): wobbelnder Bass",
+      "description": "Game SFX (called from outside): wobbling bass",
       "legacy": true,
       "params": {
         "pitch": {
@@ -681,7 +681,7 @@
           "default": 0,
           "min": -24.0,
           "max": 24.0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "frequency": {
           "required": true,
@@ -699,10 +699,10 @@
     }
   ],
   "notes": [
-    "Style 'ek001' hat nur kick, snare, geschlossene hat und cowbell; rim/clap/tom/crash und offene hat sind dort stumm (Warnung).",
-    "'meow_additive' (Additive Meow) ist deterministisch (gesaeter Atem-RNG) und gain-kalibriert auf RMS 0,085 wie die anderen Instrumente.",
-    "Alle 14 SFX spielen standardmaessig eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz (In-Game-Klang, von kptnnss per Ohr bestaetigt 2026-12-19); tone/bass_fart sind Spiel-SFX, die von ausserhalb aufgerufen wurden. SFX-pitch (Halbtoene -24..+24) ist relativ dazu: pitch 0 = In-Game-Klang, pitch +12 = rohe Sequenz; Resampling, Dauer skaliert.",
-    "Alle 49 Instrumente sind gain-kalibriert auf RMS-Mittel 0,085 (Vel. 2, 0,5 s, MIDI 48/60/72), zuletzt PT-20 und Church Bells am 2026-12-19.",
-    "MarbleTone-Extras (6 Instrumente, 14 SFX) sind pygame-frei extrahiert; Doppelungen der MarbleTone-Datei wurden nicht uebernommen."
+    "Style 'ek001' has only kick, snare, closed hat, and cowbell; rim/clap/tom/crash and open hat are silent there (warning).",
+    "'meow_additive' (Additive Meow) is deterministic (seeded breath RNG) and gain-calibrated to RMS 0.085 like the other instruments.",
+    "All 14 SFX play one octave lower by default and twice as long as the raw generator sequence (in-game sound, confirmed by ear by kptnnss 2026-12-19); tone/bass_fart are game SFX that were called from outside. SFX pitch (semitones -24..+24) is relative to that: pitch 0 = in-game sound, pitch +12 = raw sequence; resampling, duration scales.",
+    "All 49 instruments are gain-calibrated to RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), most recently PT-20 and Church Bells on 2026-12-19.",
+    "MarbleTone extras (6 instruments, 14 SFX) were extracted pygame-free; duplicates from the MarbleTone file were not taken over."
   ]
 }

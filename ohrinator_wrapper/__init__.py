@@ -1,7 +1,7 @@
-"""OHRINATOR Wrapper-API – Proof-Slice.
+"""OHRINATOR Wrapper API – proof slice.
 
-YAML ist das Song-Autorformat, JSON liefert Katalog, Schema, kanonische
-Form und Render-Report. Siehe README.md.
+YAML is the song authoring format; JSON provides the catalog, schema,
+canonical form, and render report. See README.md.
 """
 from .catalog import build_catalog
 from .playback import (

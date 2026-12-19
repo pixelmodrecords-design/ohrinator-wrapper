@@ -1,6 +1,6 @@
-"""Tests fuer den Proof-Slice (unittest, keine Zusatz-Frameworks).
+"""Tests for the proof slice (unittest, no extra frameworks).
 
-Start aus dem proof-slice-Ordner:  python3 -m unittest discover -s tests -v
+Run from the proof-slice folder:  python3 -m unittest discover -s tests -v
 """
 import copy
 import subprocess
@@ -85,7 +85,7 @@ class TestValidation(unittest.TestCase):
         piano = canonical["tracks"][0]
         self.assertEqual(piano["events"][0]["notes"], [60, 64, 67])
         drums = canonical["tracks"][1]
-        # Pattern wurde in explizite Events expandiert: 2+2+8 Hits.
+        # Pattern was expanded into explicit events: 2+2+8 hits.
         self.assertEqual(len(drums["events"]), 12)
         self.assertTrue(all(e["source"] == "pattern"
                             for e in drums["events"]))
@@ -148,8 +148,8 @@ class TestRender(unittest.TestCase):
         canonical, warnings = validate_song(copy.deepcopy(MINI_SONG))
         mix, report = render_song(canonical, warnings)
         self.assertEqual(mix.shape[1], 2)
-        # Letzter Hit bei Beat 3,5 (+0,25) bei 120 BPM = 1,875 s
-        # plus 1,2 s Ausklang.
+        # Last hit at beat 3.5 (+0.25) at 120 BPM = 1.875 s
+        # plus 1.2 s tail.
         self.assertAlmostEqual(report["duration_seconds"], 3.075, delta=0.05)
         self.assertGreater(report["peak"], 0.1)
         self.assertLessEqual(report["peak"], 0.98)
@@ -179,7 +179,8 @@ class TestMarbleToneExtras(unittest.TestCase):
             self.assertTrue(np.all(np.isfinite(sig)), iid)
             rms = float(np.sqrt(np.mean(sig ** 2)))
             self.assertGreater(rms, 0.01, iid)
-            # Gain-kalibriert: Vel.-2-RMS-Mittel um 0,085 (MIDI 60 nah dran)
+            # Gain-calibrated: velocity-2 RMS mean around 0.085
+            # (MIDI 60 close to it)
             self.assertLess(rms, 0.2, iid)
 
     def test_velocity_curve_mt70_violin_casio(self):
@@ -264,7 +265,7 @@ class TestSfxPitch(unittest.TestCase):
             marbletone_extras.sfx_duration("collect_blip", {}, pitch=12),
             marbletone_extras.sfx_duration("collect_blip", {}) / 2,
             delta=1e-9)
-        # Auch Fanfare (feste Dauer) und frequency-SFX transponieren.
+        # Fanfare (fixed duration) and frequency SFX transpose too.
         fanfare = marbletone_extras.render_sfx("fanfare", pitch=12)
         self.assertAlmostEqual(
             len(fanfare) / 44100,
@@ -279,9 +280,9 @@ class TestSfxPitch(unittest.TestCase):
                                2 ** (-7 / 12), delta=0.01)
 
     def test_pitch_zero_is_ingame_octave_below_raw(self):
-        # Oktaven-Korrektur (kptnnss, Hoerbestaetigung 2026-12-19):
-        # pitch 0 = In-Game-Klang = altes pitch -12, pitch +12 =
-        # bisheriger Klang (rohe Generator-Sequenz). Alle 14 SFX.
+        # Octave correction (kptnnss, confirmed by ear 2026-12-19):
+        # pitch 0 = in-game sound = old pitch -12, pitch +12 =
+        # previous sound (raw generator sequence). All 14 SFX.
         self.assertEqual(marbletone_extras.SFX_BASE_PITCH, -12.0)
         self.assertEqual(len(marbletone_extras.SFX), 14)
         for name, (_gen, spec, _desc, _legacy) \
@@ -293,7 +294,7 @@ class TestSfxPitch(unittest.TestCase):
             raw = marbletone_extras.render_sfx(
                 name, pitch=12, **kwargs)
             self.assertTrue(np.array_equal(ingame, zero), name)
-            # Doppelt so lang wie die rohe Sequenz ...
+            # Twice as long as the raw sequence ...
             self.assertAlmostEqual(len(ingame) / len(raw), 2.0,
                                    delta=0.01, msg=name)
             self.assertAlmostEqual(
@@ -301,8 +302,8 @@ class TestSfxPitch(unittest.TestCase):
                 2 * marbletone_extras.sfx_duration(
                     name, kwargs, pitch=12),
                 delta=1e-9, msg=name)
-            # ... und exakt das Resampling der rohen Sequenz auf
-            # halbe Geschwindigkeit (altes pitch -12).
+            # ... and exactly the resampling of the raw sequence at
+            # half speed (old pitch -12).
             positions = np.arange(len(ingame)) * 0.5
             expected = np.interp(positions, np.arange(len(raw)), raw)
             self.assertTrue(np.allclose(ingame, expected), name)
@@ -312,7 +313,7 @@ class TestSfxPitch(unittest.TestCase):
         song["tracks"].append(
             {"name": "FX", "type": "sfx",
              "events": [{"beat": 0, "sfx": "pop", "pitch": 99},
-                        {"beat": 1, "sfx": "pop", "pitch": "hoch"},
+                        {"beat": 1, "sfx": "pop", "pitch": "high"},
                         {"beat": 2, "sfx": "pop", "pitch": -24.5}]})
         errors = errors_of(song)
         self.assertTrue(any("events[0].pitch" in e for e in errors),
@@ -374,15 +375,15 @@ class TestMeow(unittest.TestCase):
                     "meow_additive", midi, 0.5, velocity) ** 2)))
                 for midi in (48, 60, 72)]
             means.append(float(np.mean(rms)))
-        # Ziel wie alle Instrumente: Vel.-2-Mittel 0,085.
+        # Target like all instruments: velocity-2 mean 0.085.
         self.assertAlmostEqual(means[1], 0.085, delta=0.002)
         self.assertLess(means[0], means[1])
         self.assertLess(means[1], means[2])
 
     def test_all_instruments_gain_calibrated(self):
-        # Alle 49 Instrumente (Engine + MarbleTone-Extras) auf
-        # RMS-Mittel 0,085 (Vel. 2, 0,5 s, MIDI 48/60/72) und
-        # Vel.-3-Peak <= 0,72. Zuletzt PT-20/Church Bells 2026-12-19.
+        # All 49 instruments (engine + MarbleTone extras) at an
+        # RMS mean of 0.085 (velocity 2, 0.5 s, MIDI 48/60/72) and
+        # velocity-3 peak <= 0.72. Most recently PT-20/Church Bells 2026-12-19.
         renderers = [(iid, instrument_engine.render_note)
                      for iid, _ in instrument_engine.INSTRUMENT_CATALOG]
         renderers += [(iid, marbletone_extras.render_note)
@@ -400,7 +401,7 @@ class TestMeow(unittest.TestCase):
     def test_meow_track_no_warning_and_deterministic(self):
         song = copy.deepcopy(MINI_SONG)
         song["tracks"][0] = {
-            "name": "Katze", "type": "instrument",
+            "name": "Cat", "type": "instrument",
             "instrument": "meow_additive",
             "events": [{"beat": 0, "note": "E5", "beats": 1,
                         "velocity": 2},
@@ -431,7 +432,7 @@ class FakeRawPlayer:
 
 
 class FakeBackend:
-    """Zeichnet jeden Start auf und prueft die WAV im Moment des Starts."""
+    """Records every start and checks the WAV at the moment of starting."""
 
     name = "fake"
 
@@ -464,7 +465,7 @@ class FakeMediaPlayer(FakeRawPlayer):
 
 
 class FakePygameChannel:
-    """pygame-Channel: busy, bis stop() oder Poll-Budget aufgebraucht."""
+    """pygame channel: busy until stop() or the poll budget is used up."""
 
     def __init__(self, busy_polls=None):
         self.busy_polls = busy_polls
@@ -513,7 +514,7 @@ class FakePygameMixer:
         self.initialized = (kwargs.get("frequency"), kwargs.get("size"),
                             kwargs.get("channels"))
 
-    def Sound(self, path):  # noqa: N802 - pygame-API
+    def Sound(self, path):  # noqa: N802 - pygame API
         sound = FakePygameSound(self, path)
         self.sounds.append(sound)
         return sound
@@ -596,12 +597,12 @@ class TestPlayback(unittest.TestCase):
             self.assertTrue(Path(mixer.sounds[0].path).is_file())
             self.assertEqual(Path(mixer.sounds[0].path).parent.name,
                              "generated")
-            # wait=True hat bis zum Kanal-Ende gewartet und freigegeben.
+            # wait=True waited until the channel ended and released it.
             self.assertFalse(handle.is_playing())
             self.assertGreaterEqual(mixer.channel.stop_calls, 1)
 
     def test_pygame_backend_stop(self):
-        fake_pygame = make_fake_pygame()    # busy bis stop()
+        fake_pygame = make_fake_pygame()    # busy until stop()
         backend = playback._PygameBackend(fake_pygame)
         with tempfile.TemporaryDirectory() as tmp:
             handle = playback.play_samples(
@@ -612,7 +613,7 @@ class TestPlayback(unittest.TestCase):
             handle.stop()
             self.assertFalse(handle.is_playing())
             self.assertEqual(fake_pygame.mixer.channel.stop_calls, 1)
-            # Mixer bleibt initialisiert, zweite Wiedergabe geht.
+            # Mixer stays initialized, a second playback works.
             handle2 = playback.play_samples(
                 np.zeros(4410), stem="mini", wait=False,
                 backend=backend,
@@ -646,7 +647,7 @@ class TestPlayback(unittest.TestCase):
                                    "android.intent.action.VIEW"])
         self.assertIn("file:///storage/emulated/0/x.wav", cmd)
         self.assertIn("audio/x-wav", cmd)
-        player.stop()               # No-Op, darf nicht werfen
+        player.stop()               # no-op, must not raise
         self.assertFalse(player.isPlaying())
         denied = subprocess.CompletedProcess(
             args=[], returncode=0, stdout="",
@@ -672,14 +673,14 @@ class TestPlayback(unittest.TestCase):
     def test_generated_fallback_to_temp_with_note(self):
         with tempfile.TemporaryDirectory() as tmp:
             blocker = Path(tmp) / "blocker"
-            blocker.write_text("kein Ordner", encoding="utf-8")
+            blocker.write_text("not a folder", encoding="utf-8")
             fake = FakeBackend()
             handle = playback.play_samples(
                 np.zeros(4410), stem="mini", backend=fake,
                 generated_dir=blocker / "generated")
-            self.assertTrue(any("nicht beschreibbar" in warning
+            self.assertTrue(any("not writable" in warning
                                 for warning in handle.warnings))
-            # Temp-Fallback wird nach wait=True aufgeraeumt.
+            # Temp fallback is cleaned up after wait=True.
             self.assertFalse(Path(fake.calls[0]["path"]).exists())
 
     def test_no_jnienv_hint(self):
@@ -744,7 +745,7 @@ class TestPlayback(unittest.TestCase):
             self.assertTrue(call["exists"])
             self.assertEqual(call["channels"], 2)
             self.assertGreater(call["peak"], 0)
-            # WAV bleibt in generated/ erhalten, sprechender Name.
+            # WAV is kept in generated/, descriptive name.
             wav_path = Path(call["path"])
             self.assertTrue(wav_path.is_file())
             self.assertEqual(wav_path.parent, generated)
@@ -781,16 +782,16 @@ class TestPlayback(unittest.TestCase):
                 self.assertGreater(handle.duration, 0)
                 self.assertTrue(Path(handle.path).is_file())
                 self.assertEqual(Path(handle.path).parent, generated)
-            # Preview nutzt dieselbe Oktaven-Korrektur: pop bei
-            # pitch 0 dauert doppelt so lang wie bei pitch +12.
+            # Preview uses the same octave correction: pop at
+            # pitch 0 lasts twice as long as at pitch +12.
             fake0, fake12 = FakeBackend(), FakeBackend()
             h0 = playback.preview_sfx(
                 "pop", pitch=0, backend=fake0, generated_dir=generated)
             h12 = playback.preview_sfx(
                 "pop", pitch=12, backend=fake12,
                 generated_dir=generated)
-            # (Preview haengt einen Tail an, daher Differenz
-            # statt Verhaeltnis: pop roh 0,16 s, In-Game 0,32 s.)
+            # (Preview appends a tail, hence difference
+            # instead of ratio: pop raw 0.16 s, in-game 0.32 s.)
             self.assertAlmostEqual(h0.duration - h12.duration, 0.16,
                                    delta=0.02)
             names = [p.name for p in generated.glob("*.wav")]
@@ -839,7 +840,7 @@ class TestCli(unittest.TestCase):
                 "    events: [{beat: 0, note: C4}]\n")
             bad = Path(tmp) / "bad.yaml"
             bad.write_text(good.read_text().replace("piano", "nope"))
-            env_cwd = root  # Paket liegt im proof-slice-Ordner
+            env_cwd = root  # package lives in the proof-slice folder
             ok = self.run_cli("validate", str(good), cwd=env_cwd)
             self.assertEqual(ok.returncode, 0, ok.stderr)
             fail = self.run_cli("validate", str(bad), cwd=env_cwd)
@@ -851,7 +852,7 @@ class TestCli(unittest.TestCase):
         fail = self.run_cli("preview", "instrument", "didgeridoo",
                             cwd=root)
         self.assertEqual(fail.returncode, 1, fail.stderr)
-        self.assertIn("unbekanntes Instrument", fail.stderr)
+        self.assertIn("unknown instrument", fail.stderr)
         fail = self.run_cli("preview", "sfx", "regrow_chime", cwd=root)
         self.assertEqual(fail.returncode, 1, fail.stderr)
         self.assertIn("frequency", fail.stderr)

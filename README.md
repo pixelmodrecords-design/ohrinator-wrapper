@@ -1,185 +1,221 @@
-# OHRINATOR Wrapper-API – Proof-Slice
+# OHRINATOR Wrapper API – Proof Slice
 
-Erster lauffähiger Ausschnitt der Wrapper-API aus dem Design v0.3:
-Ein Agent schreibt einen Song als **YAML**, die **JSON**-Seite liefert
-Katalog, Schema, kanonische Song-Form und Render-Report, und die CLI
-validiert und rendert daraus eine Stereo-WAV. Gebaut auf der einen Engine: Drums + 43 Instrumente als
-Kopien (einzige Abweichung: die Katze, siehe unten), plus die
-zusätzlichen MarbleTone-Sounds (6 Instrumente, 14 SFX), die aus der
-MarbleTone-Datei extrahiert wurden – ohne deren eingebettete
-Engine-Doppelungen. Die Synthese ist pygame-frei; nur die
-Wiedergabe auf dem Handy nutzt optional `pygame.mixer`.
+First runnable slice of the wrapper API from design v0.3:
+an agent writes a song as **YAML**, the **JSON** side provides
+the catalog, schema, canonical song form and render report, and the CLI
+validates it and renders a stereo WAV from it. Built on the one engine: drums + 43 instruments as
+copies (the only deviation: the cat, see below), plus the
+additional MarbleTone sounds (6 instruments, 14 SFX) extracted from the
+MarbleTone file – without its embedded
+engine duplications. Synthesis is pygame-free; only
+playback on the phone optionally uses `pygame.mixer`.
 
-**Für LLM-Agenten:** [AGENTS.md](AGENTS.md) ist die
-Gebrauchsanweisung für ein LLM, das dieses Paket als Ganzes liest –
-Dateikarte, Schnellstart, Songformat, Arbeitsablauf-Checkliste,
-Gesprächsleitfaden/Dialogbaum, Pydroid-Besonderheiten und Grenzen.
-Damit kann ein Agent direkt loslegen, ohne den Code zu lesen.
+**For LLM agents:** [AGENTS.md](AGENTS.md) is the
+instruction manual for an LLM reading this package as a whole –
+file map, quick start, song format, workflow checklist,
+conversation guide/dialogue tree, Pydroid specifics and limits.
+With it, an agent can get started right away without reading the code.
 
-## Was das ist – und was nicht
+## What this is – and what it is not
 
-**Ist:** der Beweis der ganzen Kette (Katalog → YAML-Song → strenge
-Validierung → deterministischer Render → Report) mit der einen Engine:
-49 Instrumente, 8 Drums in 6 Styles, 14 SFX. Schlank gehalten, aber
-echt: kein Mock, keine Platzhalter.
+**Is:** proof of the whole chain (catalog → YAML song → strict
+validation → deterministic render → report) with the one engine:
+49 instruments, 8 drums in 6 styles, 14 SFX. Kept lean, but
+real: no mock, no placeholders.
 
-**MarbleTone-Befund:** Die gelieferte MarbleTone-Datei (1.429 Zeilen)
-enthielt die komplette Instrument- und Drum-Engine eingebettet – alle
-31 bzw. 26 Funktionen identisch zu den vorhandenen Engines, dazu
-14 der 20 kuratierten Instrumente und alle 11 Drum-IDs als Duplikate.
-Übernommen wurden nur die Sounds, die es sonst nirgends gab:
+**MarbleTone finding:** The supplied MarbleTone file (1,429 lines)
+contained the complete instrument and drum engine embedded – all
+31 and 26 functions respectively identical to the existing engines, plus
+14 of the 20 curated instruments and all 11 drum IDs as duplicates.
+Only the sounds that existed nowhere else were taken over:
 MT70 Chorus, MT70 Jazz Organ 1, MT70 Wood Wind, MT70 Xylophone,
-Casio Honky Tonk, Violin sowie alle 14 SFX: die 12 registrierten
-plus `tone` und `bass_fart`, die ebenfalls Spiel-SFX sind, aber von
-außerhalb des Moduls aufgerufen wurden (vermutlich `objects.py`)
-und deshalb nicht in der SFX-Registry stehen.
-Pygame steckte nur in der Ausgabeschicht (`pygame.mixer.Sound`,
-`get_*_sound`, `play`); die Synthese war schon NumPy. Das Extras-Modul
-ist komplett pygame-frei – die Hypothese stimmt. Velocity ist
-nachgerüstet: MT-70 und Violine laufen über dieselbe Kurve wie die
-Engine (1: 0,58 / 2: 0,82 / 3: 1,0), Casio ist darauf vereinheitlicht.
-Die Output-Gains der 6 neuen Instrumente sind auf RMS-Mittel 0,085
-kalibriert (Velocity 2, 0,5 s, MIDI 48/60/72), wie bei den anderen.
-Alle 14 SFX sind tonhöhenvariabel (`pitch` in Halbtönen, siehe
-Songformat) und spielen standardmäßig eine Oktave tiefer und
-doppelt so lang wie die rohe Generator-Sequenz: kptnnss hat am
-2026-12-19 per Ohr bestätigt, dass sie im Spiel definitiv eine
-Oktave tiefer gespielt haben (Mono-Buffer, Stereo-Mixer).
-`pitch: 0` ist also der In-Game-Klang, `pitch: 12` die rohe
-Sequenz.
+Casio Honky Tonk, Violin, and all 14 SFX: the 12 registered ones
+plus `tone` and `bass_fart`, which are also game SFX but were called
+from outside the module (probably `objects.py`)
+and therefore are not in the SFX registry.
+Pygame was only in the output layer (`pygame.mixer.Sound`,
+`get_*_sound`, `play`); synthesis was already NumPy. The extras module
+is completely pygame-free – the hypothesis holds. Velocity is
+retrofitted: MT-70 and Violin run on the same curve as the
+engine (1: 0.58 / 2: 0.82 / 3: 1.0), Casio is unified onto it.
+The output gains of the 6 new instruments are calibrated to an RMS mean of 0.085
+(velocity 2, 0.5 s, MIDI 48/60/72), as with the others.
+All 14 SFX are pitch-variable (`pitch` in semitones, see
+song format) and by default play one octave lower and
+twice as long as the raw generator sequence: kptnnss confirmed
+by ear on 2026-12-19 that in the game they definitely played one
+octave lower (mono buffer, stereo mixer).
+`pitch: 0` is therefore the in-game sound, `pitch: 12` the raw
+sequence.
 
-**Die Katze:** `meow_additive` (Additive Meow) ist fest im System –
-im Katalog, pitchvariabel über die Note, Velocity 1–3. Zwei Fixes in
-der Paket-Kopie der Engine (Originaldatei unverändert): Das
-Atemrauschen lief über ungesätes `np.random.normal` und war die
-einzige nicht-deterministische Stelle; jetzt gesäter RNG, gleicher
-Klangcharakter, bit-identische Re-Renders. Und der Gain ist
-nachkalibriert: RMS-Mittel (Velocity 2, 0,5 s, MIDI 48/60/72) war
-0,071 statt Ziel 0,085, Output-Gain 1,150 → 1,374, jetzt 0,085.
+**The cat:** `meow_additive` (Additive Meow) is firmly in the system –
+in the catalog, pitch-variable via the note, velocity 1–3. Two fixes in
+the package copy of the engine (original file unchanged): the
+breath noise ran on unseeded `np.random.normal` and was the
+only non-deterministic spot; now a seeded RNG, same
+sound character, bit-identical re-renders. And the gain is
+recalibrated: RMS mean (velocity 2, 0.5 s, MIDI 48/60/72) was
+0.071 instead of the 0.085 target, output gain 1.150 → 1.374, now 0.085.
 
-**PT-20 und Church Bells:** ebenfalls nachkalibriert (2026-12-19).
-Die acht PT-20-Instrumente lagen bei RMS-Mitteln von 0,089 bis
-0,178 – die meisten also deutlich zu laut, PT-20 Piano mit 0,178
-gut doppelt so laut wie das Ziel –, Church Bells mit 0,061 zu
-leise. Jetzt liegen alle 49 Instrumente auf RMS-Mittel 0,085
-(Velocity 2, 0,5 s, MIDI 48/60/72), Vel.-3-Peaks unter 0,72;
-ein Test prüft das für den kompletten Katalog. Hörprobe:
-`examples/pt20_and_bells.yaml` spielt dieselbe Phrase nacheinander
-auf Piano (Referenz), den acht PT-20-Instrumenten, Church Bells
-und nochmal Piano, alles Gain 1 ohne Drums.
+**PT-20 and Church Bells:** likewise recalibrated (2026-12-19).
+The eight PT-20 instruments sat at RMS means from 0.089 to
+0.178 – most of them clearly too loud, PT-20 Piano at 0.178
+a good twice as loud as the target –, Church Bells at 0.061 too
+quiet. Now all 49 instruments sit at an RMS mean of 0.085
+(velocity 2, 0.5 s, MIDI 48/60/72), velocity-3 peaks below 0.72;
+a test checks this for the complete catalog. Listening sample:
+`examples/pt20_and_bells.yaml` plays the same phrase in sequence
+on Piano (reference), the eight PT-20 instruments, Church Bells
+and Piano again, all gain 1 without drums.
 
-**Ist nicht:** das volle Programm. Die offizielle 33er-Datei ist
-gestrichen (Engine-Versionen gehen weit über deren Stand hinaus).
-MCP-Server und VS-Code-Extension kommen nur, wenn sie sich lohnen.
-Kein Spiel, keine Anbindung an den alten Ohrinator, kein
-Drei-Wochen-Projekt – es muss tun, was es soll.
+**Is not:** the full program. The official 33 file is
+dropped (engine versions go far beyond its state).
+An MCP server and VS Code extension will only come if they are worth it.
+No game, no connection to the old Ohrinator, no
+three-week project – it just has to do what it should.
 
-## Aufbau
+## Layout
 
 ```
 proof-slice/
 ├── ohrinator_wrapper/
-│   ├── catalog.py     Katalog: 49 Instrumente, 8 Drums, 6 Styles, 14 SFX
-│   ├── song.py        YAML laden, strenge Validierung, kanonische Form,
-│   │                  JSON-Schema
-│   ├── render.py      Stereo-Mix 44,1 kHz, Seed-RNG, Note-Cache,
-│   │                  Peak-Normalisierung, WAV + Render-Report
-│   ├── playback.py    Wiedergabe: Android MediaPlayer (jnius) →
+│   ├── catalog.py     Catalog: 49 instruments, 8 drums, 6 styles, 14 SFX
+│   ├── song.py        Load YAML, strict validation, canonical form,
+│   │                  JSON schema
+│   ├── render.py      Stereo mix 44.1 kHz, seed RNG, note cache,
+│   │                  peak normalization, WAV + render report
+│   ├── playback.py    Playback: Android MediaPlayer (jnius) →
 │   │                  androidhelper → pygame.mixer (optional) →
-│   │                  Android-Intent (am) → Desktop
+│   │                  Android intent (am) → desktop
 │   ├── cli.py         catalog / validate / render / schema / play / preview
 │   ├── __main__.py    python -m ohrinator_wrapper
-│   └── engines/       die eine Engine
-│       ├── audio_engine.py        DRUMINATOR Drums v1.0 (unverändert)
-│       ├── instrument_engine.py   43 Instrumente, Adapter v0.3
-│       │                          (Meow deterministisch; Gains Meow/PT-20/Bells)
-│       └── marbletone_extras.py   6 Instrumente + 14 SFX, pygame-frei
-├── catalog.json       generierter Katalog (JSON)
-├── schema.json        generiertes Song-Schema (JSON)
-├── examples/proof_song.yaml        Beispielsong, 12 Takte, ~27 s
-├── examples/marbletone_extras.yaml die 6 neuen Instrumente + SFX, ~24 s
-├── examples/meow_and_sfx_pitch.yaml Katze + SFX-Pitch-Leitern, ~23 s
-├── examples/pt20_and_bells.yaml   PT-20 + Bells Gain-Hörprobe, ~28 s
-├── pydroid_play.py    Startscript für Pydroid (Terminal/Run-Button)
-├── tests/test_wrapper.py      unittest-Tests
-├── generated/         gerenderte WAVs von play/preview (wird angelegt)
-├── out/               gerenderte Beispielsongs (WAV/MP3/Report/kanonisch)
+│   └── engines/       the one engine
+│       ├── audio_engine.py        DRUMINATOR Drums v1.0 (unchanged)
+│       ├── instrument_engine.py   43 instruments, adapter v0.3
+│       │                          (Meow deterministic; gains Meow/PT-20/Bells)
+│       └── marbletone_extras.py   6 instruments + 14 SFX, pygame-free
+├── catalog.json       generated catalog (JSON)
+├── schema.json        generated song schema (JSON)
+├── examples/proof_song.yaml        example song, 12 bars, ~27 s
+├── examples/marbletone_extras.yaml the 6 new instruments + SFX, ~24 s
+├── examples/meow_and_sfx_pitch.yaml cat + SFX pitch ladders, ~23 s
+├── examples/pt20_and_bells.yaml   PT-20 + Bells gain listening sample, ~28 s
+├── pydroid_play.py    launcher script for Pydroid (terminal/Run button)
+├── tests/test_wrapper.py      unittest tests
+├── generated/         rendered WAVs from play/preview (created as needed)
+├── out/               rendered example songs (WAV/MP3/report/canonical)
 └── requirements.txt   numpy, PyYAML
 ```
 
 ## CLI
 
-Aus dem `proof-slice`-Ordner (oder mit dem Ordner im `PYTHONPATH`):
+From the `proof-slice` folder (or with the folder on `PYTHONPATH`):
 
 ```bash
-python3 -m ohrinator_wrapper catalog            # lesbare Übersicht
-python3 -m ohrinator_wrapper catalog --json     # Katalog als JSON
-python3 -m ohrinator_wrapper schema             # JSON-Schema des Songformats
+python3 -m ohrinator_wrapper catalog            # readable overview
+```
+
+```bash
+python3 -m ohrinator_wrapper catalog --json     # catalog as JSON
+```
+
+```bash
+python3 -m ohrinator_wrapper schema             # JSON schema of the song format
+```
+
+```bash
 python3 -m ohrinator_wrapper validate examples/proof_song.yaml
+```
+
+```bash
 python3 -m ohrinator_wrapper render examples/proof_song.yaml \
     -o out/proof_song.wav \
     --report out/report.json \
     --canonical out/proof_song.canonical.json
+```
+
+```bash
 python3 -m ohrinator_wrapper render examples/marbletone_extras.yaml \
     -o out/marbletone_extras.wav \
     --report out/marbletone_extras.report.json
+```
+
+```bash
 python3 -m ohrinator_wrapper render examples/meow_and_sfx_pitch.yaml \
     -o out/meow_and_sfx_pitch.wav \
     --report out/meow_and_sfx_pitch.report.json
+```
+
+```bash
 python3 -m ohrinator_wrapper play examples/proof_song.yaml
+```
+
+```bash
 python3 -m ohrinator_wrapper preview instrument meow_additive --note E5
+```
+
+```bash
 python3 -m ohrinator_wrapper preview instrument "MT70 Chorus" --note C4 --velocity 3
+```
+
+```bash
 python3 -m ohrinator_wrapper preview sfx pop --pitch 7
+```
+
+```bash
 python3 -m ohrinator_wrapper preview sfx regrow_chime --frequency 659.25
+```
+
+```bash
 python3 -m ohrinator_wrapper preview drum kick --style rock
 ```
 
-`play` und `preview` rendern erst eine Stereo-WAV und spielen sie dann
-ab (keine Echtzeit-Synthese). Die WAV landet standardmäßig im Ordner
-`generated/` im Projektordner (neben `README.md`/`examples/`, wird
-angelegt), mit sprechendem Namen und Zeitstempel, z. B.
-`generated/proof_song_20261219-100501.wav` oder
-`generated/preview_meow_additive_E5_20261219-100501.wav`, und bleibt
-erhalten; der Pfad steht in der Ausgabe. Optionen:
-`--keep-wav pfad.wav` legt die Datei an einem festen Pfad ab,
-`--generated-dir ordner` ändert den Ordner (oder Umgebungsvariable
-`OHRINATOR_GENERATED_DIR`), `--no-wait` kehrt sofort zurück – ob die
-Wiedergabe nach Programmende weiterläuft, hängt von der Umgebung ab
-(Desktop-Player/Intent: ja, Pydroid-MediaPlayer: ggf. nicht). Ist
-`generated/` nicht beschreibbar, geht die WAV ins Temp-Verzeichnis
-und die Ausgabe sagt das. Backend-Reihenfolge: Android MediaPlayer
-via `jnius`, dann `androidhelper`, dann Android-Intent via `am start`
-(öffnet eine Player-App, der Weg fürs Pydroid-Terminal), dann
-Desktop-Player (`ffplay`/`mpv`/`aplay`/`paplay`/`afplay`/
-`termux-media-player`). Findet sich kein Backend, kommt eine
-Fehlermeldung mit allen versuchten Wegen, und die gerenderte WAV
-bleibt in `generated/` erhalten (Pfad steht in der Meldung).
+`play` and `preview` first render a stereo WAV and then play it
+(no real-time synthesis). By default the WAV lands in the
+`generated/` folder in the project folder (next to `README.md`/`examples/`, created
+as needed), with a descriptive name and timestamp, e.g.
+`generated/proof_song_20261219-100501.wav` or
+`generated/preview_meow_additive_E5_20261219-100501.wav`, and is
+kept; the path is in the output. Options:
+`--keep-wav path.wav` puts the file at a fixed path,
+`--generated-dir folder` changes the folder (or environment variable
+`OHRINATOR_GENERATED_DIR`), `--no-wait` returns immediately – whether
+playback continues after the program ends depends on the environment
+(desktop player/intent: yes, Pydroid MediaPlayer: possibly not). If
+`generated/` is not writable, the WAV goes to the temp directory
+and the output says so. Backend order: Android MediaPlayer
+via `jnius`, then `androidhelper`, then Android intent via `am start`
+(opens a player app, the route for the Pydroid terminal), then
+desktop players (`ffplay`/`mpv`/`aplay`/`paplay`/`afplay`/
+`termux-media-player`). If no backend is found, an
+error message lists all routes tried, and the rendered WAV
+stays in `generated/` (path is in the message).
 
-Exit-Codes: `0` ok, `2` Validierungsfehler, `1` Datei-/IO-/
-Playback-Fehler.
-`validate` rendert nichts und meldet alle Fehler auf einmal, mit Pfad:
+Exit codes: `0` ok, `2` validation error, `1` file/IO/
+playback error.
+`validate` renders nothing and reports all errors at once, with paths:
 
 ```
-Fehler: tracks[1].events[3].note: unbekannte Note 'H2' (Name wie C4/F#3/Bb2 oder MIDI 0-127)
-Fehler: tracks[0].instrument: unbekanntes Instrument 'didgeridoo' (IDs/Labels siehe catalog)
+Error: tracks[1].events[3].note: unknown note 'H2' (name like C4/F#3/Bb2 or MIDI 0-127)
+Error: tracks[0].instrument: unknown instrument 'didgeridoo' (IDs/labels see catalog)
 ```
 
-Es gibt **keine stillen Fallbacks**: Unbekannte Schlüssel, Instrumente,
-Drums, Styles oder Noten sind Fehler. Nur die dokumentierten Defaults
-(`seed`, `style`, `gain`, `pan`, `velocity`, `beats`) greifen.
+There are **no silent fallbacks**: unknown keys, instruments,
+drums, styles or notes are errors. Only the documented defaults
+(`seed`, `style`, `gain`, `pan`, `velocity`, `beats`) apply.
 
-## Songformat (Kurzreferenz)
+## Song format (quick reference)
 
 ```yaml
-title: Mein Song
+title: My Song
 bpm: 112          # 30–300
-seed: 42          # Drum-RNG, gleicher Seed = gleicher Klang
+seed: 42          # drum RNG, same seed = same sound
 tracks:
   - name: Rhodes
     type: instrument
-    instrument: rhodes        # ID oder Label aus dem Katalog
-    gain: 0.8                 # 0–2, Default 1
-    pan: -0.25                # -1 links … +1 rechts, Default 0
+    instrument: rhodes        # ID or label from the catalog
+    gain: 0.8                 # 0–2, default 1
+    pan: -0.25                # -1 left … +1 right, default 0
     events:
       - {beat: 0, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
       - {beat: 4, note: E5, beats: 1.5, velocity: 3}   # velocity 1–3
@@ -187,13 +223,13 @@ tracks:
     type: drums
     style: rock               # pop/rock/jazz/bossanova/techno/ek001
     gain: 0.9
-    steps_per_beat: 4         # 1/2/3/4/6/8, Default 4
-    repeat: 12                # Pattern-Wiederholungen, Default 1
-    pattern:                  # x=0.9, X=1.2, o=0.45, ./- = Pause
+    steps_per_beat: 4         # 1/2/3/4/6/8, default 4
+    repeat: 12                # pattern repetitions, default 1
+    pattern:                  # x=0.9, X=1.2, o=0.45, ./- = rest
       kick:  "x.....x.x......."
       snare: "....x.......x..."
       hat:   "x.x.x.x.x.x.x.xX"
-    events:                   # Einzel-Hits zusätzlich zum Pattern
+    events:                   # single hits in addition to the pattern
       - {beat: 0, drum: crash, velocity: 0.9}
       - {beat: 31.5, drum: hat, velocity: 1.0, open: true}
       - {beat: 46, drum: tom, velocity: 1.0, pitch: high}
@@ -203,46 +239,46 @@ tracks:
     gain: 0.9
     events:
       - {beat: 0, sfx: collect_blip}
-      - {beat: 4, sfx: pop, pitch: 7}     # +7 Halbtoene, kuerzer
-      - {beat: 8, sfx: pop, pitch: -12}   # Oktave tiefer, doppelt so lang
+      - {beat: 4, sfx: pop, pitch: 7}     # +7 semitones, shorter
+      - {beat: 8, sfx: pop, pitch: -12}   # one octave lower, twice as long
       - {beat: 12, sfx: regrow_chime, frequency: 659.25, pitch: 0.5}
-      - {beat: 32, sfx: fanfare}          # root (MIDI) optional, Default 53
+      - {beat: 32, sfx: fanfare}          # root (MIDI) optional, default 53
 ```
 
-- Noten: Name (`C4`, `F#3`, `Bb2`) oder MIDI-Zahl 0–127; `chord` ist
-  eine Liste mit mindestens 2 Noten. Genau eines von `note`/`chord`.
-- Drum-Velocity ist eine Zahl >0 bis 1,5. `open` geht nur bei `hat`,
-  `ghost` nur bei `snare`, `pitch` (`high`/`mid`/`low`) nur bei `tom` –
-  genau so, wie die Engine es hergibt.
-- Pattern-Zeilen müssen gleich lang sein; in der kanonischen JSON-Form
-  werden sie zu expliziten Events expandiert (`"source": "pattern"`).
-- Style `ek001` hat nur kick, snare, geschlossene hat und cowbell;
-  alles andere ist dort stumm und erzeugt eine Warnung (kein Fehler).
-- `meow_additive` (Additive Meow) ist ein normales Instrument:
-  Note = Tonhöhe, Velocity 1–3, deterministisch, gain-kalibriert.
-- SFX-Tracks (`type: sfx`): Events mit `beat`, `sfx` (ID aus dem
-  Katalog), optional `gain` und `pitch` pro Event und Parametern je
-  nach SFX – `frequency` ist Pflicht bei
-  `tone`/`bass_fart`/`regrow_chime`, `duration` (Sekunden) geht bei
-  allen außer `fanfare`, `root` nur bei `fanfare`.
-  Falsche/fehlende Parameter sind Validierungsfehler mit Pfad.
-  Rausch-SFX (pop, explosion_puff, super_launch, fanfare) sind über
-  den Song-Seed deterministisch.
-- SFX-`pitch`: Halbtonschritte als Zahl (auch float, z. B. `7`,
-  `-5`, `0.5`), Bereich −24 bis +24, Default 0, geht bei allen
-  14 SFX, relativ zum In-Game-Klang (`pitch: 0` = In-Game-Klang,
-  eine Oktave unter der rohen Generator-Sequenz; `pitch: 12` =
-  rohe Sequenz). Umsetzung als Resampling
-  (Abspielgeschwindigkeit): `pitch: 12` = eine Oktave höher **und
-  halb so lang**, `pitch: -12` = eine Oktave tiefer **und doppelt
-  so lang** – die Dauer skaliert also immer mit. Wo ein SFX schon
-  `frequency`/`root` hat, wirkt `pitch` zusätzlich multiplikativ
-  darauf.
+- Notes: name (`C4`, `F#3`, `Bb2`) or MIDI number 0–127; `chord` is
+  a list of at least 2 notes. Exactly one of `note`/`chord`.
+- Drum velocity is a number >0 up to 1.5. `open` only works on `hat`,
+  `ghost` only on `snare`, `pitch` (`high`/`mid`/`low`) only on `tom` –
+  exactly as the engine provides it.
+- Pattern lines must be the same length; in the canonical JSON form
+  they are expanded into explicit events (`"source": "pattern"`).
+- Style `ek001` only has kick, snare, closed hat and cowbell;
+  everything else is silent there and produces a warning (not an error).
+- `meow_additive` (Additive Meow) is a normal instrument:
+  note = pitch, velocity 1–3, deterministic, gain-calibrated.
+- SFX tracks (`type: sfx`): events with `beat`, `sfx` (ID from the
+  catalog), optional `gain` and `pitch` per event and parameters depending
+  on the SFX – `frequency` is required for
+  `tone`/`bass_fart`/`regrow_chime`, `duration` (seconds) works for
+  all except `fanfare`, `root` only for `fanfare`.
+  Wrong/missing parameters are validation errors with paths.
+  Noise SFX (pop, explosion_puff, super_launch, fanfare) are
+  deterministic via the song seed.
+- SFX `pitch`: semitone steps as a number (floats too, e.g. `7`,
+  `-5`, `0.5`), range −24 to +24, default 0, works for all
+  14 SFX, relative to the in-game sound (`pitch: 0` = in-game sound,
+  one octave below the raw generator sequence; `pitch: 12` =
+  raw sequence). Implemented as resampling
+  (playback speed): `pitch: 12` = one octave higher **and
+  half as long**, `pitch: -12` = one octave lower **and twice
+  as long** – so duration always scales with it. Where an SFX already
+  has `frequency`/`root`, `pitch` additionally applies multiplicatively
+  on top.
 
-Der Renderer mischt Stereo mit Gain/Pan pro Track, cached Noten,
-normalisiert bei Bedarf auf Peak ≤ 0,98 (Faktor steht im Report) und
-schreibt 16-bit-WAV ohne scipy. Der Report enthält Dauer, Peak vor/nach
-Normalisierung, RMS, Track-/Event-Zahlen und Warnungen.
+The renderer mixes stereo with gain/pan per track, caches notes,
+normalizes to peak ≤ 0.98 when needed (factor is in the report) and
+writes 16-bit WAV without scipy. The report contains duration, peak before/after
+normalization, RMS, track/event counts and warnings.
 
 ## Tests
 
@@ -250,103 +286,103 @@ Normalisierung, RMS, Track-/Event-Zahlen und Warnungen.
 python3 -m unittest discover -s tests -v
 ```
 
-Prüft Katalog-Zahlen (49/8/6/14), dass die Validierung unbekannte
-Instrumente/Drums/SFX/Noten/Schlüssel und falsche Bereiche fängt,
-einen Mini-Song-Render (Dauer/Peak), Determinismus bei gleichem Seed,
-dass alle 6 neuen Instrumente und 14 SFX hörbar rendern, die
-Velocity-Kurve bei MT-70/Violine/Casio wirkt, SFX-`pitch` die Dauer
-skaliert (+12 halb, −12 doppelt) und bei 0 den In-Game-Klang
-liefert (Oktave unter der rohen Sequenz, alle 14 SFX),
-`pitch: 99` abgelehnt wird, die Katze bit-identisch rendert und
-gain-kalibriert ist (RMS-Mittel 0,085), dass alle 49 Instrumente
-auf RMS-Mittel 0,085 liegen (Vel.-3-Peak ≤ 0,72), das Paket auch mit
-blockiertem Pygame importiert und rendert und das Playback-Backend
-mit Fake-Playern (Backend-Auswahl jnius vor pygame vor Intent vor
-Desktop, pygame-Sound laden/abspielen/warten/stoppen, fehlendes
-pygame fällt auf Intent/Desktop zurück, Intent-Kommando und
-Fehlerauswertung, klare Meldung ohne Backend inkl. No-JNIEnv- und
-pip-install-pygame-Hinweis, WAV bleibt in `generated/` mit sprechendem
-Namen, Temp-Fallback bei nicht beschreibbarem `generated/`,
-`--keep-wav`, Preview von Instrument/SFX/Drum nicht stumm,
-ungültige IDs/Parameter).
+Checks catalog counts (49/8/6/14), that validation catches unknown
+instruments/drums/SFX/notes/keys and wrong ranges,
+a mini-song render (duration/peak), determinism with the same seed,
+that all 6 new instruments and 14 SFX render audibly, the
+velocity curve takes effect on MT-70/Violin/Casio, SFX `pitch` scales
+duration (+12 half, −12 double) and at 0 delivers the in-game sound
+(one octave below the raw sequence, all 14 SFX),
+`pitch: 99` is rejected, the cat renders bit-identically and
+is gain-calibrated (RMS mean 0.085), that all 49 instruments
+sit at an RMS mean of 0.085 (velocity-3 peak ≤ 0.72), the package imports and renders even with
+pygame blocked, and the playback backend
+with fake players (backend selection jnius before pygame before intent before
+desktop, pygame sound load/play/wait/stop, missing
+pygame falls back to intent/desktop, intent command and
+error evaluation, clear message without a backend including the No-JNIEnv and
+pip-install-pygame hints, WAV stays in `generated/` with a descriptive
+name, temp fallback when `generated/` is not writable,
+`--keep-wav`, preview of instrument/SFX/drum not silent,
+invalid IDs/parameters).
 
 ## Pydroid / Android
 
-Zielplattform ist zuerst Pydroid/Android, PC später (derselbe Code,
-Desktop-Player als Fallback). Pflicht-Abhängigkeiten sind nur `numpy`
-und `PyYAML` plus die Standardbibliothek; die Engines liegen als
-Kopien bei, es gibt keine Pfade zu Originaldateien. Für die
-Wiedergabe auf dem Handy kommt `pygame` dazu (optional, siehe unten) –
-ohne pygame importiert und rendert das Paket weiter, nur das
-Abspielen fällt auf die nächsten Backends zurück. Wiedergabe ist
-Render-dann-Abspielen: erst wird die Stereo-WAV nach `generated/`
-im Projektordner gerendert (das kann bei langen Songs ein paar
-Sekunden dauern), dann wird sie abgespielt. Keine
-Echtzeit-Synthese, also keine Tastatur-Latenz-Fragen – die
-Verzögerung ist die Renderzeit.
+The target platform is Pydroid/Android first, PC later (same code,
+desktop players as fallback). Required dependencies are only `numpy`
+and `PyYAML` plus the standard library; the engines are included as
+copies, there are no paths to original files. For
+playback on the phone, `pygame` is added (optional, see below) –
+without pygame the package still imports and renders, only
+playback falls back to the next backends. Playback is
+render-then-play: first the stereo WAV is rendered to `generated/`
+in the project folder (that can take a few
+seconds for long songs), then it is played. No
+real-time synthesis, so no keyboard-latency questions – the
+delay is the render time.
 
-**Gerätetest 2026-12-19:** Rendern läuft auf dem Handy (numpy 2.4.4,
-YAML ok, WAVs landen in `generated/`). Abspielen ging über die
-ersten Wege nicht: `jnius` liefert weder im Pydroid-Terminal noch
-per Run-Button ein JNIEnv (`No JNIEnv available in Terminal`),
-`androidhelper` fehlt, und `am start` scheiterte am Activity-Service
-(`Failure calling service activity: Failed transaction`). Der
-Weg auf dem Handy ist deshalb **`pygame.mixer`** – Pydroid 3
-unterstützt pygame 2, und die Synthese bleibt davon unberührt
-pygame-frei. Aber: `pygame.mixer.init()` scheitert im Pydroid-
-Terminal mit dem SDL_main-Fehler (`Application didn't initialize
-properly ...`), weil dort keine SDL-Activity läuft. Pydroid
-erkennt pygame-Scripts am Import und startet sie per Run-Button
-in der SDL-Umgebung; `pydroid_play.py` importiert pygame deshalb
-oben im Script. Wiedergabe auf dem Handy also per Run-Button, im
-Terminal wird nur nach `generated/` gerendert. Backend-Reihenfolge: jnius/MediaPlayer →
-androidhelper → pygame.mixer → Android-Intent (`am`) →
-Desktop-Player.
+**Device test 2026-12-19:** Rendering works on the phone (numpy 2.4.4,
+YAML ok, WAVs land in `generated/`). Playback via the
+first routes did not work: `jnius` provides no JNIEnv either in the Pydroid terminal or
+via the Run button (`No JNIEnv available in Terminal`),
+`androidhelper` is missing, and `am start` failed at the activity service
+(`Failure calling service activity: Failed transaction`). The
+route on the phone is therefore **`pygame.mixer`** – Pydroid 3
+supports pygame 2, and synthesis remains untouched by it,
+pygame-free. But: `pygame.mixer.init()` fails in the Pydroid
+terminal with the SDL_main error (`Application didn't initialize
+properly ...`), because no SDL activity runs there. Pydroid
+recognizes pygame scripts by the import and starts them via the Run button
+in the SDL environment; `pydroid_play.py` therefore imports pygame
+at the top of the script. So playback on the phone is via the Run button; in the
+terminal it only renders to `generated/`. Backend order: jnius/MediaPlayer →
+androidhelper → pygame.mixer → Android intent (`am`) →
+desktop players.
 
-### Handy-Test (kptnnss)
+### Phone test (kptnnss)
 
-1. `ohrinator-proof-slice.zip` aufs Handy kopieren und entpacken,
-   z. B. nach `Download/proof-slice/` (alten Ordner ersetzen).
-2. In Pydroid das Terminal öffnen und in den Ordner wechseln
-   (Pfad ggf. anpassen):
+1. Copy `ohrinator-proof-slice.zip` to the phone and unpack it,
+   e.g. to `Download/proof-slice/` (replace the old folder).
+2. In Pydroid, open the terminal and change into the folder
+   (adjust the path if needed):
 
    ```
    cd /storage/emulated/0/Download/proof-slice
    ```
 
-3. Abhängigkeiten prüfen:
+3. Check the dependencies:
 
    ```
    python -c "import numpy, yaml; print(numpy.__version__)"
    ```
 
-   Falls ein Import fehlt:
+   If an import is missing:
 
    ```
    pip install numpy PyYAML
    ```
 
-   (in Pydroid ggf. über das Pip-Menü).
-4. pygame prüfen:
+   (in Pydroid possibly via the Pip menu).
+4. Check pygame:
 
    ```
    python -c "import pygame; print(pygame.version.ver)"
    ```
 
-   Falls pygame fehlt, installieren:
+   If pygame is missing, install it:
 
    ```
    pip install pygame
    ```
 
-   (in Pydroid ggf. über das Pip-Menü).
-5. Abspielen auf dem Handy: `pydroid_play.py` in Pydroid öffnen
-   und per **Run-Button** ausführen (spielt
-   `examples/proof_song.yaml` über pygame.mixer). Für andere
-   Songs/Klänge die Argumente oben im Script anpassen bzw. die
-   CLI-Befehle unten nutzen – die rendern im Terminal nach
-   `generated/`, spielen dort aber nicht ab (SDL_main-Fehler ist
-   im Terminal normal):
+   (in Pydroid possibly via the Pip menu).
+5. Playback on the phone: open `pydroid_play.py` in Pydroid
+   and run it via the **Run button** (plays
+   `examples/proof_song.yaml` via pygame.mixer). For other
+   songs/sounds, adjust the arguments at the top of the script or use the
+   CLI commands below – they render in the terminal to
+   `generated/` but do not play there (the SDL_main error is
+   normal in the terminal):
 
    ```
    python -m ohrinator_wrapper preview instrument meow_additive --note E5
@@ -360,29 +396,33 @@ Desktop-Player.
    python -m ohrinator_wrapper play examples/proof_song.yaml
    ```
 
-   Die Ausgabe nennt Backend und WAV-Pfad; die Dateien liegen danach
-   in `generated/` im Projektordner und bleiben erhalten.
-7. Bei Fehlern bitte die **genaue Meldung** zurückmelden, inklusive
-   der `versucht:`-Zeilen (welche Backends warum fehlschlugen) und
-   ob die WAV aus `generated/` sich manuell abspielen lässt. Auch
-   hilfreich: Kommt Ton, wie lange dauert es bis zum ersten Ton,
-   bricht die Wiedergabe ab?
+   The output names the backend and WAV path; afterwards the files are
+   in `generated/` in the project folder and are kept.
+7. If there are errors, please report the **exact message** back, including
+   the `tried:` lines (which backends failed why) and
+   whether the WAV from `generated/` can be played manually. Also
+   helpful: Is there sound, how long does it take until the first sound,
+   does playback cut out?
 
-## Offene Punkte
+## Open points
 
-- Hörprobe: Gain der ersten Hörprobe klang gut. SFX-Hörvergleich
-  erledigt: Alle 14 SFX spielten im Spiel eine Oktave tiefer
-  (kptnnss, 2026-12-19); die Korrektur ist eingebaut
-  (`pitch: 0` = In-Game-Klang).
-- Hörprobe zur PT-20-/Church-Bells-Kalibrierung anhören
-  (`out/pt20_and_bells.mp3`); alle 49 Instrumente sind jetzt
-  gain-kalibriert.
-- Pydroid-Playback: Gerätetests ohne Backend (jnius ohne JNIEnv im
-  Terminal und per Run-Button, `am start` am Activity-Service
-  gescheitert); `generated/`-Ordner funktioniert auf dem Gerät.
-  pygame.mixer-Backend gebaut (optional, Synthese bleibt
-  pygame-frei); Mixer-Init im Terminal scheitert am SDL_main-
-  Fehler, Wiedergabe deshalb per `pydroid_play.py` und
-  Run-Button, Gerätetest durch kptnnss steht aus.
-- Ursprungsmodule klären.
-- MCP-Server und VS-Code-Extension nur, wenn sie sich lohnen.
+- Listening sample: the gain of the first listening sample sounded good. SFX listening comparison
+  done: all 14 SFX played one octave lower in the game
+  (kptnnss, 2026-12-19); the correction is built in
+  (`pitch: 0` = in-game sound).
+- Gain philosophy open: despite equal RMS (mean 0.085), Meow, PT-20
+  and others still sound too loud to kptnnss (listening verdict
+  2026-12-19). He is against aligning all instruments exactly to
+  one level, especially since songs will still be mixed and
+  mastered. How gains should be set instead is not decided yet;
+  the current RMS calibration is a measured starting point, not
+  the final word.
+- Pydroid playback: device tests without a backend (jnius without JNIEnv in the
+  terminal and via the Run button, `am start` failed at the activity service);
+  the `generated/` folder works on the device.
+  pygame.mixer backend built (optional, synthesis stays
+  pygame-free); mixer init in the terminal fails with the SDL_main
+  error, so playback is via `pydroid_play.py` and the
+  Run button; the device test by kptnnss is still outstanding.
+- Clarify the origin modules.
+- MCP server and VS Code extension only if they are worth it.

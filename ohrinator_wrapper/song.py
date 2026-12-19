@@ -1,9 +1,10 @@
-"""YAML-Songformat: Laden, strenge Validierung, kanonische JSON-Form.
+"""YAML song format: loading, strict validation, canonical JSON form.
 
-Grundregel (Design v0.3): Keine stillen Fallbacks. Unbekannte Schluessel,
-Instrumente, Drums, Styles oder Noten sind Fehler mit Pfadangabe, z. B.
-``tracks[1].events[3].note: unbekannte Note 'H2'``. Dokumentierte Defaults
-(gain, pan, velocity, style, seed) sind dagegen Teil des Formats.
+Basic rule (design v0.3): no silent fallbacks. Unknown keys,
+instruments, drums, styles, or notes are errors with a path, e.g.
+``tracks[1].events[3].note: unknown note 'H2'``. Documented defaults
+(gain, pan, velocity, style, seed), on the other hand, are part of
+the format.
 """
 from __future__ import annotations
 
@@ -26,14 +27,14 @@ _NOTE_RE = re.compile(r"^([A-G])(#|b)?(-?\d)$")
 _SEMITONES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 _NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
-# Pattern-Zeichen -> Drum-Velocity. '.' und '-' sind Pausen.
+# Pattern characters -> drum velocity. '.' and '-' are rests.
 PATTERN_VELOCITY = {"x": 0.9, "X": 1.2, "o": 0.45}
 PATTERN_REST = {".", "-"}
 ALLOWED_STEPS_PER_BEAT = (1, 2, 3, 4, 6, 8)
 
 
 class SongValidationError(ValueError):
-    """Validierungsfehler mit Liste aller gefundenen Probleme."""
+    """Validation error with a list of all problems found."""
 
     def __init__(self, errors: list[str]):
         self.errors = list(errors)
@@ -41,7 +42,7 @@ class SongValidationError(ValueError):
 
 
 def note_to_midi(note) -> int | None:
-    """'C4'/'F#3'/'Bb2' oder MIDI-Zahl -> MIDI-Nummer, sonst None."""
+    """'C4'/'F#3'/'Bb2' or MIDI number -> MIDI number, otherwise None."""
     if isinstance(note, bool):
         return None
     if isinstance(note, int):
@@ -65,12 +66,12 @@ def midi_to_name(midi: int) -> str:
 
 
 def load_song(path) -> dict:
-    """YAML-Datei laden (nur Parsen, keine Validierung)."""
+    """Load a YAML file (parsing only, no validation)."""
     text = Path(path).read_text(encoding="utf-8")
     data = yaml.safe_load(text)
     if not isinstance(data, dict):
         raise SongValidationError(
-            [f"{path}: Song muss ein YAML-Mapping sein (title/bpm/tracks)."])
+            [f"{path}: song must be a YAML mapping (title/bpm/tracks)."])
     return data
 
 
@@ -82,8 +83,8 @@ def _check_unknown_keys(obj, allowed, path, errors):
     for key in obj:
         if key not in allowed:
             errors.append(
-                f"{path}.{key}: unbekannter Schluessel "
-                f"(erlaubt: {', '.join(sorted(allowed))})")
+                f"{path}.{key}: unknown key "
+                f"(allowed: {', '.join(sorted(allowed))})")
 
 
 def _number_field(obj, key, path, errors, default, lo, hi,
@@ -92,41 +93,41 @@ def _number_field(obj, key, path, errors, default, lo, hi,
         return default
     value = obj[key]
     if not _is_number(value):
-        errors.append(f"{path}.{key}: muss eine Zahl sein, ist {value!r}")
+        errors.append(f"{path}.{key}: must be a number, got {value!r}")
         return default
     too_low = value <= lo if lo_exclusive else value < lo
     if too_low or value > hi:
         cmp_lo = ">" if lo_exclusive else ">="
         errors.append(
-            f"{path}.{key}: muss {cmp_lo} {lo} und <= {hi} sein, ist {value}")
+            f"{path}.{key}: must be {cmp_lo} {lo} and <= {hi}, got {value}")
         return default
     return float(value)
 
 
 def _validate_instrument_event(event, path, errors):
     if not isinstance(event, dict):
-        errors.append(f"{path}: Event muss ein Mapping sein")
+        errors.append(f"{path}: event must be a mapping")
         return None
     _check_unknown_keys(event, INSTRUMENT_EVENT_KEYS, path, errors)
     beat = _number_field(event, "beat", path, errors, None, 0, 100000)
     if "beat" not in event:
-        errors.append(f"{path}.beat: Pflichtfeld fehlt")
+        errors.append(f"{path}.beat: required field is missing")
     beats = _number_field(event, "beats", path, errors, 1.0, 0, 64,
                           lo_exclusive=True)
     velocity = event.get("velocity", 2)
     if isinstance(velocity, bool) or not isinstance(velocity, int) \
             or not 1 <= velocity <= 3:
         errors.append(
-            f"{path}.velocity: muss ganze Zahl 1-3 sein, ist {velocity!r}")
+            f"{path}.velocity: must be an integer 1-3, got {velocity!r}")
         velocity = 2
     has_note, has_chord = "note" in event, "chord" in event
     if has_note == has_chord:
-        errors.append(f"{path}: genau eines von 'note' oder 'chord' angeben")
+        errors.append(f"{path}: specify exactly one of 'note' or 'chord'")
         return None
     raw_notes = [event["note"]] if has_note else event["chord"]
     field = "note" if has_note else "chord"
     if has_chord and (not isinstance(raw_notes, list) or len(raw_notes) < 2):
-        errors.append(f"{path}.chord: Liste mit mindestens 2 Noten noetig")
+        errors.append(f"{path}.chord: list with at least 2 notes required")
         return None
     midis = []
     for i, raw in enumerate(raw_notes):
@@ -134,8 +135,8 @@ def _validate_instrument_event(event, path, errors):
         if midi is None:
             where = f"{path}.{field}" if has_note else f"{path}.chord[{i}]"
             errors.append(
-                f"{where}: unbekannte Note {raw!r} "
-                f"(Name wie C4/F#3/Bb2 oder MIDI 0-127)")
+                f"{where}: unknown note {raw!r} "
+                f"(name such as C4/F#3/Bb2 or MIDI 0-127)")
         else:
             midis.append(midi)
     if beat is None or len(midis) != len(raw_notes):
@@ -147,17 +148,17 @@ def _validate_instrument_event(event, path, errors):
 
 def _validate_drum_event(event, path, errors, style, warnings):
     if not isinstance(event, dict):
-        errors.append(f"{path}: Event muss ein Mapping sein")
+        errors.append(f"{path}: event must be a mapping")
         return None
     _check_unknown_keys(event, DRUM_EVENT_KEYS, path, errors)
     beat = _number_field(event, "beat", path, errors, None, 0, 100000)
     if "beat" not in event:
-        errors.append(f"{path}.beat: Pflichtfeld fehlt")
+        errors.append(f"{path}.beat: required field is missing")
     drum = event.get("drum")
     if drum not in catalog.DRUMS:
         errors.append(
-            f"{path}.drum: unbekannte Drum {drum!r} "
-            f"(erlaubt: {', '.join(catalog.DRUMS)})")
+            f"{path}.drum: unknown drum {drum!r} "
+            f"(allowed: {', '.join(catalog.DRUMS)})")
         return None
     velocity = _number_field(event, "velocity", path, errors, 1.0, 0, 1.5,
                              lo_exclusive=True)
@@ -167,24 +168,24 @@ def _validate_drum_event(event, path, errors, style, warnings):
             continue
         if drum not in spec["drums"]:
             errors.append(
-                f"{path}.{option}: nur fuer {', '.join(spec['drums'])} "
-                f"erlaubt, nicht fuer '{drum}'")
+                f"{path}.{option}: only allowed for "
+                f"{', '.join(spec['drums'])}, not for '{drum}'")
             continue
         value = event[option]
         if option == "pitch":
             if value not in spec["enum"]:
                 errors.append(
-                    f"{path}.pitch: muss high/mid/low sein, ist {value!r}")
+                    f"{path}.pitch: must be high/mid/low, got {value!r}")
                 continue
         elif not isinstance(value, bool):
-            errors.append(f"{path}.{option}: muss true/false sein")
+            errors.append(f"{path}.{option}: must be true/false")
             continue
         out[option] = value
     if style == "ek001" and (drum not in catalog.EK001_AUDIBLE
                               or out.get("open")):
         warnings.append(
-            f"{path}: '{drum}' ist im Style 'ek001' stumm "
-            f"(nur kick/snare/geschlossene hat/cowbell).")
+            f"{path}: '{drum}' is silent in style 'ek001' "
+            f"(only kick/snare/closed hat/cowbell).")
     if beat is None:
         return None
     return out
@@ -192,17 +193,17 @@ def _validate_drum_event(event, path, errors, style, warnings):
 
 def _validate_sfx_event(event, path, errors):
     if not isinstance(event, dict):
-        errors.append(f"{path}: Event muss ein Mapping sein")
+        errors.append(f"{path}: event must be a mapping")
         return None
     _check_unknown_keys(event, SFX_EVENT_KEYS, path, errors)
     beat = _number_field(event, "beat", path, errors, None, 0, 100000)
     if "beat" not in event:
-        errors.append(f"{path}.beat: Pflichtfeld fehlt")
+        errors.append(f"{path}.beat: required field is missing")
     name = event.get("sfx")
     if name not in catalog.SFX:
         errors.append(
-            f"{path}.sfx: unbekanntes SFX {name!r} "
-            f"(erlaubt: {', '.join(catalog.SFX)})")
+            f"{path}.sfx: unknown SFX {name!r} "
+            f"(allowed: {', '.join(catalog.SFX)})")
         return None
     gain = _number_field(event, "gain", path, errors, 1.0, 0, 2)
     pitch = _number_field(
@@ -216,8 +217,8 @@ def _validate_sfx_event(event, path, errors):
             continue
         if param not in spec:
             errors.append(
-                f"{path}.{param}: fuer SFX '{name}' nicht erlaubt "
-                f"(erlaubt: {', '.join(sorted(spec)) or 'keine Parameter'})")
+                f"{path}.{param}: not allowed for SFX '{name}' "
+                f"(allowed: {', '.join(sorted(spec)) or 'no parameters'})")
             continue
         _required, _default, lo, hi = spec[param]
         if param == "root":
@@ -225,8 +226,8 @@ def _validate_sfx_event(event, path, errors):
             if isinstance(value, bool) or not isinstance(value, int) \
                     or not lo <= value <= hi:
                 errors.append(
-                    f"{path}.root: ganze Zahl {lo}-{hi} noetig, "
-                    f"ist {value!r}")
+                    f"{path}.root: integer {lo}-{hi} required, "
+                    f"got {value!r}")
                 continue
             params[param] = value
         else:
@@ -237,7 +238,8 @@ def _validate_sfx_event(event, path, errors):
             continue
         if required:
             errors.append(
-                f"{path}.{param}: Pflichtparameter fuer SFX '{name}' fehlt")
+                f"{path}.{param}: required parameter for SFX "
+                f"'{name}' is missing")
         elif default is not None:
             params[param] = default
     if beat is None:
@@ -247,43 +249,43 @@ def _validate_sfx_event(event, path, errors):
 
 
 def _expand_pattern(track, path, errors, style, warnings):
-    """Pattern-Strings -> explizite Drum-Events (kanonische Form)."""
+    """Pattern strings -> explicit drum events (canonical form)."""
     pattern = track["pattern"]
     if not isinstance(pattern, dict) or not pattern:
-        errors.append(f"{path}.pattern: Mapping Drum -> Pattern-String noetig")
+        errors.append(f"{path}.pattern: mapping of drum -> pattern string required")
         return []
     steps = track.get("steps_per_beat", 4)
     if steps not in ALLOWED_STEPS_PER_BEAT or isinstance(steps, bool):
         errors.append(
-            f"{path}.steps_per_beat: muss eines von "
-            f"{ALLOWED_STEPS_PER_BEAT} sein, ist {steps!r}")
+            f"{path}.steps_per_beat: must be one of "
+            f"{ALLOWED_STEPS_PER_BEAT}, got {steps!r}")
         return []
     repeat = track.get("repeat", 1)
     if isinstance(repeat, bool) or not isinstance(repeat, int) \
             or not 1 <= repeat <= 256:
-        errors.append(f"{path}.repeat: ganze Zahl 1-256 noetig")
+        errors.append(f"{path}.repeat: integer 1-256 required")
         return []
     lengths = set()
     for drum, row in pattern.items():
         if drum not in catalog.DRUMS:
             errors.append(
-                f"{path}.pattern.{drum}: unbekannte Drum "
-                f"(erlaubt: {', '.join(catalog.DRUMS)})")
+                f"{path}.pattern.{drum}: unknown drum "
+                f"(allowed: {', '.join(catalog.DRUMS)})")
             continue
         if not isinstance(row, str) or not row:
-            errors.append(f"{path}.pattern.{drum}: nicht-leerer String noetig")
+            errors.append(f"{path}.pattern.{drum}: non-empty string required")
             continue
         lengths.add(len(row))
         for char in row:
             if char not in PATTERN_VELOCITY and char not in PATTERN_REST:
                 errors.append(
-                    f"{path}.pattern.{drum}: unbekanntes Zeichen {char!r} "
-                    f"(erlaubt: x X o . -)")
+                    f"{path}.pattern.{drum}: unknown character {char!r} "
+                    f"(allowed: x X o . -)")
                 break
     if len(lengths) > 1:
         errors.append(
-            f"{path}.pattern: alle Zeilen muessen gleich lang sein, "
-            f"sind {sorted(lengths)}")
+            f"{path}.pattern: all rows must have the same length, "
+            f"got {sorted(lengths)}")
         return []
     if errors:
         return []
@@ -300,38 +302,38 @@ def _expand_pattern(track, path, errors, style, warnings):
                          "source": "pattern"}
                 if style == "ek001" and drum not in catalog.EK001_AUDIBLE:
                     warnings.append(
-                        f"{path}.pattern.{drum}: im Style 'ek001' stumm.")
+                        f"{path}.pattern.{drum}: silent in style 'ek001'.")
                 events.append(event)
     return events
 
 
 def validate_song(data: dict) -> tuple[dict, list[str]]:
-    """Song-Dict pruefen und in kanonische Form bringen.
+    """Check a song dict and bring it into canonical form.
 
-    Rueckgabe: (kanonischer Song, Warnungen). Fehler werfen
-    SongValidationError mit allen Problemen auf einmal.
+    Returns: (canonical song, warnings). Errors raise
+    SongValidationError with all problems at once.
     """
     errors: list[str] = []
     warnings: list[str] = []
     if not isinstance(data, dict):
-        raise SongValidationError(["Song muss ein Mapping sein."])
+        raise SongValidationError(["Song must be a mapping."])
     _check_unknown_keys(data, TOP_KEYS, "song", errors)
 
     title = data.get("title")
     if not isinstance(title, str) or not title.strip():
-        errors.append("song.title: nicht-leerer String noetig")
+        errors.append("song.title: non-empty string required")
         title = "Untitled"
     bpm = _number_field(data, "bpm", "song", errors, None, 30, 300)
     if "bpm" not in data:
-        errors.append("song.bpm: Pflichtfeld fehlt")
+        errors.append("song.bpm: required field is missing")
     seed = data.get("seed", 1)
     if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
-        errors.append(f"song.seed: ganze Zahl >= 0 noetig, ist {seed!r}")
+        errors.append(f"song.seed: integer >= 0 required, got {seed!r}")
         seed = 1
 
     tracks_raw = data.get("tracks")
     if not isinstance(tracks_raw, list) or not tracks_raw:
-        errors.append("song.tracks: nicht-leere Liste noetig")
+        errors.append("song.tracks: non-empty list required")
         tracks_raw = []
 
     canonical_tracks = []
@@ -339,27 +341,27 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
     for ti, track in enumerate(tracks_raw):
         path = f"tracks[{ti}]"
         if not isinstance(track, dict):
-            errors.append(f"{path}: Track muss ein Mapping sein")
+            errors.append(f"{path}: track must be a mapping")
             continue
         _check_unknown_keys(track, TRACK_KEYS, path, errors)
         name = track.get("name")
         if not isinstance(name, str) or not name.strip():
-            errors.append(f"{path}.name: nicht-leerer String noetig")
+            errors.append(f"{path}.name: non-empty string required")
             name = f"Track {ti + 1}"
         elif name in seen_names:
-            errors.append(f"{path}.name: doppelter Trackname {name!r}")
+            errors.append(f"{path}.name: duplicate track name {name!r}")
         seen_names.add(name)
         track_type = track.get("type")
         if track_type not in ("instrument", "drums", "sfx"):
             errors.append(
-                f"{path}.type: muss 'instrument', 'drums' oder 'sfx' "
-                f"sein, ist {track_type!r}")
+                f"{path}.type: must be 'instrument', 'drums', or 'sfx', "
+                f"got {track_type!r}")
             continue
         gain = _number_field(track, "gain", path, errors, 1.0, 0, 2)
         pan = _number_field(track, "pan", path, errors, 0.0, -1, 1)
         events_raw = track.get("events", [])
         if not isinstance(events_raw, list):
-            errors.append(f"{path}.events: Liste noetig")
+            errors.append(f"{path}.events: list required")
             events_raw = []
 
         canonical = {"name": name, "type": track_type,
@@ -368,12 +370,13 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
             for forbidden in ("style", "pattern", "steps_per_beat", "repeat"):
                 if forbidden in track:
                     errors.append(
-                        f"{path}.{forbidden}: nur bei Drum-Tracks erlaubt")
+                        f"{path}.{forbidden}: only allowed on drum tracks")
             instrument = catalog.resolve_instrument(track.get("instrument"))
             if instrument is None:
                 errors.append(
-                    f"{path}.instrument: unbekanntes Instrument "
-                    f"{track.get('instrument')!r} (IDs/Labels siehe catalog)")
+                    f"{path}.instrument: unknown instrument "
+                    f"{track.get('instrument')!r} "
+                    f"(see catalog for IDs/labels)")
             else:
                 canonical["instrument"] = instrument
             for ei, event in enumerate(events_raw):
@@ -384,12 +387,12 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
         elif track_type == "drums":
             if "instrument" in track:
                 errors.append(
-                    f"{path}.instrument: nur bei Instrument-Tracks erlaubt")
+                    f"{path}.instrument: only allowed on instrument tracks")
             style = track.get("style", "pop")
             if style not in catalog.STYLES:
                 errors.append(
-                    f"{path}.style: unbekannter Style {style!r} "
-                    f"(erlaubt: {', '.join(catalog.STYLES)})")
+                    f"{path}.style: unknown style {style!r} "
+                    f"(allowed: {', '.join(catalog.STYLES)})")
                 style = "pop"
             canonical["style"] = style
             if "pattern" in track:
@@ -397,8 +400,8 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
                     track, path, errors, style, warnings))
             elif "steps_per_beat" in track or "repeat" in track:
                 errors.append(
-                    f"{path}: steps_per_beat/repeat nur zusammen mit "
-                    f"'pattern' erlaubt")
+                    f"{path}: steps_per_beat/repeat only allowed "
+                    f"together with 'pattern'")
             for ei, event in enumerate(events_raw):
                 parsed = _validate_drum_event(
                     event, f"{path}.events[{ei}]", errors, style, warnings)
@@ -409,8 +412,8 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
                               "steps_per_beat", "repeat"):
                 if forbidden in track:
                     errors.append(
-                        f"{path}.{forbidden}: nur bei Instrument-/Drum-"
-                        f"Tracks erlaubt, nicht bei SFX")
+                        f"{path}.{forbidden}: only allowed on "
+                        f"instrument/drum tracks, not on SFX")
             for ei, event in enumerate(events_raw):
                 parsed = _validate_sfx_event(
                     event, f"{path}.events[{ei}]", errors)
@@ -418,7 +421,7 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
                     canonical["events"].append(parsed)
 
         if not canonical["events"] and not errors:
-            errors.append(f"{path}: Track hat keine Events")
+            errors.append(f"{path}: track has no events")
         canonical["events"].sort(key=lambda e: e["beat"])
         canonical_tracks.append(canonical)
 
@@ -431,7 +434,7 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
 
 
 def song_schema() -> dict:
-    """JSON-Schema (Draft-07-artig) fuer das YAML-Songformat."""
+    """JSON schema (Draft-07-style) for the YAML song format."""
     return {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "title": "OHRINATOR Wrapper Song (Proof-Slice)",
@@ -447,7 +450,7 @@ def song_schema() -> dict:
         },
         "definitions": {
             "note": {
-                "description": "Notenname wie C4/F#3/Bb2 oder MIDI 0-127",
+                "description": "Note name such as C4/F#3/Bb2 or MIDI 0-127",
                 "anyOf": [
                     {"type": "string",
                      "pattern": "^[A-G](#|b)?-?[0-9]$"},
@@ -477,11 +480,11 @@ def song_schema() -> dict:
                     "velocity": {"type": "number", "exclusiveMinimum": 0,
                                  "maximum": 1.5, "default": 1.0},
                     "open": {"type": "boolean",
-                             "description": "Nur drum=hat"},
+                             "description": "Only drum=hat"},
                     "ghost": {"type": "boolean",
-                              "description": "Nur drum=snare"},
+                              "description": "Only drum=snare"},
                     "pitch": {"enum": ["high", "mid", "low"],
-                              "description": "Nur drum=tom"},
+                              "description": "Only drum=tom"},
                 },
             },
             "sfx_event": {
@@ -502,15 +505,15 @@ def song_schema() -> dict:
                     "frequency": {
                         "type": "number", "minimum": 20,
                         "maximum": 12000,
-                        "description": "Pflicht bei tone/bass_fart/"
+                        "description": "Required for tone/bass_fart/"
                                        "regrow_chime"},
                     "duration": {"type": "number", "minimum": 0.01,
                                  "maximum": 10,
-                                 "description": "Sekunden; Default je "
-                                                "SFX, nicht bei fanfare"},
+                                 "description": "Seconds; default per "
+                                                "SFX, not for fanfare"},
                     "root": {"type": "integer", "minimum": 24,
                              "maximum": 84, "default": 53,
-                             "description": "Nur fanfare (MIDI)"},
+                             "description": "Only fanfare (MIDI)"},
                 },
             },
             "track": {
@@ -520,11 +523,11 @@ def song_schema() -> dict:
                     "name": {"type": "string", "minLength": 1},
                     "type": {"enum": ["instrument", "drums", "sfx"]},
                     "instrument": {
-                        "description": "Instrumenten-ID oder Label aus "
-                                       "dem Katalog (nur type=instrument)",
+                        "description": "Instrument ID or label from "
+                                       "the catalog (only type=instrument)",
                         "type": "string"},
                     "style": {"enum": list(catalog.STYLES), "default": "pop",
-                              "description": "Nur type=drums"},
+                              "description": "Only type=drums"},
                     "gain": {"type": "number", "minimum": 0, "maximum": 2,
                              "default": 1.0},
                     "pan": {"type": "number", "minimum": -1, "maximum": 1,
@@ -538,8 +541,8 @@ def song_schema() -> dict:
                         ]}},
                     "pattern": {
                         "type": "object",
-                        "description": "Drum -> Pattern-String "
-                                       "(x=0.9, X=1.2, o=0.45, ./-=Pause)",
+                        "description": "Drum -> pattern string "
+                                       "(x=0.9, X=1.2, o=0.45, ./-=rest)",
                         "additionalProperties": {
                             "type": "string", "pattern": "^[xXo.\\-]+$"}},
                     "steps_per_beat": {"enum": list(ALLOWED_STEPS_PER_BEAT),

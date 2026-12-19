@@ -1,28 +1,27 @@
-"""Playback-Backend: Render-dann-Abspielen, Kern bleibt backend-frei.
+"""Playback backend: render-then-play, core stays backend-free.
 
-Reihenfolge der Backends:
-1. Android MediaPlayer via jnius (Vorlage: _android_play in
-   engines/instrument_engine.py). In kptnnsss Pydroid-Umgebung
-   liefert weder das Terminal noch der Run-Button ein JNIEnv
-   ("No JNIEnv available in Terminal", Geraetetest 2026-12-19),
-   der Weg bleibt fuer Umgebungen mit Java-Anbindung drin.
+Backend order:
+1. Android MediaPlayer via jnius (template: _android_play in
+   engines/instrument_engine.py). In kptnnss's Pydroid environment,
+   neither the terminal nor the Run-Button provides a JNIEnv
+   ("No JNIEnv available in Terminal", device test 2026-12-19);
+   this path stays in for environments with a Java connection.
 2. androidhelper (SL4A)
-3. pygame.mixer (optional): der empfohlene Weg auf dem Handy,
-   Pydroid 3 unterstuetzt pygame 2. Nur die Wiedergabe nutzt
-   pygame, die Synthese bleibt pygame-frei.
-4. Android-Intent via `am start` (oeffnet eine Player-App)
-5. Desktop-Player, falls vorhanden: ffplay, mpv, aplay, paplay,
+3. pygame.mixer (optional): the recommended path on the phone;
+   Pydroid 3 supports pygame 2. Only playback uses pygame, the
+   synthesis stays pygame-free.
+4. Android intent via `am start` (opens a player app)
+5. Desktop players, if present: ffplay, mpv, aplay, paplay,
    afplay, termux-media-player
 
-Keine Echtzeit-Synthese: Es wird immer erst eine Stereo-WAV gerendert
-und diese Datei abgespielt. Gerenderte Dateien landen standardmaessig
-im Ordner generated/ neben dem Paket (Projektordner), damit sie
-auffindbar und fuer andere Apps lesbar sind; sie bleiben erhalten.
-Keine neuen Pflicht-Abhaengigkeiten: pygame ist optional, ohne
-pygame importiert und rendert das Paket weiter, nur die Wiedergabe
-faellt auf die naechsten Backends zurueck. Auf dem PC laeuft
-derselbe Code ueber die Desktop-Player, ohne dass der Kern angefasst
-werden muss.
+No real-time synthesis: a stereo WAV is always rendered first and
+that file is played. Rendered files end up by default in the
+generated/ directory next to the package (project directory), so
+they can be found and read by other apps; they are kept.
+No new required dependencies: pygame is optional; without pygame
+the package still imports and renders, only playback falls back to
+the next backends. On a PC, the same code runs via the desktop
+players without the core needing to be touched.
 """
 from __future__ import annotations
 
@@ -48,38 +47,38 @@ DESKTOP_PLAYERS = ("ffplay", "mpv", "aplay", "paplay", "afplay",
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 GENERATED_ENV_VAR = "OHRINATOR_GENERATED_DIR"
 NO_JNIENV_HINT = (
-    "Hinweis: Diese Pydroid-Umgebung hat keine Java-Umgebung "
-    "(No JNIEnv, im Terminal wie per Run-Button), der MediaPlayer "
-    "via jnius geht dort nicht. Weg auf dem Handy ist "
-    "pygame.mixer ueber pydroid_play.py per Run-Button; falls "
-    "pygame fehlt, in Pydroid installieren (pip install pygame "
-    "bzw. ueber das Pip-Menue) und erneut versuchen.")
+    "Note: this Pydroid environment has no Java environment "
+    "(No JNIEnv, in the terminal as via the Run-Button), so the "
+    "MediaPlayer via jnius does not work there. The path on the "
+    "phone is pygame.mixer via pydroid_play.py and the Run-Button; "
+    "if pygame is missing, install it in Pydroid (pip install "
+    "pygame or via the pip menu) and try again.")
 SDL_MAIN_HINT = (
-    "Hinweis: pygame.mixer laesst sich im Pydroid-Terminal nicht "
-    "initialisieren (SDL_main-Fehler), weil dort keine SDL-"
-    "Activity laeuft. Auf dem Handy pydroid_play.py in Pydroid "
-    "oeffnen und per Run-Button ausfuehren; Pydroid erkennt das "
-    "pygame-Script am Import und startet die SDL-Umgebung. Im "
-    "Terminal rendert die CLI nach generated/, spielt aber nicht "
-    "ab.")
+    "Note: pygame.mixer cannot be initialized in the Pydroid "
+    "terminal (SDL_main error), because no SDL activity runs "
+    "there. On the phone, open pydroid_play.py in Pydroid and run "
+    "it via the Run-Button; Pydroid recognizes the pygame script "
+    "by its import and starts the SDL environment. In the "
+    "terminal, the CLI renders to generated/ but does not play "
+    "back.")
 PYGAME_MISSING_HINT = (
-    "Hinweis: pygame ist nicht installiert. Auf dem Handy ist "
-    "pygame.mixer der empfohlene Wiedergabe-Weg; in Pydroid "
-    "installieren (pip install pygame bzw. ueber das Pip-Menue) "
-    "und erneut versuchen. Ohne pygame rendert das Paket weiter, "
-    "die WAV liegt in generated/.")
+    "Note: pygame is not installed. On the phone, pygame.mixer is "
+    "the recommended playback path; install it in Pydroid "
+    "(pip install pygame or via the pip menu) and try again. "
+    "Without pygame, the package still renders and the WAV is in "
+    "generated/.")
 
-# Haelt Player bei wait=False am Leben (z. B. interaktives Pydroid),
-# damit sie nicht per Garbage Collection abgeraeumt werden.
+# Keeps players alive with wait=False (e.g. interactive Pydroid)
+# so they are not cleaned up by garbage collection.
 _active_players: list["PlayerHandle"] = []
 
 
 class PlaybackError(RuntimeError):
-    """Kein Backend verfuegbar oder Wiedergabe fehlgeschlagen.
+    """No backend available or playback failed.
 
-    attempts: Liste der versuchten Wege mit Fehlermeldungen.
-    wav_path: gerenderte Datei, falls vorhanden (bleibt erhalten).
-    hint: zusaetzlicher Hinweis fuer den Nutzer (z. B. No-JNIEnv).
+    attempts: list of paths tried, with error messages.
+    wav_path: rendered file, if present (it is kept).
+    hint: additional note for the user (e.g. No JNIEnv).
     """
 
     def __init__(self, message, attempts=None, wav_path=None, hint=None):
@@ -98,20 +97,20 @@ def _wav_duration(path) -> float:
 
 
 class PlayerHandle:
-    """Laeuft eine Wiedergabe; stop()/release()/wait() raeumen auf.
+    """A running playback; stop()/release()/wait() clean up.
 
-    Die gerenderte WAV (self.path, standardmaessig in generated/)
-    bleibt erhalten. Nur eine Fallback-Temp-Datei (generated/ nicht
-    beschreibbar) wird nach wait()/stop()/release() geloescht; bei
-    wait=False ist der Aufrufer fuer das Abschliessen verantwortlich.
+    The rendered WAV (self.path, by default in generated/) is kept.
+    Only a fallback temp file (generated/ not writable) is deleted
+    after wait()/stop()/release(); with wait=False, the caller is
+    responsible for finishing it.
     """
 
     def __init__(self, backend_name, path, raw, cleanup_path=None):
         self.backend_name = backend_name
         self.path = str(path)
         self.duration = _wav_duration(path)
-        self.report = None      # bei play_song: Render-Report
-        self.warnings = []      # Validierungs-/Fallback-Warnungen
+        self.report = None      # for play_song: render report
+        self.warnings = []      # validation/fallback warnings
         self._raw = raw
         self._cleanup_path = cleanup_path
         self._released = False
@@ -126,18 +125,18 @@ class PlayerHandle:
                 return bool(raw.isPlaying())
             except Exception:
                 return False
-        if hasattr(raw, "get_busy"):        # pygame-Channel
+        if hasattr(raw, "get_busy"):        # pygame channel
             try:
                 return bool(raw.get_busy())
             except Exception:
                 return False
-        if hasattr(raw, "poll"):            # Desktop-Prozess
+        if hasattr(raw, "poll"):            # desktop process
             return raw.poll() is None
-        # androidhelper: kein Status abfragbar, Dauer schaetzen.
+        # androidhelper: no status to query, estimate from duration.
         return time.monotonic() - self._started < self.duration
 
     def wait(self, timeout=None) -> None:
-        """Bis zum Ende warten, dann freigeben und Temp-WAV loeschen."""
+        """Wait until the end, then release and delete the temp WAV."""
         if self._released:
             return
         if timeout is None:
@@ -151,15 +150,15 @@ class PlayerHandle:
                 while self.is_playing():
                     if time.monotonic() > deadline:
                         raise PlaybackError(
-                            f"Wiedergabe laeuft laenger als "
-                            f"{timeout:.1f} s, breche ab",
+                            f"playback runs longer than "
+                            f"{timeout:.1f} s, aborting",
                             wav_path=self.path)
                     time.sleep(0.05)
         except subprocess.TimeoutExpired:
             self.stop()
             raise PlaybackError(
-                f"Wiedergabe laeuft laenger als {timeout:.1f} s, "
-                f"breche ab", wav_path=self.path)
+                f"playback runs longer than {timeout:.1f} s, "
+                f"aborting", wav_path=self.path)
         finally:
             self.release()
 
@@ -168,7 +167,7 @@ class PlayerHandle:
             return
         raw = self._raw
         try:
-            if hasattr(raw, "poll"):        # Desktop-Prozess
+            if hasattr(raw, "poll"):        # desktop process
                 if raw.poll() is None:
                     raw.terminate()
                     try:
@@ -178,7 +177,7 @@ class PlayerHandle:
             elif hasattr(raw, "isPlaying"):
                 if raw.isPlaying():
                     raw.stop()
-            elif hasattr(raw, "get_busy"):  # pygame-Channel
+            elif hasattr(raw, "get_busy"):  # pygame channel
                 if raw.get_busy():
                     raw.stop()
             elif hasattr(raw, "mediaPlayClose"):
@@ -192,7 +191,7 @@ class PlayerHandle:
             return
         self._released = True
         raw = self._raw
-        # Wie release_preview_player in der Instrument-Engine.
+        # Like release_preview_player in the instrument engine.
         for method in ("reset", "release", "mediaPlayClose"):
             try:
                 if hasattr(raw, method):
@@ -245,11 +244,11 @@ class _AndroidHelperBackend:
 
 
 class _PygamePlayer:
-    """Handle fuer pygame.mixer: haelt Sound + Channel am Leben.
+    """Handle for pygame.mixer: keeps sound + channel alive.
 
-    isPlaying()/get_busy() fragen den Channel, stop() stoppt ihn.
-    Der Mixer wird nicht beendet (release ist nur Stop), damit
-    weitere Wiedergaben und eine umgebende App unberuehrt bleiben.
+    isPlaying()/get_busy() query the channel, stop() stops it.
+    The mixer is not shut down (release is only a stop), so further
+    playbacks and a surrounding app remain untouched.
     """
 
     def __init__(self, sound, channel):
@@ -273,13 +272,13 @@ class _PygamePlayer:
 
 
 class _PygameBackend:
-    """pygame.mixer: empfohlener Wiedergabe-Weg auf dem Handy.
+    """pygame.mixer: recommended playback path on the phone.
 
-    Pydroid 3 unterstuetzt pygame 2; jnius lieferte dort weder im
-    Terminal noch per Run-Button ein JNIEnv und `am start` scheiterte
-    am Activity-Service (Geraetetest 2026-12-19). pygame ist optional:
-    fehlt es, faellt die Auswahl auf die naechsten Backends zurueck.
-    Nur die Wiedergabe nutzt pygame, die Synthese bleibt frei davon.
+    Pydroid 3 supports pygame 2; jnius provided no JNIEnv there,
+    neither in the terminal nor via the Run-Button, and `am start`
+    failed at the activity service (device test 2026-12-19). pygame
+    is optional: if it is missing, selection falls back to the next
+    backends. Only playback uses pygame; synthesis stays free of it.
     """
 
     name = "pygame.mixer"
@@ -296,15 +295,15 @@ class _PygameBackend:
         channel = sound.play()
         if channel is None:
             raise RuntimeError(
-                "pygame.mixer: kein freier Channel verfuegbar")
+                "pygame.mixer: no free channel available")
         return _PygamePlayer(sound, channel)
 
 
 class _IntentPlayer:
-    """Handle fuer das Intent-Backend: Player-App laeuft extern.
+    """Handle for the intent backend: player app runs externally.
 
-    Kein echtes Stop moeglich (die App gehoert uns nicht); isPlaying
-    schaetzt ueber die Dateidauer, stop() ist ein No-Op.
+    No real stop is possible (the app is not ours); isPlaying
+    estimates from the file duration, stop() is a no-op.
     """
 
     def __init__(self, duration):
@@ -321,12 +320,12 @@ class _IntentPlayer:
 
 
 class _IntentBackend:
-    """Android-Intent: oeffnet die WAV in einer Player-App.
+    """Android intent: opens the WAV in a player app.
 
-    Fallback, wenn pygame fehlt; auf kptnnsss Geraet scheiterte
-    `am start` am Activity-Service (Failed transaction). Die Datei
-    muss fuer andere Apps lesbar sein - generated/ unter
-    /storage/emulated/0 ist dafuer der richtige Ort.
+    Fallback when pygame is missing; on kptnnss's device,
+    `am start` failed at the activity service (failed transaction).
+    The file must be readable by other apps - generated/ under
+    /storage/emulated/0 is the right place for that.
     """
 
     name = "android-intent (am)"
@@ -348,8 +347,8 @@ class _IntentBackend:
                 marker in output.lower() for marker in markers):
             snippet = " ".join(output.split())[:300]
             raise RuntimeError(
-                f"am start fehlgeschlagen (Exit {result.returncode}): "
-                f"{snippet or 'keine Ausgabe'}")
+                f"am start failed (exit {result.returncode}): "
+                f"{snippet or 'no output'}")
         return _IntentPlayer(_wav_duration(path))
 
 
@@ -387,7 +386,7 @@ class _DesktopBackend:
 
 
 def _candidate_backends():
-    """(Backends in Reihenfolge, Fehlermeldungen der nicht verfuegbaren)."""
+    """(backends in order, error messages for the unavailable ones)."""
     backends = []
     attempts = []
     try:
@@ -404,7 +403,7 @@ def _candidate_backends():
     try:
         pygame = importlib.import_module("pygame")
         if not hasattr(pygame, "mixer"):
-            raise ImportError("pygame ohne mixer-Modul")
+            raise ImportError("pygame without mixer module")
         backends.append(_PygameBackend(pygame))
     except Exception as exc:
         attempts.append(f"pygame.mixer: {exc!r}")
@@ -412,13 +411,13 @@ def _candidate_backends():
     if am:
         backends.append(_IntentBackend(am))
     else:
-        attempts.append("android-intent (am): am nicht gefunden")
+        attempts.append("android-intent (am): am not found")
     for program in DESKTOP_PLAYERS:
         executable = shutil.which(program)
         if executable:
             backends.append(_DesktopBackend(program, executable))
         else:
-            attempts.append(f"{program}: nicht im PATH")
+            attempts.append(f"{program}: not in PATH")
     return backends, attempts
 
 
@@ -434,33 +433,33 @@ def _hint_for_attempts(attempts):
            and ("ModuleNotFoundError" in attempt
                 or "ImportError" in attempt)
            for attempt in attempts):
-        # Der No-JNIEnv-Hinweis nennt die Installation bereits.
+        # The No-JNIEnv note already mentions the installation.
         if NO_JNIENV_HINT not in hints:
             hints.append(PYGAME_MISSING_HINT)
     return "\n".join(hints) or None
 
 
 def detect_backend():
-    """Erstes verfuegbares Backend oder PlaybackError mit allen Wegen."""
+    """First available backend, or PlaybackError with all paths tried."""
     backends, attempts = _candidate_backends()
     if not backends:
         raise PlaybackError(
-            "Kein Wiedergabe-Backend verfuegbar", attempts=attempts,
+            "No playback backend available", attempts=attempts,
             hint=_hint_for_attempts(attempts))
     return backends[0]
 
 
 def play_wav(path, wait=True, backend=None, cleanup_path=None):
-    """WAV-Datei abspielen. Rueckgabe: PlayerHandle.
+    """Play a WAV file. Returns: PlayerHandle.
 
-    Ohne explizites Backend werden alle Kandidaten der Reihe nach
-    versucht; schlaegt einer beim Start fehl, kommt der naechste.
-    cleanup_path: Datei, die nach wait()/stop()/release() geloescht
-    wird (Temp-WAV). Bei einem Fehler bleibt sie erhalten.
+    Without an explicit backend, all candidates are tried in order;
+    if one fails to start, the next one is tried.
+    cleanup_path: file deleted after wait()/stop()/release()
+    (temp WAV). On an error, it is kept.
     """
     path = Path(path)
     if not path.is_file():
-        raise PlaybackError(f"WAV-Datei nicht gefunden: {path}",
+        raise PlaybackError(f"WAV file not found: {path}",
                             wav_path=str(path))
     if backend is not None:
         candidates, attempts = [backend], []
@@ -479,8 +478,8 @@ def play_wav(path, wait=True, backend=None, cleanup_path=None):
             handle.wait()
         return handle
     raise PlaybackError(
-        "Kein Wiedergabe-Backend verfuegbar; die gerenderte WAV "
-        f"bleibt erhalten: {path}",
+        "No playback backend available; the rendered WAV "
+        f"is kept: {path}",
         attempts=attempts, wav_path=str(path),
         hint=_hint_for_attempts(attempts))
 
@@ -499,7 +498,7 @@ def _write_wav(stereo, path, sample_rate) -> str:
 
 
 def _temp_wav_path() -> Path:
-    """Temporaere WAV in einem beschreibbaren Verzeichnis."""
+    """Temporary WAV in a writable directory."""
     for directory in (None, Path.cwd()):
         try:
             handle = tempfile.NamedTemporaryFile(
@@ -509,12 +508,12 @@ def _temp_wav_path() -> Path:
             return Path(handle.name)
         except OSError:
             continue
-    raise PlaybackError("Kein beschreibbares Temp-Verzeichnis gefunden")
+    raise PlaybackError("No writable temp directory found")
 
 
 def default_generated_dir() -> Path:
-    """generated/ im Projektordner (neben dem Paket), per
-    Umgebungsvariable OHRINATOR_GENERATED_DIR ueberschreibbar."""
+    """generated/ in the project directory (next to the package),
+    overridable via the OHRINATOR_GENERATED_DIR environment variable."""
     override = os.environ.get(GENERATED_ENV_VAR)
     if override:
         return Path(override)
@@ -528,7 +527,7 @@ def _sanitize_stem(stem) -> str:
 
 
 def _generated_path(stem, generated_dir=None) -> Path:
-    """Sprechender, kollisionsfreier Pfad in generated/."""
+    """Descriptive, collision-free path in generated/."""
     directory = (Path(generated_dir) if generated_dir
                  else default_generated_dir())
     directory.mkdir(parents=True, exist_ok=True)
@@ -544,12 +543,12 @@ def _generated_path(stem, generated_dir=None) -> Path:
 
 def _write_render_wav(stereo, sample_rate, keep_wav=None,
                       stem="render", generated_dir=None):
-    """WAV schreiben; Rueckgabe (Pfad, Cleanup-Pfad oder None, Notiz).
+    """Write a WAV; returns (path, cleanup path or None, note).
 
-    Standardziel ist generated/ im Projektordner, die Datei bleibt
-    erhalten. Nur wenn generated/ nicht beschreibbar ist, geht es
-    ins Temp-Verzeichnis (wird nach der Wiedergabe geloescht) und
-    die Notiz sagt das.
+    The default target is generated/ in the project directory, and
+    the file is kept. Only if generated/ is not writable does it go
+    to the temp directory (deleted after playback), and the note
+    says so.
     """
     if keep_wav:
         path = Path(keep_wav)
@@ -562,9 +561,9 @@ def _write_render_wav(stereo, sample_rate, keep_wav=None,
     except OSError as exc:
         path = _temp_wav_path()
         _write_wav(stereo, path, sample_rate)
-        note = (f"generated/ nicht beschreibbar ({exc}); WAV liegt "
-                f"im Temp-Verzeichnis und wird nach der Wiedergabe "
-                f"geloescht: {path}")
+        note = (f"generated/ not writable ({exc}); WAV is in the "
+                f"temp directory and will be deleted after "
+                f"playback: {path}")
         return path, str(path), note
 
 
@@ -574,11 +573,11 @@ def _to_stereo(samples) -> np.ndarray:
         signal = np.column_stack([signal, signal])
     elif signal.ndim != 2 or signal.shape[1] != 2:
         raise ValueError(
-            f"Samples muessen mono oder stereo sein, Form {signal.shape}")
+            f"samples must be mono or stereo, shape {signal.shape}")
     peak = float(np.max(np.abs(signal))) if len(signal) else 0.0
     if peak > render.PEAK_LIMIT:
         signal = signal * (render.PEAK_LIMIT / peak)
-    # Kurze Stille am Ende, damit Player das Ausklingen nicht abschneiden.
+    # Short silence at the end so players do not cut off the ring-out.
     pad = np.zeros((int(0.1 * SAMPLE_RATE), 2), dtype=np.float64)
     return np.vstack([signal, pad])
 
@@ -586,15 +585,14 @@ def _to_stereo(samples) -> np.ndarray:
 def play_samples(samples, sample_rate=SAMPLE_RATE, wait=True,
                  keep_wav=None, backend=None, stem="render",
                  generated_dir=None):
-    """Samples (mono oder stereo) als WAV schreiben und abspielen.
+    """Write samples (mono or stereo) as a WAV and play them.
 
-    Die WAV landet standardmaessig in generated/ im Projektordner
-    (Dateiname aus stem + Zeitstempel) und bleibt erhalten;
-    keep_wav ueberschreibt das Ziel, generated_dir den Ordner.
-    Nur bei nicht beschreibbarem generated/ gibt es eine
-    Temp-Datei (Notiz in handle.warnings bzw. PlaybackError.hint).
-    Bei einem Backend-Fehler bleibt die Datei erhalten und steht
-    in PlaybackError.wav_path.
+    The WAV ends up by default in generated/ in the project
+    directory (file name from stem + timestamp) and is kept;
+    keep_wav overrides the target, generated_dir the directory.
+    Only if generated/ is not writable is there a temp file (note
+    in handle.warnings or PlaybackError.hint). On a backend error,
+    the file is kept and is in PlaybackError.wav_path.
     """
     stereo = _to_stereo(samples)
     path, cleanup, note = _write_render_wav(
@@ -614,10 +612,10 @@ def play_samples(samples, sample_rate=SAMPLE_RATE, wait=True,
 
 def play_song(song_path, wait=True, keep_wav=None, backend=None,
               generated_dir=None):
-    """YAML-Song validieren, rendern und abspielen.
+    """Validate, render, and play a YAML song.
 
-    Rueckgabe: PlayerHandle mit .report und .warnings.
-    Validierungsfehler kommen als SongValidationError durch.
+    Returns: PlayerHandle with .report and .warnings.
+    Validation errors come through as SongValidationError.
     """
     canonical, warnings = song_module.validate_song(
         song_module.load_song(song_path))
@@ -634,30 +632,30 @@ def play_song(song_path, wait=True, keep_wav=None, backend=None,
 def _check_number(value, name, lo, hi) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) \
             or not lo <= value <= hi:
-        raise ValueError(f"{name} muss Zahl {lo:g}..{hi:g} sein, "
-                         f"ist {value!r}")
+        raise ValueError(f"{name} must be a number {lo:g}..{hi:g}, "
+                         f"got {value!r}")
     return float(value)
 
 
 def preview_instrument(instrument, note="C4", velocity=2, duration=1.5,
                        wait=True, keep_wav=None, backend=None,
                        generated_dir=None):
-    """Einzelne Note eines Instruments abspielen (ID oder Label)."""
+    """Play a single note of an instrument (ID or label)."""
     instrument_id = catalog.resolve_instrument(instrument)
     if instrument_id is None:
         raise ValueError(
-            f"unbekanntes Instrument {instrument!r} "
-            f"(IDs/Labels siehe catalog)")
+            f"unknown instrument {instrument!r} "
+            f"(see catalog for IDs/labels)")
     if isinstance(note, str) and note.strip().lstrip("-").isdigit():
         note = int(note)
     midi = song_module.note_to_midi(note)
     if midi is None:
         raise ValueError(
-            f"unbekannte Note {note!r} (Name wie C4/F#3/Bb2 "
-            f"oder MIDI 0-127)")
+            f"unknown note {note!r} (name such as C4/F#3/Bb2 "
+            f"or MIDI 0-127)")
     if isinstance(velocity, bool) or velocity not in (1, 2, 3):
-        raise ValueError(f"velocity muss 1, 2 oder 3 sein, "
-                         f"ist {velocity!r}")
+        raise ValueError(f"velocity must be 1, 2, or 3, "
+                         f"got {velocity!r}")
     duration = _check_number(duration, "duration", 0.05, 10.0)
     signal = render._render_note(instrument_id, midi, duration, velocity)
     return play_samples(signal, wait=wait, keep_wav=keep_wav,
@@ -669,10 +667,10 @@ def preview_instrument(instrument, note="C4", velocity=2, duration=1.5,
 def preview_sfx(name, pitch=0.0, frequency=None, duration=None,
                 root=None, wait=True, keep_wav=None, backend=None,
                 generated_dir=None):
-    """Einzelnes SFX abspielen; pitch relativ zum In-Game-Klang."""
+    """Play a single SFX; pitch relative to the in-game sound."""
     if name not in catalog.SFX:
         raise ValueError(
-            f"unbekanntes SFX {name!r} (erlaubt: {', '.join(catalog.SFX)})")
+            f"unknown SFX {name!r} (allowed: {', '.join(catalog.SFX)})")
     spec = marbletone_extras.SFX[name][1]
     params = {}
     for param, value in (("frequency", frequency),
@@ -681,10 +679,10 @@ def preview_sfx(name, pitch=0.0, frequency=None, duration=None,
             continue
         if param not in spec:
             raise ValueError(
-                f"{param} ist fuer SFX {name!r} nicht erlaubt "
-                f"(erlaubt: {', '.join(sorted(spec)) or 'keine Parameter'})")
+                f"{param} is not allowed for SFX {name!r} "
+                f"(allowed: {', '.join(sorted(spec)) or 'no parameters'})")
         params[param] = value
-    # render_sfx validiert Pflichtparameter, Bereiche und pitch.
+    # render_sfx validates required parameters, ranges, and pitch.
     signal = marbletone_extras.render_sfx(name, pitch=pitch, **params)
     return play_samples(signal, wait=wait, keep_wav=keep_wav,
                         backend=backend, stem=f"preview_sfx_{name}",
@@ -693,14 +691,14 @@ def preview_sfx(name, pitch=0.0, frequency=None, duration=None,
 
 def preview_drum(drum, style="rock", velocity=1.0, wait=True,
                  keep_wav=None, backend=None, generated_dir=None):
-    """Einzelne Drum in einem Style abspielen."""
+    """Play a single drum in a style."""
     if drum not in catalog.DRUMS:
         raise ValueError(
-            f"unbekannte Drum {drum!r} (erlaubt: {', '.join(catalog.DRUMS)})")
+            f"unknown drum {drum!r} (allowed: {', '.join(catalog.DRUMS)})")
     if style not in catalog.STYLES:
         raise ValueError(
-            f"unbekannter Style {style!r} "
-            f"(erlaubt: {', '.join(catalog.STYLES)})")
+            f"unknown style {style!r} "
+            f"(allowed: {', '.join(catalog.STYLES)})")
     velocity = _check_number(velocity, "velocity", 0.01, 1.5)
     signal = audio_engine.sound(
         drum, style=style, velocity=velocity,
@@ -712,6 +710,6 @@ def preview_drum(drum, style="rock", velocity=1.0, wait=True,
     if not np.any(signal):
         handle.warnings = [
             *handle.warnings,
-            f"Drum '{drum}' ist im Style '{style}' stumm "
-            f"(EK-001 hat nur kick/snare/hat/cowbell)"]
+            f"drum '{drum}' is silent in style '{style}' "
+            f"(EK-001 has only kick/snare/hat/cowbell)"]
     return handle

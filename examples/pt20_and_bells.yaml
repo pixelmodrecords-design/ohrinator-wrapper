@@ -1,9 +1,9 @@
-# PT-20 + Church Bells, gain-kalibriert auf RMS-Mittel 0,085
-# (Vel. 2, 0,5 s, MIDI 48/60/72) wie alle anderen Instrumente.
-# Gleiche Phrase nacheinander, Gain 1, keine Drums: zuerst Piano
-# als Referenz, dann die acht PT-20-Instrumente und Church Bells,
-# zum Schluss nochmal Piano. Reihenfolge steht in den Tracknamen.
-title: PT-20 und Church Bells (Gain-Hoerprobe)
+# PT-20 + Church Bells, gain-calibrated to an RMS mean of 0.085
+# (velocity 2, 0.5 s, MIDI 48/60/72) like all the other instruments.
+# Same phrase in sequence, gain 1, no drums: first piano
+# as a reference, then the eight PT-20 instruments and Church Bells,
+# and piano again at the end. The order is in the track names.
+title: PT-20 and Church Bells (Gain Listening Sample)
 bpm: 100
 seed: 19
 tracks:

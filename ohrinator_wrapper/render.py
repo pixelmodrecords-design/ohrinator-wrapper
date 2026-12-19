@@ -1,9 +1,9 @@
-"""Renderer: kanonischer Song -> Stereo-Mix (44,1 kHz) + Render-Report.
+"""Renderer: canonical song -> stereo mix (44.1 kHz) + render report.
 
-Determinismus: Drum-/SFX-RNG kommt aus dem Song-Seed und wird in fester
-Reihenfolge (Beat, Track, Name) verbraucht. Alle Instrumente sind
-deterministisch, auch 'meow_additive' (gesaeter Atem-RNG in der
-Paket-Kopie der Engine).
+Determinism: drum/SFX RNG comes from the song seed and is consumed in
+a fixed order (beat, track, name). All instruments are deterministic,
+including 'meow_additive' (seeded breath RNG in the package copy of
+the engine).
 """
 from __future__ import annotations
 
@@ -18,13 +18,13 @@ from . import catalog
 from .engines import audio_engine, instrument_engine, marbletone_extras
 
 SAMPLE_RATE = catalog.SAMPLE_RATE
-TAIL_SECONDS = 1.2          # Ausklang nach dem letzten Event
-RELEASE_SECONDS = 0.15      # Notenlaenge = beats + Release
+TAIL_SECONDS = 1.2          # ring-out after the last event
+RELEASE_SECONDS = 0.15      # note length = beats + release
 PEAK_LIMIT = 0.98
 
 
 def _pan_gains(pan: float) -> tuple[float, float]:
-    """Equal-Power-Panning, pan -1 (links) bis +1 (rechts)."""
+    """Equal-power panning, pan -1 (left) to +1 (right)."""
     angle = (pan + 1.0) * math.pi / 4.0
     return math.cos(angle), math.sin(angle)
 
@@ -56,7 +56,7 @@ def _song_end_beat(song: dict, seconds_per_beat: float) -> float:
 
 
 def _render_note(instrument, midi, length, velocity):
-    """Eine Engine: 43 Instrumente + 6 MarbleTone-Extras, ein Aufruf."""
+    """One engine: 43 instruments + 6 MarbleTone extras, one call."""
     if instrument in marbletone_extras.INSTRUMENTS:
         return marbletone_extras.render_note(
             instrument, midi, length, velocity)
@@ -64,7 +64,7 @@ def _render_note(instrument, midi, length, velocity):
 
 
 def render_song(song: dict, warnings: list[str] | None = None):
-    """Kanonischen Song rendern. Rueckgabe: (Stereo-Array, Report-Dict)."""
+    """Render a canonical song. Returns: (stereo array, report dict)."""
     seconds_per_beat = 60.0 / song["bpm"]
     total_seconds = _song_end_beat(song, seconds_per_beat) \
         * seconds_per_beat + TAIL_SECONDS
@@ -72,7 +72,7 @@ def render_song(song: dict, warnings: list[str] | None = None):
     note_cache: dict[tuple, np.ndarray] = {}
     rng = np.random.default_rng(song["seed"])
 
-    # Drum-Hits global sortiert, damit die RNG-Reihenfolge stabil ist.
+    # Drum hits sorted globally so the RNG order is stable.
     drum_hits = []
     for ti, track in enumerate(song["tracks"]):
         if track["type"] == "drums":
@@ -111,8 +111,8 @@ def render_song(song: dict, warnings: list[str] | None = None):
                      track["gain"], track["pan"])
                 note_count += 1
 
-    # SFX-Hits global sortiert; Rausch-SFX bekommen einen aus dem
-    # Song-Seed abgeleiteten RNG, damit Re-Renders identisch sind.
+    # SFX hits sorted globally; noise SFX get an RNG derived from
+    # the song seed so re-renders are identical.
     sfx_hits = []
     for ti, track in enumerate(song["tracks"]):
         if track["type"] == "sfx":
@@ -167,7 +167,7 @@ def render_song(song: dict, warnings: list[str] | None = None):
 
 
 def write_wav(stereo: np.ndarray, path) -> str:
-    """Stereo-WAV, 16-bit PCM, nur Standardbibliothek."""
+    """Stereo WAV, 16-bit PCM, standard library only."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     pcm = np.clip(stereo, -1.0, 1.0)

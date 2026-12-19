@@ -33,7 +33,7 @@
   },
   "definitions": {
     "note": {
-      "description": "Notenname wie C4/F#3/Bb2 oder MIDI 0-127",
+      "description": "Note name such as C4/F#3/Bb2 or MIDI 0-127",
       "anyOf": [
         {
           "type": "string",
@@ -113,11 +113,11 @@
         },
         "open": {
           "type": "boolean",
-          "description": "Nur drum=hat"
+          "description": "Only drum=hat"
         },
         "ghost": {
           "type": "boolean",
-          "description": "Nur drum=snare"
+          "description": "Only drum=snare"
         },
         "pitch": {
           "enum": [
@@ -125,7 +125,7 @@
             "mid",
             "low"
           ],
-          "description": "Nur drum=tom"
+          "description": "Only drum=tom"
         }
       }
     },
@@ -170,26 +170,26 @@
           "minimum": -24.0,
           "maximum": 24.0,
           "default": 0,
-          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+          "description": "Semitones -24..+24 (float allowed), relative to the in-game sound: pitch 0 = in-game sound (one octave lower and twice as long as the raw generator sequence), pitch +12 = raw sequence. Resampling, duration scales with it; also acts multiplicatively on frequency/root."
         },
         "frequency": {
           "type": "number",
           "minimum": 20,
           "maximum": 12000,
-          "description": "Pflicht bei tone/bass_fart/regrow_chime"
+          "description": "Required for tone/bass_fart/regrow_chime"
         },
         "duration": {
           "type": "number",
           "minimum": 0.01,
           "maximum": 10,
-          "description": "Sekunden; Default je SFX, nicht bei fanfare"
+          "description": "Seconds; default per SFX, not for fanfare"
         },
         "root": {
           "type": "integer",
           "minimum": 24,
           "maximum": 84,
           "default": 53,
-          "description": "Nur fanfare (MIDI)"
+          "description": "Only fanfare (MIDI)"
         }
       }
     },
@@ -213,7 +213,7 @@
           ]
         },
         "instrument": {
-          "description": "Instrumenten-ID oder Label aus dem Katalog (nur type=instrument)",
+          "description": "Instrument ID or label from the catalog (only type=instrument)",
           "type": "string"
         },
         "style": {
@@ -226,7 +226,7 @@
             "ek001"
           ],
           "default": "pop",
-          "description": "Nur type=drums"
+          "description": "Only type=drums"
         },
         "gain": {
           "type": "number",
@@ -258,7 +258,7 @@
         },
         "pattern": {
           "type": "object",
-          "description": "Drum -> Pattern-String (x=0.9, X=1.2, o=0.45, ./-=Pause)",
+          "description": "Drum -> pattern string (x=0.9, X=1.2, o=0.45, ./-=rest)",
           "additionalProperties": {
             "type": "string",
             "pattern": "^[xXo.\\-]+$"
