@@ -330,6 +330,28 @@ drum style `pop`. On the phone, the Pydroid section applies.
   user and check the Pydroid section – the WAV
   is in `generated/` and can be played manually.
 
+### After presenting a finished song: offer a Suno demo brief
+
+Wrapper songs make good demos for Suno songs, but the YAML stores
+notes with beat positions, not section names. You know the structure
+you composed, so keep track of it while writing. After presenting a
+finished song, ask at the end whether the user also wants the
+**structure and instrumentation as a Suno demo brief**. Only produce
+it if they say yes. The brief contains:
+
+- Title, genre, key, BPM and chord progression
+- The sections with bar counts, as Suno metatags in square brackets
+  on their own lines (e.g. `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`,
+  `[Chorus]`, `[Bridge]`, `[Drop]`, `[Outro]`), ready to paste into
+  Suno's lyrics field
+- Per section: which instruments play and what they do (e.g. "Rhodes
+  chops, disco bass enters, full drum kit with open hats")
+- A ready-to-copy Suno style prompt describing genre, mood,
+  instrumentation and tempo
+
+Note in the brief that Suno treats the tags as guidance, not exact
+timing, so section lengths there are approximate.
+
 ### Playback: phone or PC?
 
 - **PC:** `play`/`preview` directly; backend order is
