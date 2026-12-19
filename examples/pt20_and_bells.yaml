@@ -1,0 +1,108 @@
+# PT-20 + Church Bells, gain-kalibriert auf RMS-Mittel 0,085
+# (Vel. 2, 0,5 s, MIDI 48/60/72) wie alle anderen Instrumente.
+# Gleiche Phrase nacheinander, Gain 1, keine Drums: zuerst Piano
+# als Referenz, dann die acht PT-20-Instrumente und Church Bells,
+# zum Schluss nochmal Piano. Reihenfolge steht in den Tracknamen.
+title: PT-20 und Church Bells (Gain-Hoerprobe)
+bpm: 100
+seed: 19
+tracks:
+  - name: Referenz Piano
+    type: instrument
+    instrument: piano
+    gain: 1.0
+    events:
+      - {beat: 0, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 1, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 2, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 3, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Piano
+    type: instrument
+    instrument: pt20_piano
+    gain: 1.0
+    events:
+      - {beat: 4, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 5, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 6, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 7, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Organ
+    type: instrument
+    instrument: pt20_organ
+    gain: 1.0
+    events:
+      - {beat: 8, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 9, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 10, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 11, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Flute
+    type: instrument
+    instrument: pt20_flute
+    gain: 1.0
+    events:
+      - {beat: 12, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 13, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 14, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 15, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Guitar
+    type: instrument
+    instrument: pt20_guitar
+    gain: 1.0
+    events:
+      - {beat: 16, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 17, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 18, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 19, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Violin
+    type: instrument
+    instrument: pt20_violin
+    gain: 1.0
+    events:
+      - {beat: 20, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 21, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 22, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 23, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Harpsichord
+    type: instrument
+    instrument: pt20_harpsichord
+    gain: 1.0
+    events:
+      - {beat: 24, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 25, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 26, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 27, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Horn
+    type: instrument
+    instrument: pt20_horn
+    gain: 1.0
+    events:
+      - {beat: 28, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 29, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 30, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 31, note: E5, beats: 0.9, velocity: 2}
+  - name: PT-20 Banjo
+    type: instrument
+    instrument: pt20_banjo
+    gain: 1.0
+    events:
+      - {beat: 32, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 33, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 34, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 35, note: E5, beats: 0.9, velocity: 2}
+  - name: Church Bells
+    type: instrument
+    instrument: church_bells
+    gain: 1.0
+    events:
+      - {beat: 36, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 37, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 38, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 39, note: E5, beats: 0.9, velocity: 2}
+  - name: Referenz Piano (Ende)
+    type: instrument
+    instrument: piano
+    gain: 1.0
+    events:
+      - {beat: 40, note: C5, beats: 0.9, velocity: 2}
+      - {beat: 41, note: E5, beats: 0.9, velocity: 2}
+      - {beat: 42, note: G5, beats: 0.9, velocity: 2}
+      - {beat: 43, note: E5, beats: 0.9, velocity: 2}

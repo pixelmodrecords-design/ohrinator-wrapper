@@ -1,0 +1,708 @@
+{
+  "catalog_version": "proof-slice-3",
+  "sample_rate": 44100,
+  "channels": 2,
+  "instruments": [
+    {
+      "id": "piano",
+      "label": "Piano",
+      "category": "Tasteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "electric_piano",
+      "label": "E-Piano",
+      "category": "Elektrische/elektronische Tasteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "organ",
+      "label": "Organ",
+      "category": "Elektrische/elektronische Tasteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "rhodes",
+      "label": "Rhodes",
+      "category": "Elektrische/elektronische Tasteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "acid_synth",
+      "label": "Acid Synth",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "electronic_strings",
+      "label": "Electronic Strings",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "legacy_pad",
+      "label": "Legacy Pad",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "synth_bass",
+      "label": "Synth Bass",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "synth_chords",
+      "label": "Synth Keys",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "synth_lead",
+      "label": "Synth Lead",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "synth_pluck",
+      "label": "Synth Pluck",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "techno_synth",
+      "label": "Techno Synth",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "meow_additive",
+      "label": "Additive Meow",
+      "category": "Synthesizer",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "chip_bass",
+      "label": "Chip Bass",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "chip_keys",
+      "label": "Chip Keys",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "chip_synth",
+      "label": "Chip Synth",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "church_bells",
+      "label": "Church Bells",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_banjo",
+      "label": "EK-001 Banjo",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_flute",
+      "label": "EK-001 Flute",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_guitar",
+      "label": "EK-001 Guitar",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_horn",
+      "label": "EK-001 Horn",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_music_box",
+      "label": "EK-001 Music Box",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_organ",
+      "label": "EK-001 Organ",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_piano",
+      "label": "EK-001 Piano",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "ek001_violin",
+      "label": "EK-001 Violin",
+      "category": "Digital/Chiptune",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "clean_guitar",
+      "label": "Clean Guitar",
+      "category": "Saiteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "electric_bass",
+      "label": "E-Bass",
+      "category": "Saiteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "contrabass",
+      "label": "Kontrabass",
+      "category": "Saiteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "bossa_guitar",
+      "label": "Nylon Guitar",
+      "category": "Saiteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "rock_guitar",
+      "label": "Rock Guitar",
+      "category": "Saiteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "strings",
+      "label": "Strings",
+      "category": "Saiteninstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "flute",
+      "label": "Flöte",
+      "category": "Blasinstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "saxophone",
+      "label": "Saxophon",
+      "category": "Blasinstrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "voice_aah",
+      "label": "Voice AAH",
+      "category": "Weitere Instrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "xylophone",
+      "label": "Xylophon",
+      "category": "Weitere Instrumente",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_piano",
+      "label": "PT-20 Piano",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_organ",
+      "label": "PT-20 Organ",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_flute",
+      "label": "PT-20 Flute",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_guitar",
+      "label": "PT-20 Guitar",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_violin",
+      "label": "PT-20 Violin",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_harpsichord",
+      "label": "PT-20 Harpsichord",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_horn",
+      "label": "PT-20 Horn",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "pt20_banjo",
+      "label": "PT-20 Banjo",
+      "category": "Casio PT-20 (Rekonstruktion)",
+      "source": "instrument_engine"
+    },
+    {
+      "id": "mt70_chorus",
+      "label": "MT70 Chorus",
+      "category": "MarbleTone (MT-70)",
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "mt70_jazz_organ_1",
+      "label": "MT70 Jazz Organ 1",
+      "category": "MarbleTone (MT-70)",
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "mt70_wood_wind",
+      "label": "MT70 Wood Wind",
+      "category": "MarbleTone (MT-70)",
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "mt70_xylophone",
+      "label": "MT70 Xylophone",
+      "category": "MarbleTone (MT-70)",
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "casio_honky_tonk",
+      "label": "Casio Honky Tonk",
+      "category": "MarbleTone (Casio)",
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "violin_bowed",
+      "label": "Violin",
+      "category": "MarbleTone (Violine)",
+      "source": "marbletone_extras"
+    }
+  ],
+  "instrument_velocity": {
+    "type": "integer",
+    "min": 1,
+    "max": 3,
+    "default": 2,
+    "description": "Velocity-Stufen 1-3, gemeinsame Kurve (0.58/0.82/1.0) inkl. MT-70/Violine/Casio."
+  },
+  "drums": [
+    {
+      "id": "kick",
+      "options": []
+    },
+    {
+      "id": "snare",
+      "options": [
+        "ghost"
+      ]
+    },
+    {
+      "id": "rim",
+      "options": []
+    },
+    {
+      "id": "cowbell",
+      "options": []
+    },
+    {
+      "id": "clap",
+      "options": []
+    },
+    {
+      "id": "hat",
+      "options": [
+        "open"
+      ]
+    },
+    {
+      "id": "tom",
+      "options": [
+        "pitch"
+      ]
+    },
+    {
+      "id": "crash",
+      "options": []
+    }
+  ],
+  "drum_styles": [
+    "pop",
+    "rock",
+    "jazz",
+    "bossanova",
+    "techno",
+    "ek001"
+  ],
+  "drum_velocity": {
+    "type": "number",
+    "min_exclusive": 0,
+    "max": 1.5,
+    "default": 1.0
+  },
+  "drum_options": {
+    "open": {
+      "drums": [
+        "hat"
+      ],
+      "type": "boolean",
+      "description": "Offene Hi-Hat (nur hat)."
+    },
+    "ghost": {
+      "drums": [
+        "snare"
+      ],
+      "type": "boolean",
+      "description": "Ghost-Note (nur snare)."
+    },
+    "pitch": {
+      "drums": [
+        "tom"
+      ],
+      "type": "string",
+      "enum": [
+        "high",
+        "mid",
+        "low"
+      ],
+      "description": "Tom-Stimmung (nur tom)."
+    }
+  },
+  "sfx": [
+    {
+      "id": "pop",
+      "description": "Platzen: Rausch-Pop mit fallendem Sinus",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.16
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "collect_blip",
+      "description": "Aufsteigender Doppel-Blip (620/930 Hz)",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.18
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "magnet_whirr",
+      "description": "Magnet-Surren, 90 Hz mit Vibrato",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 3.0
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "high_tom",
+      "description": "Hohe Tom, Pitch faellt von 260 Hz",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.22
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "scare",
+      "description": "Hohes Quieken mit Vibrato",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.2
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "super_end",
+      "description": "Abfallender Glide (Superkraft verpufft)",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.4
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "wall_tick",
+      "description": "Kurzer Wand-Tick (1050/2600 Hz)",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.06
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "regrow_chime",
+      "description": "Weiche Glocke auf gegebener Frequenz",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "frequency": {
+          "required": true,
+          "min": 20.0,
+          "max": 12000.0
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.55
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "explosion_puff",
+      "description": "Gefiltertes Rausch-Puff mit Bass-Thump",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.38
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "super_launch",
+      "description": "Aufsteigender Launch-Sweep mit Rauschen",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.55
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "fanfare",
+      "description": "Victory-Fanfare (Dur-Skala ab root, Default F3)",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "root": {
+          "required": false,
+          "min": 24,
+          "max": 84,
+          "default": 53
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "miss",
+      "description": "Fallender Fehl-Ton",
+      "legacy": false,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.2
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "tone",
+      "description": "Spiel-SFX (von aussen aufgerufen): Sinus + Oktave, Decay",
+      "legacy": true,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "frequency": {
+          "required": true,
+          "min": 20.0,
+          "max": 12000.0
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.25
+        }
+      },
+      "source": "marbletone_extras"
+    },
+    {
+      "id": "bass_fart",
+      "description": "Spiel-SFX (von aussen aufgerufen): wobbelnder Bass",
+      "legacy": true,
+      "params": {
+        "pitch": {
+          "required": false,
+          "default": 0,
+          "min": -24.0,
+          "max": 24.0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "frequency": {
+          "required": true,
+          "min": 20.0,
+          "max": 12000.0
+        },
+        "duration": {
+          "required": false,
+          "min": 0.01,
+          "max": 10.0,
+          "default": 0.4
+        }
+      },
+      "source": "marbletone_extras"
+    }
+  ],
+  "notes": [
+    "Style 'ek001' hat nur kick, snare, geschlossene hat und cowbell; rim/clap/tom/crash und offene hat sind dort stumm (Warnung).",
+    "'meow_additive' (Additive Meow) ist deterministisch (gesaeter Atem-RNG) und gain-kalibriert auf RMS 0,085 wie die anderen Instrumente.",
+    "Alle 14 SFX spielen standardmaessig eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz (In-Game-Klang, von kptnnss per Ohr bestaetigt 2026-12-19); tone/bass_fart sind Spiel-SFX, die von ausserhalb aufgerufen wurden. SFX-pitch (Halbtoene -24..+24) ist relativ dazu: pitch 0 = In-Game-Klang, pitch +12 = rohe Sequenz; Resampling, Dauer skaliert.",
+    "Alle 49 Instrumente sind gain-kalibriert auf RMS-Mittel 0,085 (Vel. 2, 0,5 s, MIDI 48/60/72), zuletzt PT-20 und Church Bells am 2026-12-19.",
+    "MarbleTone-Extras (6 Instrumente, 14 SFX) sind pygame-frei extrahiert; Doppelungen der MarbleTone-Datei wurden nicht uebernommen."
+  ]
+}

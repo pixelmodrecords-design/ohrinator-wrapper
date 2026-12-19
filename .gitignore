@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+generated/
+out/
+*.wav
+*.mp3

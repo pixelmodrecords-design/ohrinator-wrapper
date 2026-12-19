@@ -1,0 +1,287 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OHRINATOR Wrapper Song (Proof-Slice)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "bpm",
+    "tracks"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 30,
+      "maximum": 300
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 1
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/track"
+      }
+    }
+  },
+  "definitions": {
+    "note": {
+      "description": "Notenname wie C4/F#3/Bb2 oder MIDI 0-127",
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-G](#|b)?-?[0-9]$"
+        },
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127
+        }
+      ]
+    },
+    "instrument_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beat"
+      ],
+      "properties": {
+        "beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "note": {
+          "$ref": "#/definitions/note"
+        },
+        "chord": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/note"
+          }
+        },
+        "beats": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 64,
+          "default": 1
+        },
+        "velocity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 2
+        }
+      }
+    },
+    "drum_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beat",
+        "drum"
+      ],
+      "properties": {
+        "beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "drum": {
+          "enum": [
+            "kick",
+            "snare",
+            "rim",
+            "cowbell",
+            "clap",
+            "hat",
+            "tom",
+            "crash"
+          ]
+        },
+        "velocity": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1.5,
+          "default": 1.0
+        },
+        "open": {
+          "type": "boolean",
+          "description": "Nur drum=hat"
+        },
+        "ghost": {
+          "type": "boolean",
+          "description": "Nur drum=snare"
+        },
+        "pitch": {
+          "enum": [
+            "high",
+            "mid",
+            "low"
+          ],
+          "description": "Nur drum=tom"
+        }
+      }
+    },
+    "sfx_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "beat",
+        "sfx"
+      ],
+      "properties": {
+        "beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "sfx": {
+          "enum": [
+            "pop",
+            "collect_blip",
+            "magnet_whirr",
+            "high_tom",
+            "scare",
+            "super_end",
+            "wall_tick",
+            "regrow_chime",
+            "explosion_puff",
+            "super_launch",
+            "fanfare",
+            "miss",
+            "tone",
+            "bass_fart"
+          ]
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 1.0
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": -24.0,
+          "maximum": 24.0,
+          "default": 0,
+          "description": "Halbtoene -24..+24 (auch float), relativ zum In-Game-Klang: pitch 0 = In-Game-Klang (eine Oktave tiefer und doppelt so lang wie die rohe Generator-Sequenz), pitch +12 = rohe Sequenz. Resampling, Dauer skaliert mit; wirkt bei frequency/root zusaetzlich multiplikativ."
+        },
+        "frequency": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 12000,
+          "description": "Pflicht bei tone/bass_fart/regrow_chime"
+        },
+        "duration": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 10,
+          "description": "Sekunden; Default je SFX, nicht bei fanfare"
+        },
+        "root": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 84,
+          "default": 53,
+          "description": "Nur fanfare (MIDI)"
+        }
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "instrument",
+            "drums",
+            "sfx"
+          ]
+        },
+        "instrument": {
+          "description": "Instrumenten-ID oder Label aus dem Katalog (nur type=instrument)",
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "pop",
+            "rock",
+            "jazz",
+            "bossanova",
+            "techno",
+            "ek001"
+          ],
+          "default": "pop",
+          "description": "Nur type=drums"
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 1.0
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1,
+          "default": 0.0
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/instrument_event"
+              },
+              {
+                "$ref": "#/definitions/drum_event"
+              },
+              {
+                "$ref": "#/definitions/sfx_event"
+              }
+            ]
+          }
+        },
+        "pattern": {
+          "type": "object",
+          "description": "Drum -> Pattern-String (x=0.9, X=1.2, o=0.45, ./-=Pause)",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[xXo.\\-]+$"
+          }
+        },
+        "steps_per_beat": {
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ],
+          "default": 4
+        },
+        "repeat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256,
+          "default": 1
+        }
+      }
+    }
+  }
+}

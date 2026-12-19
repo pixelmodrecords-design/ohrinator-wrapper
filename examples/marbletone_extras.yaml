@@ -1,0 +1,109 @@
+# MarbleTone-Extras: die 6 zusaetzlichen Instrumente + SFX in der einen
+# Engine. Jeder Abschnitt stellt ein Instrument vor (alle 4 Beats):
+# MT70 Chorus -> Jazz Organ 1 -> Wood Wind -> MT70 Xylophone ->
+# Casio Honky Tonk -> Violin, dazu Bass/Drums und ein SFX-Track.
+title: MarbleTone Extras Demo
+bpm: 96
+seed: 7
+tracks:
+  - name: MT70 Chorus
+    type: instrument
+    instrument: mt70_chorus
+    gain: 0.9
+    pan: -0.2
+    events:
+      - {beat: 0, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
+      - {beat: 4, chord: [F3, A3, C4], beats: 3.8, velocity: 3}
+  - name: MT70 Jazz Organ
+    type: instrument
+    instrument: mt70_jazz_organ_1
+    gain: 0.9
+    pan: 0.2
+    events:
+      - {beat: 8, chord: [C4, E4, G4], beats: 1.8, velocity: 2}
+      - {beat: 10, chord: [C4, E4, G4], beats: 1.8, velocity: 3}
+      - {beat: 12, chord: [G3, B3, D4], beats: 3.8, velocity: 2}
+  - name: MT70 Wood Wind
+    type: instrument
+    instrument: mt70_wood_wind
+    gain: 0.95
+    events:
+      - {beat: 16, note: E5, beats: 1, velocity: 2}
+      - {beat: 17, note: D5, beats: 1, velocity: 2}
+      - {beat: 18, note: C5, beats: 1, velocity: 3}
+      - {beat: 19, note: B4, beats: 1, velocity: 2}
+  - name: MT70 Xylophone
+    type: instrument
+    instrument: mt70_xylophone
+    gain: 0.95
+    pan: 0.25
+    events:
+      - {beat: 20, note: A4, beats: 0.5, velocity: 3}
+      - {beat: 20.5, note: C5, beats: 0.5, velocity: 2}
+      - {beat: 21, note: E5, beats: 0.5, velocity: 3}
+      - {beat: 21.5, note: A5, beats: 0.5, velocity: 2}
+      - {beat: 22, note: E5, beats: 0.5, velocity: 3}
+      - {beat: 22.5, note: C5, beats: 0.5, velocity: 2}
+      - {beat: 23, note: A4, beats: 1, velocity: 3}
+  - name: Casio Honky Tonk
+    type: instrument
+    instrument: casio_honky_tonk
+    gain: 0.9
+    pan: -0.15
+    events:
+      - {beat: 24, chord: [F3, A3, C4, F4], beats: 1.8, velocity: 2}
+      - {beat: 26, chord: [G3, B3, D4, G4], beats: 1.8, velocity: 3}
+  - name: Violin
+    type: instrument
+    instrument: violin_bowed
+    gain: 1.0
+    events:
+      - {beat: 28, note: A4, beats: 1.8, velocity: 1}
+      - {beat: 30, note: E5, beats: 1.8, velocity: 3}
+  - name: E-Bass
+    type: instrument
+    instrument: electric_bass
+    gain: 0.8
+    events:
+      - {beat: 0, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 2, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 4, note: F1, beats: 1.8, velocity: 3}
+      - {beat: 6, note: F1, beats: 1.8, velocity: 3}
+      - {beat: 8, note: C2, beats: 1.8, velocity: 3}
+      - {beat: 10, note: C2, beats: 1.8, velocity: 3}
+      - {beat: 12, note: G1, beats: 1.8, velocity: 3}
+      - {beat: 14, note: G1, beats: 1.8, velocity: 3}
+      - {beat: 16, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 18, note: E2, beats: 1.8, velocity: 3}
+      - {beat: 20, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 22, note: E2, beats: 1.8, velocity: 3}
+      - {beat: 24, note: F1, beats: 1.8, velocity: 3}
+      - {beat: 26, note: G1, beats: 1.8, velocity: 3}
+      - {beat: 28, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 30, note: E2, beats: 1.8, velocity: 3}
+  - name: Drums
+    type: drums
+    style: pop
+    gain: 0.55
+    steps_per_beat: 4
+    repeat: 8
+    pattern:
+      kick:  "x.....x.x......."
+      snare: "....x.......x..."
+      hat:   "x.x.x.x.x.x.x.x."
+  - name: SFX
+    type: sfx
+    gain: 0.9
+    events:
+      - {beat: 0, sfx: collect_blip}
+      - {beat: 4, sfx: pop}
+      - {beat: 8, sfx: wall_tick}
+      - {beat: 9, sfx: wall_tick}
+      - {beat: 12, sfx: regrow_chime, frequency: 659.25}
+      - {beat: 16, sfx: magnet_whirr, duration: 1.0, gain: 0.7}  # klingt 2 s (Oktaven-Korrektur)
+      - {beat: 20, sfx: scare, gain: 0.7}
+      - {beat: 24, sfx: super_launch}
+      - {beat: 27.5, sfx: explosion_puff, gain: 0.5}
+      - {beat: 28, sfx: tone, frequency: 880}
+      - {beat: 30, sfx: bass_fart, frequency: 55, gain: 0.6}
+      - {beat: 32, sfx: fanfare}

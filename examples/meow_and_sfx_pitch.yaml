@@ -1,0 +1,83 @@
+# Katze + SFX-Pitch: Additive Meow (meow_additive, deterministisch und
+# gain-kalibriert) mit Melodie ueber mehrere Tonhoehen/Velocities,
+# dazu Pitch-Leitern fuer collect_blip und pop (-12/-5/0/+7/+12
+# Halbtoene). Pitch ist relativ zum In-Game-Klang (pitch 0 = eine
+# Oktave unter der rohen Generator-Sequenz, pitch +12 = rohe
+# Sequenz) und Resampling: +12 klingt eine Oktave hoeher und ist
+# halb so lang, -12 eine Oktave tiefer und doppelt so lang.
+title: Katze und SFX-Pitch
+bpm: 96
+seed: 19
+tracks:
+  - name: Katze
+    type: instrument
+    instrument: meow_additive
+    gain: 1.0
+    events:
+      - {beat: 0, note: C5, beats: 1.4, velocity: 2}
+      - {beat: 2, note: E5, beats: 1.4, velocity: 2}
+      - {beat: 4, note: G5, beats: 1.4, velocity: 3}
+      - {beat: 6, note: E5, beats: 1.4, velocity: 1}
+      - {beat: 8, note: A5, beats: 1.8, velocity: 3}
+      - {beat: 10, note: G5, beats: 1.4, velocity: 2}
+      - {beat: 12, note: E5, beats: 1.4, velocity: 2}
+      - {beat: 14, note: D5, beats: 1.4, velocity: 1}
+      - {beat: 16, note: C5, beats: 3.4, velocity: 3}
+      - {beat: 28, note: E5, beats: 1.4, velocity: 2}
+      - {beat: 30, note: C5, beats: 1.8, velocity: 3}
+  - name: Rhodes
+    type: instrument
+    instrument: rhodes
+    gain: 0.55
+    pan: -0.2
+    events:
+      - {beat: 0, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
+      - {beat: 4, chord: [F3, A3, C4], beats: 3.8, velocity: 2}
+      - {beat: 8, chord: [C4, E4, G4], beats: 3.8, velocity: 2}
+      - {beat: 12, chord: [G3, B3, D4], beats: 3.8, velocity: 2}
+      - {beat: 16, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
+      - {beat: 28, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
+  - name: E-Bass
+    type: instrument
+    instrument: electric_bass
+    gain: 0.7
+    events:
+      - {beat: 0, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 2, note: A1, beats: 1.8, velocity: 3}
+      - {beat: 4, note: F1, beats: 1.8, velocity: 3}
+      - {beat: 6, note: F1, beats: 1.8, velocity: 3}
+      - {beat: 8, note: C2, beats: 1.8, velocity: 3}
+      - {beat: 10, note: C2, beats: 1.8, velocity: 3}
+      - {beat: 12, note: G1, beats: 1.8, velocity: 3}
+      - {beat: 14, note: G1, beats: 1.8, velocity: 3}
+      - {beat: 16, note: A1, beats: 3.8, velocity: 3}
+      - {beat: 28, note: A1, beats: 3.8, velocity: 3}
+  - name: Drums
+    type: drums
+    style: pop
+    gain: 0.5
+    steps_per_beat: 4
+    repeat: 8
+    pattern:
+      kick:  "x.....x.x......."
+      snare: "....x.......x..."
+      hat:   "x.x.x.x.x.x.x.x."
+  - name: SFX Pitch-Leiter
+    type: sfx
+    gain: 0.9
+    events:
+      # collect_blip: -12 / -5 / 0 / +7 / +12 Halbtoene
+      - {beat: 20, sfx: collect_blip, pitch: -12}
+      - {beat: 21, sfx: collect_blip, pitch: -5}
+      - {beat: 22, sfx: collect_blip, pitch: 0}
+      - {beat: 23, sfx: collect_blip, pitch: 7}
+      - {beat: 24, sfx: collect_blip, pitch: 12}
+      # pop: dieselbe Leiter
+      - {beat: 25, sfx: pop, pitch: -12}
+      - {beat: 26, sfx: pop, pitch: -5}
+      - {beat: 27, sfx: pop, pitch: 0}
+      - {beat: 28, sfx: pop, pitch: 7}
+      - {beat: 29, sfx: pop, pitch: 12}
+      # frequency-SFX: pitch wirkt multiplikativ zur Frequenz
+      - {beat: 30, sfx: regrow_chime, frequency: 659.25, pitch: 12}
+      - {beat: 31, sfx: fanfare, pitch: 0}
