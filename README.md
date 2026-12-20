@@ -144,7 +144,10 @@ The builder is part of the package and evolves with it: its embedded
 catalog data is guarded by a sync test against `catalog.json`, and
 `AGENTS.md` instructs agents to update builder, catalog, schema and
 docs in the same change whenever functionality changes – and to
-offer the builder to users first.
+offer the builder to users first. The same sync rule covers the
+owner's personal Muse Space "Ohrinator Wrapper-API" (a dashboard
+with a German prompt builder in their Muse app): Muse updates it
+alongside the package, other agents flag changes that affect it.
 
 ## CLI
 

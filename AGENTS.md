@@ -320,7 +320,8 @@ tracks:
    step 4. Small change = small YAML change, do not rewrite
    the whole song.
 9. **If you changed the package itself** (not just a song):
-   keep the prompt builder and the docs in sync – next section.
+   keep the prompt builder, the docs and – if you can reach it –
+   the owner's Muse Space in sync – next section.
 
 ## Keeping the prompt builder in sync
 
@@ -336,7 +337,23 @@ rules updates, in the same change:
 - `prompt_builder.html` (embedded catalog data, suggestions,
   generated prompt text),
 - `catalog.json` and `schema.json` (regenerate if the code changed),
-- `AGENTS.md` and `README.md` (counts, rules, examples).
+- `AGENTS.md` and `README.md` (counts, rules, examples),
+- the owner's Muse Space (see below), if you can reach it.
+
+The owner also maintains a personal Muse Space named
+"Ohrinator Wrapper-API" in their Muse app: a dashboard with a
+German prompt builder that mirrors this package (counts and test
+numbers, builder features such as the `sections` list in generated
+prompts, the example song list). It is not part of this repository
+and no test can guard it, so it drifts unless someone updates it.
+
+- If you are Muse working in the owner's app, update that Space in
+  the same change whenever functionality, counts or the example
+  songs change – same rule as for `prompt_builder.html`.
+- If you are any other agent, you cannot edit the Space. Document
+  your change clearly enough that the owner (or their Muse) can
+  update it afterwards, and say in your report when a change
+  affects what the Space shows.
 
 The test suite guards this: `TestPromptBuilderSync` in
 `tests/test_wrapper.py` fails if the builder's embedded IDs drift
