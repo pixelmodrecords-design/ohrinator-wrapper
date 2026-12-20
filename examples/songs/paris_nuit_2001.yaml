@@ -1,0 +1,1374 @@
+# Composed by Claude Sonnet with this package, 2026-12-19.
+title: Paris Nuit 2001
+bpm: 123
+seed: 2001
+tracks:
+  - name: Disco Bass
+    type: instrument
+    instrument: electric_bass
+    gain: 0.46
+    pan: 0.0
+    events:
+      - {beat: 8, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 8.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 9, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 9.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 10, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 10.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 11, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 11.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 12, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 12.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 13, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 13.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 14, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 14.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 15, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 15.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 16, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 16.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 17, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 17.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 18, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 18.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 19, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 19.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 20, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 20.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 21, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 21.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 22, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 22.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 23, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 23.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 24, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 24.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 25, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 25.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 26, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 26.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 27, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 27.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 28, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 28.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 29, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 29.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 30, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 30.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 31, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 31.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 32, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 32.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 33, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 33.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 34, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 34.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 35, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 35.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 36, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 36.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 37, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 37.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 38, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 38.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 39, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 39.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 40, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 40.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 41, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 41.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 42, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 42.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 43, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 43.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 44, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 44.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 45, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 45.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 46, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 46.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 47, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 47.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 64, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 64.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 65, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 65.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 66, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 66.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 67, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 67.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 68, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 68.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 69, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 69.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 70, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 70.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 71, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 71.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 72, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 72.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 73, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 73.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 74, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 74.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 75, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 75.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 76, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 76.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 77, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 77.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 78, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 78.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 79, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 79.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 80, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 80.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 81, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 81.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 82, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 82.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 83, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 83.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 84, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 84.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 85, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 85.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 86, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 86.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 87, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 87.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 88, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 88.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 89, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 89.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 90, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 90.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 91, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 91.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 92, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 92.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 93, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 93.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 94, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 94.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 95, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 95.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 96, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 96.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 97, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 97.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 98, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 98.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 99, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 99.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 100, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 100.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 101, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 101.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 102, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 102.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 103, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 103.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 104, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 104.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 105, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 105.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 106, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 106.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 107, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 107.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 108, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 108.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 109, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 109.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 110, note: C3, beats: 0.45, velocity: 3}
+      - {beat: 110.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 111, note: C3, beats: 0.45, velocity: 2}
+      - {beat: 111.5, note: C4, beats: 0.45, velocity: 2}
+      - {beat: 112, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 112.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 113, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 113.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 114, note: A2, beats: 0.45, velocity: 3}
+      - {beat: 114.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 115, note: A2, beats: 0.45, velocity: 2}
+      - {beat: 115.5, note: A3, beats: 0.45, velocity: 2}
+      - {beat: 116, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 116.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 117, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 117.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 118, note: D2, beats: 0.45, velocity: 3}
+      - {beat: 118.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 119, note: D2, beats: 0.45, velocity: 2}
+      - {beat: 119.5, note: D3, beats: 0.45, velocity: 2}
+      - {beat: 120, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 120.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 121, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 121.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 122, note: G2, beats: 0.45, velocity: 3}
+      - {beat: 122.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 123, note: G2, beats: 0.45, velocity: 2}
+      - {beat: 123.5, note: G3, beats: 0.45, velocity: 2}
+      - {beat: 124, note: A2, beats: 3.5, velocity: 3}
+  - name: Rhodes Chops
+    type: instrument
+    instrument: rhodes
+    gain: 0.35
+    pan: -0.3
+    events:
+      - {beat: 0.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 1.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 2.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 3.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 4.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 5.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 6.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 7.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 8.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 9.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 10.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 11.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 12.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 13.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 14.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 15.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 16.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 17.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 18.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 19.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 20.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 21.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 22.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 23.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 24.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 25.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 26.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 27.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 28.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 29.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 30.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 31.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 32.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 33.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 34.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 35.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 36.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 37.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 38.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 39.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 40.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 41.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 42.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 43.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 44.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 45.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 46.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 47.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 48, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 52, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 1}
+      - {beat: 56, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 1}
+      - {beat: 60, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 64.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 65.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 66.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 67.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 68.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 69.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 70.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 71.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 72.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 73.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 74.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 75.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 76.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 77.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 78.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 79.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 80.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 81.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 82.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 83.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 84.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 85.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 86.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 87.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 88.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 89.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 90.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 91.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 92.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 93.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 94.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 95.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 96.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 97.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 98.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 99.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 100.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 101.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 102.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 103.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 2}
+      - {beat: 104.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 105.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 106.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 107.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 2}
+      - {beat: 108.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 109.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 110.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 111.5, chord: [B3, C4, E4, G4], beats: 0.35, velocity: 2}
+      - {beat: 112.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 113.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 114.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 115.5, chord: [A3, C4, E4, G4], beats: 0.35, velocity: 1}
+      - {beat: 116.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 117.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 118.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 119.5, chord: [A3, C4, D4, F#4], beats: 0.35, velocity: 1}
+      - {beat: 120.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 121.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 122.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 123.5, chord: [B3, D4, F#4, G4], beats: 0.35, velocity: 1}
+      - {beat: 124, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 2}
+  - name: Strings
+    type: instrument
+    instrument: electronic_strings
+    gain: 0.28
+    pan: 0.2
+    events:
+      - {beat: 8, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 1}
+      - {beat: 12, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 16, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 20, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 1}
+      - {beat: 24, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 1}
+      - {beat: 28, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 32, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 36, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 1}
+      - {beat: 40, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 1}
+      - {beat: 44, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 48, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 2}
+      - {beat: 52, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 2}
+      - {beat: 56, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 2}
+      - {beat: 60, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 2}
+      - {beat: 64, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 2}
+      - {beat: 68, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 2}
+      - {beat: 72, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 2}
+      - {beat: 76, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 2}
+      - {beat: 80, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 2}
+      - {beat: 84, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 2}
+      - {beat: 88, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 2}
+      - {beat: 92, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 2}
+      - {beat: 96, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 100, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 1}
+      - {beat: 104, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 1}
+      - {beat: 108, chord: [B3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 112, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 1}
+      - {beat: 116, chord: [A3, C4, D4, F#4], beats: 3.9, velocity: 1}
+      - {beat: 120, chord: [B3, D4, F#4, G4], beats: 3.9, velocity: 1}
+      - {beat: 124, chord: [A3, C4, E4, G4], beats: 3.9, velocity: 1}
+  - name: Pluck Arp
+    type: instrument
+    instrument: synth_pluck
+    gain: 0.21
+    pan: 0.35
+    events:
+      - {beat: 32, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 32.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 33, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 33.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 34, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 34.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 35, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 35.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 36, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 36.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 37, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 37.5, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 38, note: D5, beats: 0.4, velocity: 2}
+      - {beat: 38.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 39, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 39.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 40, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 40.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 41, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 41.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 42, note: F#5, beats: 0.4, velocity: 2}
+      - {beat: 42.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 43, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 43.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 44, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 44.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 45, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 45.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 46, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 46.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 47, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 47.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 64, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 64.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 65, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 65.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 66, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 66.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 67, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 67.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 68, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 68.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 69, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 69.5, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 70, note: D5, beats: 0.4, velocity: 2}
+      - {beat: 70.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 71, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 71.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 72, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 72.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 73, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 73.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 74, note: F#5, beats: 0.4, velocity: 2}
+      - {beat: 74.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 75, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 75.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 76, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 76.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 77, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 77.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 78, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 78.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 79, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 79.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 80, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 80.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 81, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 81.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 82, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 82.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 83, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 83.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 84, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 84.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 85, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 85.5, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 86, note: D5, beats: 0.4, velocity: 2}
+      - {beat: 86.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 87, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 87.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 88, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 88.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 89, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 89.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 90, note: F#5, beats: 0.4, velocity: 2}
+      - {beat: 90.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 91, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 91.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 92, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 92.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 93, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 93.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 94, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 94.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 95, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 95.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 96, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 96.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 97, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 97.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 98, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 98.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 99, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 99.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 100, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 100.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 101, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 101.5, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 102, note: D5, beats: 0.4, velocity: 2}
+      - {beat: 102.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 103, note: A4, beats: 0.4, velocity: 1}
+      - {beat: 103.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 104, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 104.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 105, note: F#5, beats: 0.4, velocity: 1}
+      - {beat: 105.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 106, note: F#5, beats: 0.4, velocity: 2}
+      - {beat: 106.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 107, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 107.5, note: D5, beats: 0.4, velocity: 1}
+      - {beat: 108, note: B4, beats: 0.4, velocity: 2}
+      - {beat: 108.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 109, note: E5, beats: 0.4, velocity: 1}
+      - {beat: 109.5, note: G5, beats: 0.4, velocity: 1}
+      - {beat: 110, note: E5, beats: 0.4, velocity: 2}
+      - {beat: 110.5, note: C5, beats: 0.4, velocity: 1}
+      - {beat: 111, note: B4, beats: 0.4, velocity: 1}
+      - {beat: 111.5, note: C5, beats: 0.4, velocity: 1}
+  - name: Hook Lead
+    type: instrument
+    instrument: synth_lead
+    gain: 0.28
+    pan: 0.1
+    events:
+      - {beat: 64, note: E5, beats: 0.5, velocity: 2}
+      - {beat: 64.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 65, note: A5, beats: 1, velocity: 3}
+      - {beat: 66.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 67, note: E5, beats: 0.75, velocity: 2}
+      - {beat: 68, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 68.5, note: A5, beats: 0.5, velocity: 2}
+      - {beat: 69, note: A5, beats: 1, velocity: 3}
+      - {beat: 70.5, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 71, note: D5, beats: 0.75, velocity: 2}
+      - {beat: 72, note: D5, beats: 0.5, velocity: 2}
+      - {beat: 72.5, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 73, note: G5, beats: 1, velocity: 3}
+      - {beat: 74.5, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 75, note: D5, beats: 0.75, velocity: 2}
+      - {beat: 76, note: E5, beats: 0.5, velocity: 2}
+      - {beat: 76.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 77, note: B5, beats: 1, velocity: 3}
+      - {beat: 78.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 79, note: E5, beats: 0.75, velocity: 2}
+      - {beat: 80, note: E5, beats: 0.5, velocity: 2}
+      - {beat: 80.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 81, note: A5, beats: 1, velocity: 3}
+      - {beat: 82.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 83, note: E5, beats: 0.75, velocity: 2}
+      - {beat: 84, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 84.5, note: A5, beats: 0.5, velocity: 2}
+      - {beat: 85, note: A5, beats: 1, velocity: 3}
+      - {beat: 86.5, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 87, note: D5, beats: 0.75, velocity: 2}
+      - {beat: 88, note: D5, beats: 0.5, velocity: 2}
+      - {beat: 88.5, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 89, note: G5, beats: 1, velocity: 3}
+      - {beat: 90.5, note: F#5, beats: 0.5, velocity: 2}
+      - {beat: 91, note: D5, beats: 0.75, velocity: 2}
+      - {beat: 92, note: E5, beats: 0.5, velocity: 2}
+      - {beat: 92.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 93, note: B5, beats: 1, velocity: 3}
+      - {beat: 94.5, note: G5, beats: 0.5, velocity: 2}
+      - {beat: 95, note: E5, beats: 0.75, velocity: 2}
+  - name: Vocoder Aah
+    type: instrument
+    instrument: voice_aah
+    gain: 0.25
+    pan: -0.2
+    events:
+      - {beat: 48, chord: [A4, C5, E5], beats: 3.9, velocity: 2}
+      - {beat: 52, chord: [A4, D5, F#5], beats: 3.9, velocity: 2}
+      - {beat: 56, chord: [B4, D5, G5], beats: 3.9, velocity: 2}
+      - {beat: 60, chord: [B4, E5, G5], beats: 3.9, velocity: 2}
+      - {beat: 64, chord: [A4, C5, E5], beats: 3.9, velocity: 2}
+      - {beat: 68, chord: [A4, D5, F#5], beats: 3.9, velocity: 2}
+      - {beat: 72, chord: [B4, D5, G5], beats: 3.9, velocity: 2}
+      - {beat: 76, chord: [B4, E5, G5], beats: 3.9, velocity: 2}
+      - {beat: 80, chord: [A4, C5, E5], beats: 3.9, velocity: 2}
+      - {beat: 84, chord: [A4, D5, F#5], beats: 3.9, velocity: 2}
+      - {beat: 88, chord: [B4, D5, G5], beats: 3.9, velocity: 2}
+      - {beat: 92, chord: [B4, E5, G5], beats: 3.9, velocity: 2}
+      - {beat: 96, chord: [A4, C5, E5], beats: 3.9, velocity: 2}
+      - {beat: 100, chord: [A4, D5, F#5], beats: 3.9, velocity: 2}
+      - {beat: 104, chord: [B4, D5, G5], beats: 3.9, velocity: 2}
+      - {beat: 108, chord: [B4, E5, G5], beats: 3.9, velocity: 2}
+  - name: Disco Guitar
+    type: instrument
+    instrument: clean_guitar
+    gain: 0.25
+    pan: 0.4
+    events:
+      - {beat: 64.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 65.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 65.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 66.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 67.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 67.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 68.5, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 69.25, chord: [C4, D4, F#4], beats: 0.2, velocity: 1}
+      - {beat: 69.75, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 70.5, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 71.25, chord: [C4, D4, F#4], beats: 0.2, velocity: 1}
+      - {beat: 71.75, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 72.5, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 73.25, chord: [D4, F#4, G4], beats: 0.2, velocity: 1}
+      - {beat: 73.75, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 74.5, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 75.25, chord: [D4, F#4, G4], beats: 0.2, velocity: 1}
+      - {beat: 75.75, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 76.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 77.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 77.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 78.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 79.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 79.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 80.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 81.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 81.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 82.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 83.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 83.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 84.5, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 85.25, chord: [C4, D4, F#4], beats: 0.2, velocity: 1}
+      - {beat: 85.75, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 86.5, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 87.25, chord: [C4, D4, F#4], beats: 0.2, velocity: 1}
+      - {beat: 87.75, chord: [C4, D4, F#4], beats: 0.2, velocity: 2}
+      - {beat: 88.5, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 89.25, chord: [D4, F#4, G4], beats: 0.2, velocity: 1}
+      - {beat: 89.75, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 90.5, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 91.25, chord: [D4, F#4, G4], beats: 0.2, velocity: 1}
+      - {beat: 91.75, chord: [D4, F#4, G4], beats: 0.2, velocity: 2}
+      - {beat: 92.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 93.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 93.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 94.5, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+      - {beat: 95.25, chord: [C4, E4, G4], beats: 0.2, velocity: 1}
+      - {beat: 95.75, chord: [C4, E4, G4], beats: 0.2, velocity: 2}
+  - name: Drums
+    type: drums
+    style: techno
+    gain: 0.54
+    pan: 0.0
+    events:
+      - {beat: 0, drum: hat, velocity: 0.48}
+      - {beat: 0.25, drum: hat, velocity: 0.32}
+      - {beat: 0.75, drum: hat, velocity: 0.32}
+      - {beat: 1, drum: hat, velocity: 0.48}
+      - {beat: 1.25, drum: hat, velocity: 0.32}
+      - {beat: 1.75, drum: hat, velocity: 0.32}
+      - {beat: 2, drum: hat, velocity: 0.48}
+      - {beat: 2.25, drum: hat, velocity: 0.32}
+      - {beat: 2.75, drum: hat, velocity: 0.32}
+      - {beat: 3, drum: hat, velocity: 0.48}
+      - {beat: 3.25, drum: hat, velocity: 0.32}
+      - {beat: 3.75, drum: hat, velocity: 0.32}
+      - {beat: 0.75, drum: rim, velocity: 0.7}
+      - {beat: 2.75, drum: rim, velocity: 0.7}
+      - {beat: 4, drum: hat, velocity: 0.48}
+      - {beat: 4.25, drum: hat, velocity: 0.32}
+      - {beat: 4.75, drum: hat, velocity: 0.32}
+      - {beat: 5, drum: hat, velocity: 0.48}
+      - {beat: 5.25, drum: hat, velocity: 0.32}
+      - {beat: 5.75, drum: hat, velocity: 0.32}
+      - {beat: 6, drum: hat, velocity: 0.48}
+      - {beat: 6.25, drum: hat, velocity: 0.32}
+      - {beat: 6.75, drum: hat, velocity: 0.32}
+      - {beat: 7, drum: hat, velocity: 0.48}
+      - {beat: 7.25, drum: hat, velocity: 0.32}
+      - {beat: 7.75, drum: hat, velocity: 0.32}
+      - {beat: 4.75, drum: rim, velocity: 0.7}
+      - {beat: 6.75, drum: rim, velocity: 0.7}
+      - {beat: 8, drum: kick, velocity: 1.3}
+      - {beat: 9, drum: kick, velocity: 1.15}
+      - {beat: 10, drum: kick, velocity: 1.15}
+      - {beat: 11, drum: kick, velocity: 1.15}
+      - {beat: 8, drum: hat, velocity: 0.6}
+      - {beat: 8.25, drum: hat, velocity: 0.4}
+      - {beat: 8.75, drum: hat, velocity: 0.4}
+      - {beat: 9, drum: hat, velocity: 0.6}
+      - {beat: 9.25, drum: hat, velocity: 0.4}
+      - {beat: 9.75, drum: hat, velocity: 0.4}
+      - {beat: 10, drum: hat, velocity: 0.6}
+      - {beat: 10.25, drum: hat, velocity: 0.4}
+      - {beat: 10.75, drum: hat, velocity: 0.4}
+      - {beat: 11, drum: hat, velocity: 0.6}
+      - {beat: 11.25, drum: hat, velocity: 0.4}
+      - {beat: 11.75, drum: hat, velocity: 0.4}
+      - {beat: 8.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 9.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 10.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 11.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 8.75, drum: rim, velocity: 0.7}
+      - {beat: 10.75, drum: rim, velocity: 0.7}
+      - {beat: 12, drum: kick, velocity: 1.3}
+      - {beat: 13, drum: kick, velocity: 1.15}
+      - {beat: 14, drum: kick, velocity: 1.15}
+      - {beat: 15, drum: kick, velocity: 1.15}
+      - {beat: 12, drum: hat, velocity: 0.6}
+      - {beat: 12.25, drum: hat, velocity: 0.4}
+      - {beat: 12.75, drum: hat, velocity: 0.4}
+      - {beat: 13, drum: hat, velocity: 0.6}
+      - {beat: 13.25, drum: hat, velocity: 0.4}
+      - {beat: 13.75, drum: hat, velocity: 0.4}
+      - {beat: 14, drum: hat, velocity: 0.6}
+      - {beat: 14.25, drum: hat, velocity: 0.4}
+      - {beat: 14.75, drum: hat, velocity: 0.4}
+      - {beat: 15, drum: hat, velocity: 0.6}
+      - {beat: 15.25, drum: hat, velocity: 0.4}
+      - {beat: 15.75, drum: hat, velocity: 0.4}
+      - {beat: 12.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 13.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 14.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 15.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 12.75, drum: rim, velocity: 0.7}
+      - {beat: 14.75, drum: rim, velocity: 0.7}
+      - {beat: 14, drum: tom, velocity: 1, pitch: high}
+      - {beat: 14.5, drum: tom, velocity: 1, pitch: high}
+      - {beat: 15, drum: tom, velocity: 1, pitch: mid}
+      - {beat: 15.25, drum: tom, velocity: 1, pitch: mid}
+      - {beat: 15.5, drum: tom, velocity: 1, pitch: low}
+      - {beat: 15.75, drum: tom, velocity: 1, pitch: low}
+      - {beat: 16, drum: kick, velocity: 1.3}
+      - {beat: 17, drum: kick, velocity: 1.15}
+      - {beat: 18, drum: kick, velocity: 1.15}
+      - {beat: 19, drum: kick, velocity: 1.15}
+      - {beat: 17, drum: clap, velocity: 1}
+      - {beat: 19, drum: clap, velocity: 1}
+      - {beat: 16, drum: hat, velocity: 0.6}
+      - {beat: 16.25, drum: hat, velocity: 0.4}
+      - {beat: 16.75, drum: hat, velocity: 0.4}
+      - {beat: 17, drum: hat, velocity: 0.6}
+      - {beat: 17.25, drum: hat, velocity: 0.4}
+      - {beat: 17.75, drum: hat, velocity: 0.4}
+      - {beat: 18, drum: hat, velocity: 0.6}
+      - {beat: 18.25, drum: hat, velocity: 0.4}
+      - {beat: 18.75, drum: hat, velocity: 0.4}
+      - {beat: 19, drum: hat, velocity: 0.6}
+      - {beat: 19.25, drum: hat, velocity: 0.4}
+      - {beat: 19.75, drum: hat, velocity: 0.4}
+      - {beat: 16.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 17.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 18.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 19.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 16.75, drum: rim, velocity: 0.7}
+      - {beat: 18.75, drum: rim, velocity: 0.7}
+      - {beat: 16, drum: crash, velocity: 1}
+      - {beat: 20, drum: kick, velocity: 1.3}
+      - {beat: 21, drum: kick, velocity: 1.15}
+      - {beat: 22, drum: kick, velocity: 1.15}
+      - {beat: 23, drum: kick, velocity: 1.15}
+      - {beat: 21, drum: clap, velocity: 1}
+      - {beat: 23, drum: clap, velocity: 1}
+      - {beat: 20, drum: hat, velocity: 0.6}
+      - {beat: 20.25, drum: hat, velocity: 0.4}
+      - {beat: 20.75, drum: hat, velocity: 0.4}
+      - {beat: 21, drum: hat, velocity: 0.6}
+      - {beat: 21.25, drum: hat, velocity: 0.4}
+      - {beat: 21.75, drum: hat, velocity: 0.4}
+      - {beat: 22, drum: hat, velocity: 0.6}
+      - {beat: 22.25, drum: hat, velocity: 0.4}
+      - {beat: 22.75, drum: hat, velocity: 0.4}
+      - {beat: 23, drum: hat, velocity: 0.6}
+      - {beat: 23.25, drum: hat, velocity: 0.4}
+      - {beat: 23.75, drum: hat, velocity: 0.4}
+      - {beat: 20.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 21.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 22.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 23.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 20.75, drum: rim, velocity: 0.7}
+      - {beat: 22.75, drum: rim, velocity: 0.7}
+      - {beat: 24, drum: kick, velocity: 1.3}
+      - {beat: 25, drum: kick, velocity: 1.15}
+      - {beat: 26, drum: kick, velocity: 1.15}
+      - {beat: 27, drum: kick, velocity: 1.15}
+      - {beat: 25, drum: clap, velocity: 1}
+      - {beat: 27, drum: clap, velocity: 1}
+      - {beat: 24, drum: hat, velocity: 0.6}
+      - {beat: 24.25, drum: hat, velocity: 0.4}
+      - {beat: 24.75, drum: hat, velocity: 0.4}
+      - {beat: 25, drum: hat, velocity: 0.6}
+      - {beat: 25.25, drum: hat, velocity: 0.4}
+      - {beat: 25.75, drum: hat, velocity: 0.4}
+      - {beat: 26, drum: hat, velocity: 0.6}
+      - {beat: 26.25, drum: hat, velocity: 0.4}
+      - {beat: 26.75, drum: hat, velocity: 0.4}
+      - {beat: 27, drum: hat, velocity: 0.6}
+      - {beat: 27.25, drum: hat, velocity: 0.4}
+      - {beat: 27.75, drum: hat, velocity: 0.4}
+      - {beat: 24.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 25.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 26.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 27.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 24.75, drum: rim, velocity: 0.7}
+      - {beat: 26.75, drum: rim, velocity: 0.7}
+      - {beat: 28, drum: kick, velocity: 1.3}
+      - {beat: 29, drum: kick, velocity: 1.15}
+      - {beat: 30, drum: kick, velocity: 1.15}
+      - {beat: 31, drum: kick, velocity: 1.15}
+      - {beat: 29, drum: clap, velocity: 1}
+      - {beat: 31, drum: clap, velocity: 1}
+      - {beat: 28, drum: hat, velocity: 0.6}
+      - {beat: 28.25, drum: hat, velocity: 0.4}
+      - {beat: 28.75, drum: hat, velocity: 0.4}
+      - {beat: 29, drum: hat, velocity: 0.6}
+      - {beat: 29.25, drum: hat, velocity: 0.4}
+      - {beat: 29.75, drum: hat, velocity: 0.4}
+      - {beat: 30, drum: hat, velocity: 0.6}
+      - {beat: 30.25, drum: hat, velocity: 0.4}
+      - {beat: 30.75, drum: hat, velocity: 0.4}
+      - {beat: 31, drum: hat, velocity: 0.6}
+      - {beat: 31.25, drum: hat, velocity: 0.4}
+      - {beat: 31.75, drum: hat, velocity: 0.4}
+      - {beat: 28.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 29.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 30.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 31.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 28.75, drum: rim, velocity: 0.7}
+      - {beat: 30.75, drum: rim, velocity: 0.7}
+      - {beat: 32, drum: kick, velocity: 1.3}
+      - {beat: 33, drum: kick, velocity: 1.15}
+      - {beat: 34, drum: kick, velocity: 1.15}
+      - {beat: 35, drum: kick, velocity: 1.15}
+      - {beat: 33, drum: clap, velocity: 1}
+      - {beat: 35, drum: clap, velocity: 1}
+      - {beat: 32, drum: hat, velocity: 0.6}
+      - {beat: 32.25, drum: hat, velocity: 0.4}
+      - {beat: 32.75, drum: hat, velocity: 0.4}
+      - {beat: 33, drum: hat, velocity: 0.6}
+      - {beat: 33.25, drum: hat, velocity: 0.4}
+      - {beat: 33.75, drum: hat, velocity: 0.4}
+      - {beat: 34, drum: hat, velocity: 0.6}
+      - {beat: 34.25, drum: hat, velocity: 0.4}
+      - {beat: 34.75, drum: hat, velocity: 0.4}
+      - {beat: 35, drum: hat, velocity: 0.6}
+      - {beat: 35.25, drum: hat, velocity: 0.4}
+      - {beat: 35.75, drum: hat, velocity: 0.4}
+      - {beat: 32.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 33.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 34.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 35.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 32.75, drum: rim, velocity: 0.7}
+      - {beat: 34.75, drum: rim, velocity: 0.7}
+      - {beat: 36, drum: kick, velocity: 1.3}
+      - {beat: 37, drum: kick, velocity: 1.15}
+      - {beat: 38, drum: kick, velocity: 1.15}
+      - {beat: 39, drum: kick, velocity: 1.15}
+      - {beat: 37, drum: clap, velocity: 1}
+      - {beat: 39, drum: clap, velocity: 1}
+      - {beat: 36, drum: hat, velocity: 0.6}
+      - {beat: 36.25, drum: hat, velocity: 0.4}
+      - {beat: 36.75, drum: hat, velocity: 0.4}
+      - {beat: 37, drum: hat, velocity: 0.6}
+      - {beat: 37.25, drum: hat, velocity: 0.4}
+      - {beat: 37.75, drum: hat, velocity: 0.4}
+      - {beat: 38, drum: hat, velocity: 0.6}
+      - {beat: 38.25, drum: hat, velocity: 0.4}
+      - {beat: 38.75, drum: hat, velocity: 0.4}
+      - {beat: 39, drum: hat, velocity: 0.6}
+      - {beat: 39.25, drum: hat, velocity: 0.4}
+      - {beat: 39.75, drum: hat, velocity: 0.4}
+      - {beat: 36.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 37.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 38.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 39.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 36.75, drum: rim, velocity: 0.7}
+      - {beat: 38.75, drum: rim, velocity: 0.7}
+      - {beat: 40, drum: kick, velocity: 1.3}
+      - {beat: 41, drum: kick, velocity: 1.15}
+      - {beat: 42, drum: kick, velocity: 1.15}
+      - {beat: 43, drum: kick, velocity: 1.15}
+      - {beat: 41, drum: clap, velocity: 1}
+      - {beat: 43, drum: clap, velocity: 1}
+      - {beat: 40, drum: hat, velocity: 0.6}
+      - {beat: 40.25, drum: hat, velocity: 0.4}
+      - {beat: 40.75, drum: hat, velocity: 0.4}
+      - {beat: 41, drum: hat, velocity: 0.6}
+      - {beat: 41.25, drum: hat, velocity: 0.4}
+      - {beat: 41.75, drum: hat, velocity: 0.4}
+      - {beat: 42, drum: hat, velocity: 0.6}
+      - {beat: 42.25, drum: hat, velocity: 0.4}
+      - {beat: 42.75, drum: hat, velocity: 0.4}
+      - {beat: 43, drum: hat, velocity: 0.6}
+      - {beat: 43.25, drum: hat, velocity: 0.4}
+      - {beat: 43.75, drum: hat, velocity: 0.4}
+      - {beat: 40.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 41.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 42.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 43.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 40.75, drum: rim, velocity: 0.7}
+      - {beat: 42.75, drum: rim, velocity: 0.7}
+      - {beat: 44, drum: kick, velocity: 1.3}
+      - {beat: 45, drum: kick, velocity: 1.15}
+      - {beat: 46, drum: kick, velocity: 1.15}
+      - {beat: 47, drum: kick, velocity: 1.15}
+      - {beat: 45, drum: clap, velocity: 1}
+      - {beat: 47, drum: clap, velocity: 1}
+      - {beat: 44, drum: hat, velocity: 0.6}
+      - {beat: 44.25, drum: hat, velocity: 0.4}
+      - {beat: 44.75, drum: hat, velocity: 0.4}
+      - {beat: 45, drum: hat, velocity: 0.6}
+      - {beat: 45.25, drum: hat, velocity: 0.4}
+      - {beat: 45.75, drum: hat, velocity: 0.4}
+      - {beat: 46, drum: hat, velocity: 0.6}
+      - {beat: 46.25, drum: hat, velocity: 0.4}
+      - {beat: 46.75, drum: hat, velocity: 0.4}
+      - {beat: 47, drum: hat, velocity: 0.6}
+      - {beat: 47.25, drum: hat, velocity: 0.4}
+      - {beat: 47.75, drum: hat, velocity: 0.4}
+      - {beat: 44.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 45.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 46.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 47.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 44.75, drum: rim, velocity: 0.7}
+      - {beat: 46.75, drum: rim, velocity: 0.7}
+      - {beat: 46, drum: tom, velocity: 1, pitch: high}
+      - {beat: 46.5, drum: tom, velocity: 1, pitch: high}
+      - {beat: 47, drum: tom, velocity: 1, pitch: mid}
+      - {beat: 47.25, drum: tom, velocity: 1, pitch: mid}
+      - {beat: 47.5, drum: tom, velocity: 1, pitch: low}
+      - {beat: 47.75, drum: tom, velocity: 1, pitch: low}
+      - {beat: 48, drum: hat, velocity: 0.4}
+      - {beat: 48.5, drum: hat, velocity: 0.4}
+      - {beat: 49, drum: hat, velocity: 0.4}
+      - {beat: 49.5, drum: hat, velocity: 0.4}
+      - {beat: 50, drum: hat, velocity: 0.4}
+      - {beat: 50.5, drum: hat, velocity: 0.4}
+      - {beat: 51, drum: hat, velocity: 0.4}
+      - {beat: 51.5, drum: hat, velocity: 0.4}
+      - {beat: 49, drum: rim, velocity: 0.6}
+      - {beat: 51, drum: rim, velocity: 0.6}
+      - {beat: 52, drum: hat, velocity: 0.4}
+      - {beat: 52.5, drum: hat, velocity: 0.4}
+      - {beat: 53, drum: hat, velocity: 0.4}
+      - {beat: 53.5, drum: hat, velocity: 0.4}
+      - {beat: 54, drum: hat, velocity: 0.4}
+      - {beat: 54.5, drum: hat, velocity: 0.4}
+      - {beat: 55, drum: hat, velocity: 0.4}
+      - {beat: 55.5, drum: hat, velocity: 0.4}
+      - {beat: 53, drum: rim, velocity: 0.6}
+      - {beat: 55, drum: rim, velocity: 0.6}
+      - {beat: 55.5, drum: cowbell, velocity: 0.45}
+      - {beat: 56, drum: hat, velocity: 0.4}
+      - {beat: 56.5, drum: hat, velocity: 0.4}
+      - {beat: 57, drum: hat, velocity: 0.4}
+      - {beat: 57.5, drum: hat, velocity: 0.4}
+      - {beat: 58, drum: hat, velocity: 0.4}
+      - {beat: 58.5, drum: hat, velocity: 0.4}
+      - {beat: 59, drum: hat, velocity: 0.4}
+      - {beat: 59.5, drum: hat, velocity: 0.4}
+      - {beat: 57, drum: rim, velocity: 0.6}
+      - {beat: 59, drum: rim, velocity: 0.6}
+      - {beat: 59.5, drum: cowbell, velocity: 0.45}
+      - {beat: 56, drum: snare, velocity: 0.35}
+      - {beat: 56.5, drum: snare, velocity: 0.4}
+      - {beat: 57, drum: snare, velocity: 0.45}
+      - {beat: 57.5, drum: snare, velocity: 0.5}
+      - {beat: 58, drum: snare, velocity: 0.55}
+      - {beat: 58.5, drum: snare, velocity: 0.6}
+      - {beat: 59, drum: snare, velocity: 0.65}
+      - {beat: 59.5, drum: snare, velocity: 0.7}
+      - {beat: 60, drum: hat, velocity: 0.4}
+      - {beat: 60.5, drum: hat, velocity: 0.4}
+      - {beat: 61, drum: hat, velocity: 0.4}
+      - {beat: 61.5, drum: hat, velocity: 0.4}
+      - {beat: 62, drum: hat, velocity: 0.4}
+      - {beat: 62.5, drum: hat, velocity: 0.4}
+      - {beat: 63, drum: hat, velocity: 0.4}
+      - {beat: 63.5, drum: hat, velocity: 0.4}
+      - {beat: 60, drum: snare, velocity: 0.4}
+      - {beat: 60.25, drum: snare, velocity: 0.47}
+      - {beat: 60.5, drum: snare, velocity: 0.54}
+      - {beat: 60.75, drum: snare, velocity: 0.61}
+      - {beat: 61, drum: snare, velocity: 0.68}
+      - {beat: 61.25, drum: snare, velocity: 0.75}
+      - {beat: 61.5, drum: snare, velocity: 0.82}
+      - {beat: 61.75, drum: snare, velocity: 0.89}
+      - {beat: 62, drum: snare, velocity: 0.96}
+      - {beat: 62.25, drum: snare, velocity: 1.03}
+      - {beat: 62.5, drum: snare, velocity: 1.1}
+      - {beat: 62.75, drum: snare, velocity: 1.17}
+      - {beat: 63, drum: tom, velocity: 1.1, pitch: high}
+      - {beat: 63.25, drum: tom, velocity: 1.1, pitch: mid}
+      - {beat: 63.5, drum: tom, velocity: 1.1, pitch: low}
+      - {beat: 63.75, drum: tom, velocity: 1.1, pitch: low}
+      - {beat: 64, drum: kick, velocity: 1.3}
+      - {beat: 65, drum: kick, velocity: 1.15}
+      - {beat: 66, drum: kick, velocity: 1.15}
+      - {beat: 67, drum: kick, velocity: 1.15}
+      - {beat: 65, drum: clap, velocity: 1}
+      - {beat: 67, drum: clap, velocity: 1}
+      - {beat: 64, drum: hat, velocity: 0.6}
+      - {beat: 64.25, drum: hat, velocity: 0.4}
+      - {beat: 64.75, drum: hat, velocity: 0.4}
+      - {beat: 65, drum: hat, velocity: 0.6}
+      - {beat: 65.25, drum: hat, velocity: 0.4}
+      - {beat: 65.75, drum: hat, velocity: 0.4}
+      - {beat: 66, drum: hat, velocity: 0.6}
+      - {beat: 66.25, drum: hat, velocity: 0.4}
+      - {beat: 66.75, drum: hat, velocity: 0.4}
+      - {beat: 67, drum: hat, velocity: 0.6}
+      - {beat: 67.25, drum: hat, velocity: 0.4}
+      - {beat: 67.75, drum: hat, velocity: 0.4}
+      - {beat: 64.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 65.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 66.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 67.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 64.75, drum: rim, velocity: 0.7}
+      - {beat: 66.75, drum: rim, velocity: 0.7}
+      - {beat: 65.75, drum: cowbell, velocity: 0.5}
+      - {beat: 67.75, drum: cowbell, velocity: 0.5}
+      - {beat: 65.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 67.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 64, drum: crash, velocity: 1}
+      - {beat: 68, drum: kick, velocity: 1.3}
+      - {beat: 69, drum: kick, velocity: 1.15}
+      - {beat: 70, drum: kick, velocity: 1.15}
+      - {beat: 71, drum: kick, velocity: 1.15}
+      - {beat: 69, drum: clap, velocity: 1}
+      - {beat: 71, drum: clap, velocity: 1}
+      - {beat: 68, drum: hat, velocity: 0.6}
+      - {beat: 68.25, drum: hat, velocity: 0.4}
+      - {beat: 68.75, drum: hat, velocity: 0.4}
+      - {beat: 69, drum: hat, velocity: 0.6}
+      - {beat: 69.25, drum: hat, velocity: 0.4}
+      - {beat: 69.75, drum: hat, velocity: 0.4}
+      - {beat: 70, drum: hat, velocity: 0.6}
+      - {beat: 70.25, drum: hat, velocity: 0.4}
+      - {beat: 70.75, drum: hat, velocity: 0.4}
+      - {beat: 71, drum: hat, velocity: 0.6}
+      - {beat: 71.25, drum: hat, velocity: 0.4}
+      - {beat: 71.75, drum: hat, velocity: 0.4}
+      - {beat: 68.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 69.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 70.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 71.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 68.75, drum: rim, velocity: 0.7}
+      - {beat: 70.75, drum: rim, velocity: 0.7}
+      - {beat: 69.75, drum: cowbell, velocity: 0.5}
+      - {beat: 71.75, drum: cowbell, velocity: 0.5}
+      - {beat: 69.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 71.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 72, drum: kick, velocity: 1.3}
+      - {beat: 73, drum: kick, velocity: 1.15}
+      - {beat: 74, drum: kick, velocity: 1.15}
+      - {beat: 75, drum: kick, velocity: 1.15}
+      - {beat: 73, drum: clap, velocity: 1}
+      - {beat: 75, drum: clap, velocity: 1}
+      - {beat: 72, drum: hat, velocity: 0.6}
+      - {beat: 72.25, drum: hat, velocity: 0.4}
+      - {beat: 72.75, drum: hat, velocity: 0.4}
+      - {beat: 73, drum: hat, velocity: 0.6}
+      - {beat: 73.25, drum: hat, velocity: 0.4}
+      - {beat: 73.75, drum: hat, velocity: 0.4}
+      - {beat: 74, drum: hat, velocity: 0.6}
+      - {beat: 74.25, drum: hat, velocity: 0.4}
+      - {beat: 74.75, drum: hat, velocity: 0.4}
+      - {beat: 75, drum: hat, velocity: 0.6}
+      - {beat: 75.25, drum: hat, velocity: 0.4}
+      - {beat: 75.75, drum: hat, velocity: 0.4}
+      - {beat: 72.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 73.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 74.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 75.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 72.75, drum: rim, velocity: 0.7}
+      - {beat: 74.75, drum: rim, velocity: 0.7}
+      - {beat: 73.75, drum: cowbell, velocity: 0.5}
+      - {beat: 75.75, drum: cowbell, velocity: 0.5}
+      - {beat: 73.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 75.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 76, drum: kick, velocity: 1.3}
+      - {beat: 77, drum: kick, velocity: 1.15}
+      - {beat: 78, drum: kick, velocity: 1.15}
+      - {beat: 79, drum: kick, velocity: 1.15}
+      - {beat: 77, drum: clap, velocity: 1}
+      - {beat: 79, drum: clap, velocity: 1}
+      - {beat: 76, drum: hat, velocity: 0.6}
+      - {beat: 76.25, drum: hat, velocity: 0.4}
+      - {beat: 76.75, drum: hat, velocity: 0.4}
+      - {beat: 77, drum: hat, velocity: 0.6}
+      - {beat: 77.25, drum: hat, velocity: 0.4}
+      - {beat: 77.75, drum: hat, velocity: 0.4}
+      - {beat: 78, drum: hat, velocity: 0.6}
+      - {beat: 78.25, drum: hat, velocity: 0.4}
+      - {beat: 78.75, drum: hat, velocity: 0.4}
+      - {beat: 79, drum: hat, velocity: 0.6}
+      - {beat: 79.25, drum: hat, velocity: 0.4}
+      - {beat: 79.75, drum: hat, velocity: 0.4}
+      - {beat: 76.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 77.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 78.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 79.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 76.75, drum: rim, velocity: 0.7}
+      - {beat: 78.75, drum: rim, velocity: 0.7}
+      - {beat: 77.75, drum: cowbell, velocity: 0.5}
+      - {beat: 79.75, drum: cowbell, velocity: 0.5}
+      - {beat: 77.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 79.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 80, drum: kick, velocity: 1.3}
+      - {beat: 81, drum: kick, velocity: 1.15}
+      - {beat: 82, drum: kick, velocity: 1.15}
+      - {beat: 83, drum: kick, velocity: 1.15}
+      - {beat: 81, drum: clap, velocity: 1}
+      - {beat: 83, drum: clap, velocity: 1}
+      - {beat: 80, drum: hat, velocity: 0.6}
+      - {beat: 80.25, drum: hat, velocity: 0.4}
+      - {beat: 80.75, drum: hat, velocity: 0.4}
+      - {beat: 81, drum: hat, velocity: 0.6}
+      - {beat: 81.25, drum: hat, velocity: 0.4}
+      - {beat: 81.75, drum: hat, velocity: 0.4}
+      - {beat: 82, drum: hat, velocity: 0.6}
+      - {beat: 82.25, drum: hat, velocity: 0.4}
+      - {beat: 82.75, drum: hat, velocity: 0.4}
+      - {beat: 83, drum: hat, velocity: 0.6}
+      - {beat: 83.25, drum: hat, velocity: 0.4}
+      - {beat: 83.75, drum: hat, velocity: 0.4}
+      - {beat: 80.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 81.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 82.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 83.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 80.75, drum: rim, velocity: 0.7}
+      - {beat: 82.75, drum: rim, velocity: 0.7}
+      - {beat: 81.75, drum: cowbell, velocity: 0.5}
+      - {beat: 83.75, drum: cowbell, velocity: 0.5}
+      - {beat: 81.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 83.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 84, drum: kick, velocity: 1.3}
+      - {beat: 85, drum: kick, velocity: 1.15}
+      - {beat: 86, drum: kick, velocity: 1.15}
+      - {beat: 87, drum: kick, velocity: 1.15}
+      - {beat: 85, drum: clap, velocity: 1}
+      - {beat: 87, drum: clap, velocity: 1}
+      - {beat: 84, drum: hat, velocity: 0.6}
+      - {beat: 84.25, drum: hat, velocity: 0.4}
+      - {beat: 84.75, drum: hat, velocity: 0.4}
+      - {beat: 85, drum: hat, velocity: 0.6}
+      - {beat: 85.25, drum: hat, velocity: 0.4}
+      - {beat: 85.75, drum: hat, velocity: 0.4}
+      - {beat: 86, drum: hat, velocity: 0.6}
+      - {beat: 86.25, drum: hat, velocity: 0.4}
+      - {beat: 86.75, drum: hat, velocity: 0.4}
+      - {beat: 87, drum: hat, velocity: 0.6}
+      - {beat: 87.25, drum: hat, velocity: 0.4}
+      - {beat: 87.75, drum: hat, velocity: 0.4}
+      - {beat: 84.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 85.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 86.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 87.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 84.75, drum: rim, velocity: 0.7}
+      - {beat: 86.75, drum: rim, velocity: 0.7}
+      - {beat: 85.75, drum: cowbell, velocity: 0.5}
+      - {beat: 87.75, drum: cowbell, velocity: 0.5}
+      - {beat: 85.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 87.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 88, drum: kick, velocity: 1.3}
+      - {beat: 89, drum: kick, velocity: 1.15}
+      - {beat: 90, drum: kick, velocity: 1.15}
+      - {beat: 91, drum: kick, velocity: 1.15}
+      - {beat: 89, drum: clap, velocity: 1}
+      - {beat: 91, drum: clap, velocity: 1}
+      - {beat: 88, drum: hat, velocity: 0.6}
+      - {beat: 88.25, drum: hat, velocity: 0.4}
+      - {beat: 88.75, drum: hat, velocity: 0.4}
+      - {beat: 89, drum: hat, velocity: 0.6}
+      - {beat: 89.25, drum: hat, velocity: 0.4}
+      - {beat: 89.75, drum: hat, velocity: 0.4}
+      - {beat: 90, drum: hat, velocity: 0.6}
+      - {beat: 90.25, drum: hat, velocity: 0.4}
+      - {beat: 90.75, drum: hat, velocity: 0.4}
+      - {beat: 91, drum: hat, velocity: 0.6}
+      - {beat: 91.25, drum: hat, velocity: 0.4}
+      - {beat: 91.75, drum: hat, velocity: 0.4}
+      - {beat: 88.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 89.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 90.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 91.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 88.75, drum: rim, velocity: 0.7}
+      - {beat: 90.75, drum: rim, velocity: 0.7}
+      - {beat: 89.75, drum: cowbell, velocity: 0.5}
+      - {beat: 91.75, drum: cowbell, velocity: 0.5}
+      - {beat: 89.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 91.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 92, drum: kick, velocity: 1.3}
+      - {beat: 93, drum: kick, velocity: 1.15}
+      - {beat: 94, drum: kick, velocity: 1.15}
+      - {beat: 95, drum: kick, velocity: 1.15}
+      - {beat: 93, drum: clap, velocity: 1}
+      - {beat: 95, drum: clap, velocity: 1}
+      - {beat: 92, drum: hat, velocity: 0.6}
+      - {beat: 92.25, drum: hat, velocity: 0.4}
+      - {beat: 92.75, drum: hat, velocity: 0.4}
+      - {beat: 93, drum: hat, velocity: 0.6}
+      - {beat: 93.25, drum: hat, velocity: 0.4}
+      - {beat: 93.75, drum: hat, velocity: 0.4}
+      - {beat: 94, drum: hat, velocity: 0.6}
+      - {beat: 94.25, drum: hat, velocity: 0.4}
+      - {beat: 94.75, drum: hat, velocity: 0.4}
+      - {beat: 95, drum: hat, velocity: 0.6}
+      - {beat: 95.25, drum: hat, velocity: 0.4}
+      - {beat: 95.75, drum: hat, velocity: 0.4}
+      - {beat: 92.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 93.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 94.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 95.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 92.75, drum: rim, velocity: 0.7}
+      - {beat: 94.75, drum: rim, velocity: 0.7}
+      - {beat: 93.75, drum: cowbell, velocity: 0.5}
+      - {beat: 95.75, drum: cowbell, velocity: 0.5}
+      - {beat: 93.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 95.25, drum: snare, velocity: 0.5, ghost: true}
+      - {beat: 96, drum: kick, velocity: 1.3}
+      - {beat: 97, drum: kick, velocity: 1.15}
+      - {beat: 98, drum: kick, velocity: 1.15}
+      - {beat: 99, drum: kick, velocity: 1.15}
+      - {beat: 97, drum: clap, velocity: 1}
+      - {beat: 99, drum: clap, velocity: 1}
+      - {beat: 96, drum: hat, velocity: 0.6}
+      - {beat: 96.25, drum: hat, velocity: 0.4}
+      - {beat: 96.75, drum: hat, velocity: 0.4}
+      - {beat: 97, drum: hat, velocity: 0.6}
+      - {beat: 97.25, drum: hat, velocity: 0.4}
+      - {beat: 97.75, drum: hat, velocity: 0.4}
+      - {beat: 98, drum: hat, velocity: 0.6}
+      - {beat: 98.25, drum: hat, velocity: 0.4}
+      - {beat: 98.75, drum: hat, velocity: 0.4}
+      - {beat: 99, drum: hat, velocity: 0.6}
+      - {beat: 99.25, drum: hat, velocity: 0.4}
+      - {beat: 99.75, drum: hat, velocity: 0.4}
+      - {beat: 96.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 97.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 98.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 99.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 96.75, drum: rim, velocity: 0.7}
+      - {beat: 98.75, drum: rim, velocity: 0.7}
+      - {beat: 97.75, drum: cowbell, velocity: 0.5}
+      - {beat: 99.75, drum: cowbell, velocity: 0.5}
+      - {beat: 96, drum: crash, velocity: 1}
+      - {beat: 100, drum: kick, velocity: 1.3}
+      - {beat: 101, drum: kick, velocity: 1.15}
+      - {beat: 102, drum: kick, velocity: 1.15}
+      - {beat: 103, drum: kick, velocity: 1.15}
+      - {beat: 101, drum: clap, velocity: 1}
+      - {beat: 103, drum: clap, velocity: 1}
+      - {beat: 100, drum: hat, velocity: 0.6}
+      - {beat: 100.25, drum: hat, velocity: 0.4}
+      - {beat: 100.75, drum: hat, velocity: 0.4}
+      - {beat: 101, drum: hat, velocity: 0.6}
+      - {beat: 101.25, drum: hat, velocity: 0.4}
+      - {beat: 101.75, drum: hat, velocity: 0.4}
+      - {beat: 102, drum: hat, velocity: 0.6}
+      - {beat: 102.25, drum: hat, velocity: 0.4}
+      - {beat: 102.75, drum: hat, velocity: 0.4}
+      - {beat: 103, drum: hat, velocity: 0.6}
+      - {beat: 103.25, drum: hat, velocity: 0.4}
+      - {beat: 103.75, drum: hat, velocity: 0.4}
+      - {beat: 100.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 101.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 102.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 103.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 100.75, drum: rim, velocity: 0.7}
+      - {beat: 102.75, drum: rim, velocity: 0.7}
+      - {beat: 101.75, drum: cowbell, velocity: 0.5}
+      - {beat: 103.75, drum: cowbell, velocity: 0.5}
+      - {beat: 104, drum: kick, velocity: 1.3}
+      - {beat: 105, drum: kick, velocity: 1.15}
+      - {beat: 106, drum: kick, velocity: 1.15}
+      - {beat: 107, drum: kick, velocity: 1.15}
+      - {beat: 105, drum: clap, velocity: 1}
+      - {beat: 107, drum: clap, velocity: 1}
+      - {beat: 104, drum: hat, velocity: 0.6}
+      - {beat: 104.25, drum: hat, velocity: 0.4}
+      - {beat: 104.75, drum: hat, velocity: 0.4}
+      - {beat: 105, drum: hat, velocity: 0.6}
+      - {beat: 105.25, drum: hat, velocity: 0.4}
+      - {beat: 105.75, drum: hat, velocity: 0.4}
+      - {beat: 106, drum: hat, velocity: 0.6}
+      - {beat: 106.25, drum: hat, velocity: 0.4}
+      - {beat: 106.75, drum: hat, velocity: 0.4}
+      - {beat: 107, drum: hat, velocity: 0.6}
+      - {beat: 107.25, drum: hat, velocity: 0.4}
+      - {beat: 107.75, drum: hat, velocity: 0.4}
+      - {beat: 104.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 105.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 106.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 107.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 104.75, drum: rim, velocity: 0.7}
+      - {beat: 106.75, drum: rim, velocity: 0.7}
+      - {beat: 105.75, drum: cowbell, velocity: 0.5}
+      - {beat: 107.75, drum: cowbell, velocity: 0.5}
+      - {beat: 108, drum: kick, velocity: 1.3}
+      - {beat: 109, drum: kick, velocity: 1.15}
+      - {beat: 110, drum: kick, velocity: 1.15}
+      - {beat: 111, drum: kick, velocity: 1.15}
+      - {beat: 109, drum: clap, velocity: 1}
+      - {beat: 111, drum: clap, velocity: 1}
+      - {beat: 108, drum: hat, velocity: 0.6}
+      - {beat: 108.25, drum: hat, velocity: 0.4}
+      - {beat: 108.75, drum: hat, velocity: 0.4}
+      - {beat: 109, drum: hat, velocity: 0.6}
+      - {beat: 109.25, drum: hat, velocity: 0.4}
+      - {beat: 109.75, drum: hat, velocity: 0.4}
+      - {beat: 110, drum: hat, velocity: 0.6}
+      - {beat: 110.25, drum: hat, velocity: 0.4}
+      - {beat: 110.75, drum: hat, velocity: 0.4}
+      - {beat: 111, drum: hat, velocity: 0.6}
+      - {beat: 111.25, drum: hat, velocity: 0.4}
+      - {beat: 111.75, drum: hat, velocity: 0.4}
+      - {beat: 108.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 109.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 110.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 111.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 108.75, drum: rim, velocity: 0.7}
+      - {beat: 110.75, drum: rim, velocity: 0.7}
+      - {beat: 109.75, drum: cowbell, velocity: 0.5}
+      - {beat: 111.75, drum: cowbell, velocity: 0.5}
+      - {beat: 110, drum: tom, velocity: 1, pitch: high}
+      - {beat: 110.5, drum: tom, velocity: 1, pitch: high}
+      - {beat: 111, drum: tom, velocity: 1, pitch: mid}
+      - {beat: 111.25, drum: tom, velocity: 1, pitch: mid}
+      - {beat: 111.5, drum: tom, velocity: 1, pitch: low}
+      - {beat: 111.75, drum: tom, velocity: 1, pitch: low}
+      - {beat: 112, drum: kick, velocity: 1.3}
+      - {beat: 113, drum: kick, velocity: 1.15}
+      - {beat: 114, drum: kick, velocity: 1.15}
+      - {beat: 115, drum: kick, velocity: 1.15}
+      - {beat: 112, drum: hat, velocity: 0.6}
+      - {beat: 112.25, drum: hat, velocity: 0.4}
+      - {beat: 112.75, drum: hat, velocity: 0.4}
+      - {beat: 113, drum: hat, velocity: 0.6}
+      - {beat: 113.25, drum: hat, velocity: 0.4}
+      - {beat: 113.75, drum: hat, velocity: 0.4}
+      - {beat: 114, drum: hat, velocity: 0.6}
+      - {beat: 114.25, drum: hat, velocity: 0.4}
+      - {beat: 114.75, drum: hat, velocity: 0.4}
+      - {beat: 115, drum: hat, velocity: 0.6}
+      - {beat: 115.25, drum: hat, velocity: 0.4}
+      - {beat: 115.75, drum: hat, velocity: 0.4}
+      - {beat: 112.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 113.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 114.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 115.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 112.75, drum: rim, velocity: 0.7}
+      - {beat: 114.75, drum: rim, velocity: 0.7}
+      - {beat: 116, drum: kick, velocity: 1.3}
+      - {beat: 117, drum: kick, velocity: 1.15}
+      - {beat: 118, drum: kick, velocity: 1.15}
+      - {beat: 119, drum: kick, velocity: 1.15}
+      - {beat: 116, drum: hat, velocity: 0.6}
+      - {beat: 116.25, drum: hat, velocity: 0.4}
+      - {beat: 116.75, drum: hat, velocity: 0.4}
+      - {beat: 117, drum: hat, velocity: 0.6}
+      - {beat: 117.25, drum: hat, velocity: 0.4}
+      - {beat: 117.75, drum: hat, velocity: 0.4}
+      - {beat: 118, drum: hat, velocity: 0.6}
+      - {beat: 118.25, drum: hat, velocity: 0.4}
+      - {beat: 118.75, drum: hat, velocity: 0.4}
+      - {beat: 119, drum: hat, velocity: 0.6}
+      - {beat: 119.25, drum: hat, velocity: 0.4}
+      - {beat: 119.75, drum: hat, velocity: 0.4}
+      - {beat: 116.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 117.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 118.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 119.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 116.75, drum: rim, velocity: 0.7}
+      - {beat: 118.75, drum: rim, velocity: 0.7}
+      - {beat: 120, drum: kick, velocity: 1.3}
+      - {beat: 121, drum: kick, velocity: 1.15}
+      - {beat: 122, drum: kick, velocity: 1.15}
+      - {beat: 123, drum: kick, velocity: 1.15}
+      - {beat: 120, drum: hat, velocity: 0.6}
+      - {beat: 120.25, drum: hat, velocity: 0.4}
+      - {beat: 120.75, drum: hat, velocity: 0.4}
+      - {beat: 121, drum: hat, velocity: 0.6}
+      - {beat: 121.25, drum: hat, velocity: 0.4}
+      - {beat: 121.75, drum: hat, velocity: 0.4}
+      - {beat: 122, drum: hat, velocity: 0.6}
+      - {beat: 122.25, drum: hat, velocity: 0.4}
+      - {beat: 122.75, drum: hat, velocity: 0.4}
+      - {beat: 123, drum: hat, velocity: 0.6}
+      - {beat: 123.25, drum: hat, velocity: 0.4}
+      - {beat: 123.75, drum: hat, velocity: 0.4}
+      - {beat: 120.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 121.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 122.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 123.5, drum: hat, velocity: 0.9, open: true}
+      - {beat: 120.75, drum: rim, velocity: 0.7}
+      - {beat: 122.75, drum: rim, velocity: 0.7}
+      - {beat: 124, drum: kick, velocity: 1.3}
+      - {beat: 124, drum: crash, velocity: 1}

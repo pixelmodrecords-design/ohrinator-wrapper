@@ -73,11 +73,18 @@ straight to writing, validating and rendering the YAML.
    `marbletone_extras.yaml` (the 6 MarbleTone instruments + SFX),
    `meow_and_sfx_pitch.yaml` (cat + SFX pitch ladders),
    `pt20_and_bells.yaml` (A/B listening sample PT-20 + Church Bells).
+   `examples/songs/` holds eight full songs composed with this
+   package, as real-world references: `christmas_pop.yaml`
+   ("Candlelight and Cocoa", Muse), `leipzig_groove_104.yaml` and
+   `connewitz_night_funk.yaml` (Gemini), `katzenlicht.yaml` and
+   `keller_funk.yaml` (Claude Haiku), `paris_nuit_2001.yaml`
+   (Claude Sonnet), `groovy_funk_groove.yaml` (Grok) and
+   `midnight_cowbell_funk.yaml` (Antigravity), all 2026-12-19/20.
 6. `README.md` – detailed package description for humans,
    including Pydroid instructions.
 7. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-8. `tests/test_wrapper.py` – the test suite (63 tests).
+8. `tests/test_wrapper.py` – the test suite (64 tests).
 9. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
 10. `pydroid_play.py` – launcher script for playback on the phone
@@ -502,7 +509,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 63 tests must be green, and the example songs must
+  All 64 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

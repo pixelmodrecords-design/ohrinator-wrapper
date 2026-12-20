@@ -1,0 +1,187 @@
+# Composed by Grok with this package, 2026-12-19.
+# Groovy Funk Song – 8 bars, Dm7 groove with Rhodes stabs, funky bass, sax riff, full kit
+title: Groovy Funk Groove
+bpm: 108
+seed: 42
+tracks:
+  - name: Rhodes Stabs
+    type: instrument
+    instrument: rhodes
+    gain: 0.40
+    pan: -0.3
+    events:
+      # Bar 1-2: Dm7
+      - {beat: 0, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 1, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 2, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 3, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 4, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 6, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 7, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      # Bar 3-4: Gm7
+      - {beat: 8, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 9, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 10, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 11, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 12, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 13, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 14, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      - {beat: 15, chord: [G3, Bb3, D4, F4], beats: 0.4, velocity: 2}
+      # Bar 5-6: Dm7
+      - {beat: 16, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 17, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 18, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 19, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 20, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 21, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 22, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 23, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      # Bar 7-8: A7 -> Dm
+      - {beat: 24, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 25, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 26, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 27, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 28, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 3}
+      - {beat: 29, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 30, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 31, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 3}
+
+  - name: Funky Bass
+    type: instrument
+    instrument: electric_bass
+    gain: 0.55
+    events:
+      # Classic funk octave + ghost-ish pattern on Dm
+      - {beat: 0.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 0.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 1.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 1.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 2.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 2.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 3.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 3.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 4.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 4.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 5.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 5.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 6.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 6.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 7.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 7.5, note: C3, beats: 0.2, velocity: 2}
+      # Gm
+      - {beat: 8.0, note: G2, beats: 0.2, velocity: 3}
+      - {beat: 8.5, note: G2, beats: 0.2, velocity: 2}
+      - {beat: 9.0, note: G3, beats: 0.2, velocity: 3}
+      - {beat: 9.5, note: G2, beats: 0.2, velocity: 2}
+      - {beat: 10.0, note: G2, beats: 0.2, velocity: 3}
+      - {beat: 10.5, note: D3, beats: 0.2, velocity: 2}
+      - {beat: 11.0, note: G3, beats: 0.2, velocity: 3}
+      - {beat: 11.5, note: G2, beats: 0.2, velocity: 2}
+      - {beat: 12.0, note: G2, beats: 0.2, velocity: 3}
+      - {beat: 12.5, note: G2, beats: 0.2, velocity: 2}
+      - {beat: 13.0, note: G3, beats: 0.2, velocity: 3}
+      - {beat: 13.5, note: G2, beats: 0.2, velocity: 2}
+      - {beat: 14.0, note: G2, beats: 0.2, velocity: 3}
+      - {beat: 14.5, note: D3, beats: 0.2, velocity: 2}
+      - {beat: 15.0, note: G3, beats: 0.2, velocity: 3}
+      - {beat: 15.5, note: F3, beats: 0.2, velocity: 2}
+      # Dm again
+      - {beat: 16.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 16.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 17.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 17.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 18.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 18.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 19.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 19.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 20.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 20.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 21.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 21.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 22.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 22.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 23.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 23.5, note: C3, beats: 0.2, velocity: 2}
+      # A7
+      - {beat: 24.0, note: A2, beats: 0.2, velocity: 3}
+      - {beat: 24.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 25.0, note: A3, beats: 0.2, velocity: 3}
+      - {beat: 25.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 26.0, note: A2, beats: 0.2, velocity: 3}
+      - {beat: 26.5, note: E3, beats: 0.2, velocity: 2}
+      - {beat: 27.0, note: A3, beats: 0.2, velocity: 3}
+      - {beat: 27.5, note: G3, beats: 0.2, velocity: 2}
+      # Dm resolve
+      - {beat: 28.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 28.5, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 29.0, note: D3, beats: 0.2, velocity: 3}
+      - {beat: 29.5, note: D2, beats: 0.2, velocity: 2}
+      - {beat: 30.0, note: D2, beats: 0.2, velocity: 3}
+      - {beat: 30.5, note: A2, beats: 0.2, velocity: 2}
+      - {beat: 31.0, note: D3, beats: 0.4, velocity: 3}
+
+  - name: Sax Riff
+    type: instrument
+    instrument: saxophone
+    gain: 0.40
+    pan: 0.25
+    events:
+      # Simple funky riff over Dm
+      - {beat: 0.5, note: F4, beats: 0.4, velocity: 2}
+      - {beat: 1.5, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 2.5, note: C5, beats: 0.4, velocity: 3}
+      - {beat: 3.5, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 4.5, note: F4, beats: 0.4, velocity: 2}
+      - {beat: 5.5, note: G4, beats: 0.4, velocity: 2}
+      - {beat: 6.5, note: A4, beats: 0.8, velocity: 3}
+      # over Gm
+      - {beat: 8.5, note: Bb4, beats: 0.4, velocity: 2}
+      - {beat: 9.5, note: D5, beats: 0.4, velocity: 2}
+      - {beat: 10.5, note: F5, beats: 0.4, velocity: 3}
+      - {beat: 11.5, note: D5, beats: 0.4, velocity: 2}
+      - {beat: 12.5, note: Bb4, beats: 0.4, velocity: 2}
+      - {beat: 13.5, note: C5, beats: 0.4, velocity: 2}
+      - {beat: 14.5, note: D5, beats: 0.8, velocity: 3}
+      # Dm again
+      - {beat: 16.5, note: F4, beats: 0.4, velocity: 2}
+      - {beat: 17.5, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 18.5, note: C5, beats: 0.4, velocity: 3}
+      - {beat: 19.5, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 20.5, note: F4, beats: 0.4, velocity: 2}
+      - {beat: 21.5, note: G4, beats: 0.4, velocity: 2}
+      - {beat: 22.5, note: A4, beats: 0.8, velocity: 3}
+      # A7 then resolve
+      - {beat: 24.5, note: E5, beats: 0.4, velocity: 3}
+      - {beat: 25.5, note: C#5, beats: 0.4, velocity: 2}
+      - {beat: 26.5, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 27.5, note: G4, beats: 0.4, velocity: 2}
+      - {beat: 28.5, note: F4, beats: 0.4, velocity: 3}
+      - {beat: 29.5, note: A4, beats: 0.4, velocity: 2}
+      - {beat: 30.5, note: D5, beats: 1.0, velocity: 3}
+
+  - name: Funk Drums
+    type: drums
+    style: rock
+    gain: 0.55
+    steps_per_beat: 4
+    repeat: 8
+    pattern:
+      kick:   "x...x...x...x.x."
+      snare:  "....x.......x..."
+      hat:    "x.x.x.x.x.x.x.x."
+      cowbell: "x...x...x...x..."
+      clap:   "........x......."
+      rim:    "....x.......x..."
+    events:
+      - {beat: 0, drum: crash, velocity: 0.85}
+      - {beat: 7.5, drum: hat, open: true, velocity: 0.9}
+      - {beat: 15.5, drum: hat, open: true, velocity: 0.9}
+      - {beat: 16, drum: crash, velocity: 0.8}
+      - {beat: 23.5, drum: hat, open: true, velocity: 0.9}
+      - {beat: 27.5, drum: hat, open: true, velocity: 1.0}
+      - {beat: 28, drum: crash, velocity: 0.9}
+      - {beat: 30, drum: tom, pitch: high, velocity: 1.0}
+      - {beat: 30.5, drum: tom, pitch: mid, velocity: 1.0}
+      - {beat: 31, drum: tom, pitch: low, velocity: 1.1}
+      - {beat: 31.5, drum: snare, ghost: true, velocity: 0.6}

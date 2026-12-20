@@ -110,6 +110,15 @@ proof-slice/
 ├── examples/marbletone_extras.yaml the 6 new instruments + SFX, ~24 s
 ├── examples/meow_and_sfx_pitch.yaml cat + SFX pitch ladders, ~23 s
 ├── examples/pt20_and_bells.yaml   PT-20 + Bells gain listening sample, ~28 s
+├── examples/songs/            eight full songs composed with this package
+│   ├── christmas_pop.yaml       "Candlelight and Cocoa" (Muse, 2026-12-19)
+│   ├── leipzig_groove_104.yaml  Leipzig Groove 104 (Gemini, 2026-12-19)
+│   ├── connewitz_night_funk.yaml Connewitz Night Funk (Gemini, 2026-12-19)
+│   ├── katzenlicht.yaml         Katzenlicht (Claude Haiku, 2026-12-19)
+│   ├── keller_funk.yaml         Keller-Funk (Claude Haiku, 2026-12-19)
+│   ├── paris_nuit_2001.yaml     Paris Nuit 2001 (Claude Sonnet, 2026-12-19)
+│   ├── groovy_funk_groove.yaml  Groovy Funk Groove (Grok, 2026-12-19)
+│   └── midnight_cowbell_funk.yaml Midnight Cowbell Funk (Antigravity, 2026-12-20)
 ├── pydroid_play.py    launcher script for Pydroid (terminal/Run button)
 ├── tests/test_wrapper.py      unittest tests
 ├── generated/         rendered WAVs from play/preview (created as needed)
@@ -336,6 +345,8 @@ instruments/drums/SFX/notes/keys and wrong ranges, the `sections`
 rules (sorted, no overlap, not beyond the song end, gaps warn,
 no sound change, report start times),
 a mini-song render (duration/peak), determinism with the same seed,
+that every YAML under `examples/` (templates and the eight
+full songs in `examples/songs/`) validates,
 that all 6 new instruments and 14 SFX render audibly, the
 velocity curve takes effect on MT-70/Violin/Casio, SFX `pitch` scales
 duration (+12 half, −12 double) and at 0 delivers the in-game sound

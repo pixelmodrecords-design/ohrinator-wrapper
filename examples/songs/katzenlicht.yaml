@@ -1,0 +1,69 @@
+# Composed by Claude Haiku with this package, 2026-12-19.
+title: Katzenlicht
+bpm: 100
+seed: 7
+tracks:
+  - name: Rhodes
+    type: instrument
+    instrument: rhodes
+    gain: 0.8
+    pan: -0.2
+    events:
+      - {beat: 0,  chord: [A3, C4, E4], beats: 3.8, velocity: 2}
+      - {beat: 4,  chord: [F3, A3, C4], beats: 3.8, velocity: 2}
+      - {beat: 8,  chord: [C3, E3, G3], beats: 3.8, velocity: 2}
+      - {beat: 12, chord: [G3, B3, D4], beats: 3.8, velocity: 2}
+      - {beat: 16, chord: [A3, C4, E4], beats: 3.8, velocity: 2}
+      - {beat: 20, chord: [F3, A3, C4], beats: 3.8, velocity: 2}
+      - {beat: 24, chord: [C3, E3, G3], beats: 3.8, velocity: 2}
+      - {beat: 28, chord: [G3, B3, D4], beats: 3.8, velocity: 2}
+  - name: Bass
+    type: instrument
+    instrument: electric_bass
+    gain: 0.9
+    pan: 0.1
+    events:
+      - {beat: 0,  note: A2, beats: 1.8, velocity: 2}
+      - {beat: 2,  note: A2, beats: 1.8, velocity: 2}
+      - {beat: 4,  note: F2, beats: 1.8, velocity: 2}
+      - {beat: 6,  note: F2, beats: 1.8, velocity: 2}
+      - {beat: 8,  note: C3, beats: 1.8, velocity: 2}
+      - {beat: 10, note: C3, beats: 1.8, velocity: 2}
+      - {beat: 12, note: G2, beats: 1.8, velocity: 2}
+      - {beat: 14, note: G2, beats: 1.8, velocity: 2}
+      - {beat: 16, note: A2, beats: 1.8, velocity: 2}
+      - {beat: 18, note: A2, beats: 1.8, velocity: 2}
+      - {beat: 20, note: F2, beats: 1.8, velocity: 2}
+      - {beat: 22, note: F2, beats: 1.8, velocity: 2}
+      - {beat: 24, note: C3, beats: 1.8, velocity: 2}
+      - {beat: 26, note: C3, beats: 1.8, velocity: 2}
+      - {beat: 28, note: G2, beats: 1.8, velocity: 2}
+      - {beat: 30, note: G2, beats: 1.8, velocity: 2}
+  - name: Katze
+    type: instrument
+    instrument: meow_additive
+    gain: 0.6
+    pan: 0.25
+    events:
+      - {beat: 0,  note: A4, beats: 1.5, velocity: 2}
+      - {beat: 2,  note: C5, beats: 1.5, velocity: 2}
+      - {beat: 4,  note: E5, beats: 2,   velocity: 2}
+      - {beat: 8,  note: D5, beats: 1.5, velocity: 2}
+      - {beat: 10, note: C5, beats: 1.5, velocity: 2}
+      - {beat: 12, note: B4, beats: 2,   velocity: 2}
+      - {beat: 16, note: A4, beats: 1.5, velocity: 2}
+      - {beat: 18, note: C5, beats: 1.5, velocity: 2}
+      - {beat: 20, note: E5, beats: 2,   velocity: 3}
+      - {beat: 24, note: G5, beats: 1.5, velocity: 2}
+      - {beat: 26, note: E5, beats: 1.5, velocity: 2}
+      - {beat: 28, note: D5, beats: 3,   velocity: 2}
+  - name: Drums
+    type: drums
+    style: pop
+    gain: 0.7
+    steps_per_beat: 4
+    repeat: 8
+    pattern:
+      kick:  "x.....x.x......."
+      snare: "....x.......x..."
+      hat:   "x.x.x.x.x.x.x.x."

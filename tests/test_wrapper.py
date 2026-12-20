@@ -15,6 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 import numpy as np
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -992,6 +993,21 @@ class TestPromptBuilderSync(unittest.TestCase):
         self.assertNotRegex(self.html, r"https?://")
         self.assertNotRegex(self.html, r"<link\b")
         self.assertNotRegex(self.html, r"<script[^>]+\bsrc=")
+
+
+
+class TestExampleSongs(unittest.TestCase):
+    def test_all_example_yamls_validate(self):
+        # Every YAML under examples/ (templates and full songs in
+        # examples/songs/) must stay valid, so no broken example
+        # can slip into the package.
+        root = Path(__file__).resolve().parent.parent
+        files = sorted((root / "examples").rglob("*.yaml"))
+        self.assertGreaterEqual(len(files), 12)
+        for path in files:
+            with self.subTest(example=path.name):
+                data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                validate_song(data)
 
 
 class TestCli(unittest.TestCase):

@@ -1,0 +1,226 @@
+# Composed by Claude Haiku with this package, 2026-12-19.
+title: Keller-Funk
+bpm: 104
+seed: 11
+tracks:
+  - name: Bass
+    type: instrument
+    instrument: electric_bass
+    gain: 0.55
+    pan: 0.0
+    events:
+      - {beat: 0, note: E2, beats: 1, velocity: 3}
+      - {beat: 1.5, note: E2, beats: 0.5, velocity: 2}
+      - {beat: 2, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 2.5, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 3.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 4, note: E2, beats: 1, velocity: 3}
+      - {beat: 5.5, note: E2, beats: 0.5, velocity: 2}
+      - {beat: 6, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 6.5, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 7.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 8, note: E2, beats: 1, velocity: 3}
+      - {beat: 9.5, note: E2, beats: 0.5, velocity: 2}
+      - {beat: 10, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 10.5, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 11.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 12, note: E2, beats: 1, velocity: 3}
+      - {beat: 13.5, note: E2, beats: 0.5, velocity: 2}
+      - {beat: 14, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 14.5, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 15.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 16, note: A2, beats: 1, velocity: 3}
+      - {beat: 17.5, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 18, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 18.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 19.5, note: G3, beats: 0.5, velocity: 2}
+      - {beat: 20, note: A2, beats: 1, velocity: 3}
+      - {beat: 21.5, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 22, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 22.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 23.5, note: G3, beats: 0.5, velocity: 2}
+      - {beat: 24, note: A2, beats: 1, velocity: 3}
+      - {beat: 25.5, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 26, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 26.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 27.5, note: G3, beats: 0.5, velocity: 2}
+      - {beat: 28, note: A2, beats: 1, velocity: 3}
+      - {beat: 29.5, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 30, note: E3, beats: 0.5, velocity: 2}
+      - {beat: 30.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 31.5, note: G3, beats: 0.5, velocity: 2}
+      - {beat: 32, note: D2, beats: 1, velocity: 3}
+      - {beat: 33.5, note: D2, beats: 0.5, velocity: 2}
+      - {beat: 34, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 34.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 35.5, note: C3, beats: 0.5, velocity: 2}
+      - {beat: 36, note: D2, beats: 1, velocity: 3}
+      - {beat: 37.5, note: D2, beats: 0.5, velocity: 2}
+      - {beat: 38, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 38.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 39.5, note: C3, beats: 0.5, velocity: 2}
+      - {beat: 40, note: D2, beats: 1, velocity: 3}
+      - {beat: 41.5, note: D2, beats: 0.5, velocity: 2}
+      - {beat: 42, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 42.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 43.5, note: C3, beats: 0.5, velocity: 2}
+      - {beat: 44, note: D2, beats: 1, velocity: 3}
+      - {beat: 45.5, note: D2, beats: 0.5, velocity: 2}
+      - {beat: 46, note: A2, beats: 0.5, velocity: 2}
+      - {beat: 46.5, note: D3, beats: 0.5, velocity: 2}
+      - {beat: 47.5, note: C3, beats: 0.5, velocity: 2}
+      - {beat: 48, note: B2, beats: 1, velocity: 3}
+      - {beat: 49.5, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 50, note: F#3, beats: 0.5, velocity: 2}
+      - {beat: 50.5, note: B3, beats: 0.5, velocity: 2}
+      - {beat: 51.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 52, note: B2, beats: 1, velocity: 3}
+      - {beat: 53.5, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 54, note: F#3, beats: 0.5, velocity: 2}
+      - {beat: 54.5, note: B3, beats: 0.5, velocity: 2}
+      - {beat: 55.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 56, note: B2, beats: 1, velocity: 3}
+      - {beat: 57.5, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 58, note: F#3, beats: 0.5, velocity: 2}
+      - {beat: 58.5, note: B3, beats: 0.5, velocity: 2}
+      - {beat: 59.5, note: A3, beats: 0.5, velocity: 2}
+      - {beat: 60, note: B2, beats: 1, velocity: 3}
+      - {beat: 61.5, note: B2, beats: 0.5, velocity: 2}
+      - {beat: 62, note: F#3, beats: 0.5, velocity: 2}
+      - {beat: 62.5, note: B3, beats: 0.5, velocity: 2}
+      - {beat: 63.5, note: A3, beats: 0.5, velocity: 2}
+  - name: Gitarre
+    type: instrument
+    instrument: clean_guitar
+    gain: 0.45
+    pan: -0.35
+    events:
+      - {beat: 0.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 1.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 2.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 3.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 4.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 5.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 6.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 7.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 8.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 9.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 10.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 11.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 12.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 13.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 14.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 15.5, chord: [E3, G3, B3, D4], beats: 0.4, velocity: 2}
+      - {beat: 16.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 17.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 18.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 19.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 20.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 21.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 22.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 23.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 24.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 25.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 26.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 27.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 28.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 29.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 30.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 31.5, chord: [A3, C#4, E4, G4], beats: 0.4, velocity: 2}
+      - {beat: 32.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 33.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 34.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 35.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 36.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 37.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 38.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 39.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 40.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 41.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 42.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 43.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 44.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 45.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 46.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 47.5, chord: [D3, F3, A3, C4], beats: 0.4, velocity: 2}
+      - {beat: 48.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 49.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 50.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 51.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 52.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 53.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 54.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 55.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 56.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 57.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 58.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 59.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 60.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 61.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 62.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+      - {beat: 63.5, chord: [B3, D#4, F#4, A4], beats: 0.4, velocity: 2}
+  - name: Bläser
+    type: instrument
+    instrument: saxophone
+    gain: 0.55
+    pan: 0.3
+    events:
+      - {beat: 16, note: A4, beats: 1, velocity: 2}
+      - {beat: 17.5, note: C#5, beats: 0.5, velocity: 2}
+      - {beat: 18.5, note: E5, beats: 0.5, velocity: 3}
+      - {beat: 19.5, note: D5, beats: 0.5, velocity: 2}
+      - {beat: 20, note: A4, beats: 1, velocity: 2}
+      - {beat: 21.5, note: C#5, beats: 0.5, velocity: 2}
+      - {beat: 22.5, note: E5, beats: 0.5, velocity: 3}
+      - {beat: 23.5, note: D5, beats: 0.5, velocity: 2}
+      - {beat: 24, note: A4, beats: 1, velocity: 2}
+      - {beat: 25.5, note: C#5, beats: 0.5, velocity: 2}
+      - {beat: 26.5, note: E5, beats: 0.5, velocity: 3}
+      - {beat: 27.5, note: D5, beats: 0.5, velocity: 2}
+      - {beat: 28, note: A4, beats: 1, velocity: 2}
+      - {beat: 29.5, note: C#5, beats: 0.5, velocity: 2}
+      - {beat: 30.5, note: E5, beats: 0.5, velocity: 3}
+      - {beat: 31.5, note: D5, beats: 0.5, velocity: 2}
+      - {beat: 32, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 33, note: B4, beats: 0.5, velocity: 2}
+      - {beat: 34, note: D5, beats: 1, velocity: 3}
+      - {beat: 35.5, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 36, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 37, note: B4, beats: 0.5, velocity: 2}
+      - {beat: 38, note: D5, beats: 1, velocity: 3}
+      - {beat: 39.5, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 40, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 41, note: B4, beats: 0.5, velocity: 2}
+      - {beat: 42, note: D5, beats: 1, velocity: 3}
+      - {beat: 43.5, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 44, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 45, note: B4, beats: 0.5, velocity: 2}
+      - {beat: 46, note: D5, beats: 1, velocity: 3}
+      - {beat: 47.5, note: A4, beats: 0.5, velocity: 2}
+      - {beat: 48, note: B3, beats: 1, velocity: 2}
+      - {beat: 49.5, note: D#4, beats: 0.5, velocity: 2}
+      - {beat: 50.5, note: F#4, beats: 0.5, velocity: 3}
+      - {beat: 51.5, note: E4, beats: 0.5, velocity: 2}
+      - {beat: 52, note: B3, beats: 1, velocity: 2}
+      - {beat: 53.5, note: D#4, beats: 0.5, velocity: 2}
+      - {beat: 54.5, note: F#4, beats: 0.5, velocity: 3}
+      - {beat: 55.5, note: E4, beats: 0.5, velocity: 2}
+      - {beat: 56, note: B3, beats: 1, velocity: 2}
+      - {beat: 57.5, note: D#4, beats: 0.5, velocity: 2}
+      - {beat: 58.5, note: F#4, beats: 0.5, velocity: 3}
+      - {beat: 59.5, note: E4, beats: 0.5, velocity: 2}
+      - {beat: 60, note: B3, beats: 1, velocity: 2}
+      - {beat: 61.5, note: D#4, beats: 0.5, velocity: 2}
+      - {beat: 62.5, note: F#4, beats: 0.5, velocity: 3}
+      - {beat: 63.5, note: E4, beats: 0.5, velocity: 2}
+      - {beat: 60, chord: [B3, D#4, F#4], beats: 3.8, velocity: 3}
+  - name: Drums
+    type: drums
+    style: rock
+    gain: 0.65
+    steps_per_beat: 4
+    repeat: 16
+    pattern:
+      kick:  "x..x..x...x..x.."
+      snare: "....X.......X.o."
+      hat:   "xoxxxoxxxoxxxoxx"
