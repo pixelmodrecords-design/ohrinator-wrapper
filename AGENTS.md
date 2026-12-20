@@ -6,6 +6,9 @@ writing, validating, rendering and playing songs without having to read
 the code. Everything you need to know about the available sounds
 is in the catalog; everything about the song format is in the schema. Do not guess
 instrument IDs, field names or value ranges – look them up.
+The complete reference for every usage path (cloned repo in an LLM,
+text bundle in a chat LLM, smartphone, PC, CLI) is `MANUAL.md`;
+consult it when a detail here is not enough.
 
 ## What this package is
 
@@ -104,12 +107,16 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    `midnight_cowbell_funk.yaml` (Antigravity), all 2026-12-19/20.
 7. `README.md` – detailed package description for humans,
    including Pydroid instructions.
-8. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
+8. `MANUAL.md` – the complete English manual: all four usage paths
+   (cloned repo, text bundle, smartphone, PC), prompt builder, YAML
+   format, CLI reference, rendering/playback, Suno demo brief,
+   examples, catalog appendix, limits and troubleshooting.
+9. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-9. `tests/test_wrapper.py` – the test suite (68 tests).
-10. `generated/` – rendered WAVs from `play`/`preview` land here
+10. `tests/test_wrapper.py` – the test suite (72 tests).
+11. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
-11. `pydroid_play.py` – launcher script for playback on the phone
+12. `pydroid_play.py` – launcher script for playback on the phone
     (see the Pydroid section).
 
 ## Quick start
@@ -361,7 +368,8 @@ rules updates, in the same change:
 - `render_all.py` (the no-CLI inbox workflow, if paths, output
   folders or messages change),
 - `catalog.json` and `schema.json` (regenerate if the code changed),
-- `AGENTS.md` and `README.md` (counts, rules, examples),
+- `AGENTS.md`, `README.md` and `MANUAL.md` (counts, rules, examples,
+  catalog appendix, test count),
 - the owner's Muse Space (see below), if you can reach it.
 
 The owner also maintains a personal Muse Space named
@@ -382,7 +390,9 @@ and no test can guard it, so it drifts unless someone updates it.
 The test suite guards this: `TestPromptBuilderSync` in
 `tests/test_wrapper.py` fails if the builder's embedded IDs drift
 from `catalog.json` or a genre/mood suggestion references an unknown
-instrument. Run the tests before calling a package change done:
+instrument, and `TestManualSync` fails if the `MANUAL.md` catalog
+appendix IDs drift from `catalog.json` or the manual link/sync-rule
+entry disappears. Run the tests before calling a package change done:
 
 ```
 python3 -m unittest discover -s tests
@@ -553,7 +563,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 68 tests must be green, and the example songs must
+  All 72 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

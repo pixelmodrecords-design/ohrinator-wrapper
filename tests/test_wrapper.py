@@ -1000,6 +1000,68 @@ class TestPromptBuilderSync(unittest.TestCase):
 
 
 
+class TestManualSync(unittest.TestCase):
+    """MANUAL.md appendix is the long-form catalog reference.
+
+    The appendix tables are generated from catalog.json; this test is
+    the drift guard. If instruments, drums, styles or SFX change in
+    the catalog, MANUAL.md must be updated in the same change (see
+    AGENTS.md, "Keeping the prompt builder in sync").
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parent.parent
+        cls.manual = (root / "MANUAL.md").read_text(encoding="utf-8")
+        cls.catalog = json.loads(
+            (root / "catalog.json").read_text(encoding="utf-8"))
+        cls.agents = (root / "AGENTS.md").read_text(encoding="utf-8")
+        cls.readme = (root / "README.md").read_text(encoding="utf-8")
+
+    def appendix_ids(self, name):
+        match = re.search(
+            r"<!-- catalog-appendix:%s:start -->(.*?)"
+            r"<!-- catalog-appendix:%s:end -->" % (name, name),
+            self.manual, re.S)
+        self.assertIsNotNone(match, name + " appendix not found")
+        # First table column holds the ID in backticks.
+        return re.findall(r"^\| `([a-z0-9_]+)` \|", match.group(1),
+                          re.M)
+
+    def test_instrument_ids_match_catalog(self):
+        manual = self.appendix_ids("instruments")
+        catalog = [i["id"] for i in self.catalog["instruments"]]
+        self.assertEqual(len(manual), len(set(manual)),
+                         "duplicate instrument IDs in MANUAL.md")
+        self.assertEqual(sorted(manual), sorted(catalog))
+
+    def test_drum_ids_and_styles_match_catalog(self):
+        manual_drums = self.appendix_ids("drums")
+        catalog_drums = [d["id"] for d in self.catalog["drums"]]
+        self.assertEqual(len(manual_drums), len(set(manual_drums)),
+                         "duplicate drum IDs in MANUAL.md")
+        self.assertEqual(sorted(manual_drums), sorted(catalog_drums))
+        manual_styles = self.appendix_ids("styles")
+        self.assertEqual(len(manual_styles), len(set(manual_styles)),
+                         "duplicate drum styles in MANUAL.md")
+        self.assertEqual(sorted(manual_styles),
+                         sorted(self.catalog["drum_styles"]))
+
+    def test_sfx_ids_match_catalog(self):
+        manual = self.appendix_ids("sfx")
+        catalog = [s["id"] for s in self.catalog["sfx"]]
+        self.assertEqual(len(manual), len(set(manual)),
+                         "duplicate SFX IDs in MANUAL.md")
+        self.assertEqual(sorted(manual), sorted(catalog))
+
+    def test_manual_linked_and_in_sync_rule(self):
+        self.assertIn("MANUAL.md", self.agents)
+        self.assertIn("[MANUAL.md](MANUAL.md)", self.readme)
+        # Sync rule list in AGENTS.md must name the manual.
+        self.assertRegex(self.agents,
+                         r"(?s)AGENTS\.md.*README\.md.*MANUAL\.md")
+
+
 class TestExampleSongs(unittest.TestCase):
     def test_all_example_yamls_validate(self):
         # Every YAML under examples/ (templates and full songs in

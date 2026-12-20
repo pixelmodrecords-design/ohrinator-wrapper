@@ -26,6 +26,13 @@ a finished song without any command line, put its YAML file into
 `inbox/` and run `render_all.py` – see "Render without the CLI"
 below.
 
+**Complete manual:** [MANUAL.md](MANUAL.md) is the full English
+reference for every usage path – repository cloned in an LLM, text
+bundle only in a chat LLM, smartphone (Pydroid), PC with or without
+CLI – plus prompt builder, YAML format, CLI reference,
+rendering/playback, Suno demo brief, examples, catalog appendix,
+limits and troubleshooting.
+
 ## What this is – and what it is not
 
 **Is:** proof of the whole chain (catalog → YAML song → strict
@@ -109,6 +116,7 @@ proof-slice/
 ├── catalog.json       generated catalog (JSON)
 ├── schema.json        generated song schema (JSON)
 ├── prompt_builder.html standalone prompt builder for humans (offline)
+├── MANUAL.md          complete English manual (all usage paths)
 ├── examples/proof_song.yaml        example song, 12 bars, ~27 s
 ├── examples/marbletone_extras.yaml the 6 new instruments + SFX, ~24 s
 ├── examples/meow_and_sfx_pitch.yaml cat + SFX pitch ladders, ~23 s
@@ -147,10 +155,12 @@ without code access (YAML only), then copy the generated prompt into
 your conversation.
 
 The builder is part of the package and evolves with it: its embedded
-catalog data is guarded by a sync test against `catalog.json`, and
-`AGENTS.md` instructs agents to update builder, catalog, schema and
-docs in the same change whenever functionality changes – and to
-offer the builder to users first. The same sync rule covers the
+catalog data is guarded by a sync test against `catalog.json`, the
+[MANUAL.md](MANUAL.md) catalog appendix is guarded by another sync
+test, and `AGENTS.md` instructs agents to update builder, catalog,
+schema, `AGENTS.md`, this README and `MANUAL.md` in the same change
+whenever functionality changes – and to offer the builder to users
+first. The same sync rule covers the
 owner's personal Muse Space "Ohrinator Wrapper-API" (a dashboard
 with a German prompt builder in their Muse app): Muse updates it
 alongside the package, other agents flag changes that affect it.
@@ -366,7 +376,8 @@ beats/times and warnings.
 python3 -m unittest discover -s tests -v
 ```
 
-Checks catalog counts (49/8/6/14), that validation catches unknown
+72 tests. Checks catalog counts (49/8/6/14), that the prompt-builder
+and MANUAL.md catalog IDs stay in sync with `catalog.json`, that validation catches unknown
 instruments/drums/SFX/notes/keys and wrong ranges, the `sections`
 rules (sorted, no overlap, not beyond the song end, gaps warn,
 no sound change, report start times),
