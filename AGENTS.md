@@ -58,17 +58,39 @@ use the conversation guide below. When the user pastes a builder
 prompt back, treat its choices as their specification and go
 straight to writing, validating and rendering the YAML.
 
+## Rendering without the CLI: render_all.py
+
+Not every user wants command lines. For them the package ships
+**`render_all.py`** in the project folder: the user puts song YAML
+files into the **`inbox/`** folder and starts the script (Pydroid
+Run button, double-click on a PC, or terminal - no arguments).
+It validates and renders every YAML in `inbox/` automatically,
+writes WAV + report to **`rendered/`** with the same name, skips
+unchanged songs, and ends with a summary (rendered / skipped /
+failed with the exact error). One broken YAML does not stop the
+others. `PLAY_AFTER_RENDER = False` at the top of the script can
+be set to `True` to play the newest song right after rendering.
+
+**Offer this path to users who do not want CLI commands** instead
+of walking them through `validate`/`render` commands: "Put the
+YAML into `inbox/`, run `render_all.py`, the WAV appears in
+`rendered/`." The CLI below stays your own tool as an agent.
+
 ## File map – what to read first
 
 1. `AGENTS.md` – this file.
 2. `prompt_builder.html` – the human-facing prompt builder (see the
    section above). Offer it to the user first; you do not need to
    read its code to make music.
-3. `catalog.json` – all instruments, drums, styles and SFX with IDs,
+3. `render_all.py` – automatic rendering without the CLI:
+   YAML files in `inbox/` become WAV + report in `rendered/`
+   (see the section above). Offer it to users who do not want
+   command lines.
+4. `catalog.json` – all instruments, drums, styles and SFX with IDs,
    labels and parameters. **Only use IDs from here.**
-4. `schema.json` – the song format as a JSON schema (fields,
+5. `schema.json` – the song format as a JSON schema (fields,
    value ranges, defaults).
-5. `examples/` – four runnable songs as templates:
+6. `examples/` – four runnable songs as templates:
    `proof_song.yaml` (band arrangement with drum patterns),
    `marbletone_extras.yaml` (the 6 MarbleTone instruments + SFX),
    `meow_and_sfx_pitch.yaml` (cat + SFX pitch ladders),
@@ -80,14 +102,14 @@ straight to writing, validating and rendering the YAML.
    `keller_funk.yaml` (Claude Haiku), `paris_nuit_2001.yaml`
    (Claude Sonnet), `groovy_funk_groove.yaml` (Grok) and
    `midnight_cowbell_funk.yaml` (Antigravity), all 2026-12-19/20.
-6. `README.md` – detailed package description for humans,
+7. `README.md` – detailed package description for humans,
    including Pydroid instructions.
-7. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
+8. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-8. `tests/test_wrapper.py` – the test suite (64 tests).
-9. `generated/` – rendered WAVs from `play`/`preview` land here
+9. `tests/test_wrapper.py` – the test suite (68 tests).
+10. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
-10. `pydroid_play.py` – launcher script for playback on the phone
+11. `pydroid_play.py` – launcher script for playback on the phone
     (see the Pydroid section).
 
 ## Quick start
@@ -336,6 +358,8 @@ rules updates, in the same change:
 
 - `prompt_builder.html` (embedded catalog data, suggestions,
   generated prompt text),
+- `render_all.py` (the no-CLI inbox workflow, if paths, output
+  folders or messages change),
 - `catalog.json` and `schema.json` (regenerate if the code changed),
 - `AGENTS.md` and `README.md` (counts, rules, examples),
 - the owner's Muse Space (see below), if you can reach it.
@@ -486,6 +510,9 @@ what does not. Stick to that instead of trying it again:
   with the SDL_main error (`Application didn't initialize properly,
   did you include SDL_main.h ...`), because no SDL activity
   runs there.
+- **Rendering on the phone without commands:** put YAML files
+  into `inbox/` and run `render_all.py` via the Run button;
+  WAVs land in `rendered/`. Rendering needs no pygame.
 - **Playback route on the phone:** open `pydroid_play.py` in Pydroid
   and run it via the **Run button**. Pydroid recognizes
   pygame scripts by the import (at the top of the script) and starts the
@@ -526,7 +553,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 64 tests must be green, and the example songs must
+  All 68 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

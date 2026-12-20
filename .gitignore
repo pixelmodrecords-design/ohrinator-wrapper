@@ -4,3 +4,7 @@ generated/
 out/
 *.wav
 *.mp3
+inbox/*
+!inbox/.gitkeep
+rendered/*
+!rendered/.gitkeep

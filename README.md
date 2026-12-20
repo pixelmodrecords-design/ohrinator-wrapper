@@ -21,7 +21,10 @@ browser – a standalone prompt builder (offline, no server, no
 dependencies) where you pick genre, mood, tempo, length in bars and
 instruments from the full catalog and copy a ready-made prompt for
 your LLM. Agents are instructed to offer it first, so you see all
-the options instead of having to know them upfront.
+the options instead of having to know them upfront. And to render
+a finished song without any command line, put its YAML file into
+`inbox/` and run `render_all.py` – see "Render without the CLI"
+below.
 
 ## What this is – and what it is not
 
@@ -120,6 +123,9 @@ proof-slice/
 │   ├── groovy_funk_groove.yaml  Groovy Funk Groove (Grok, 2026-12-19)
 │   └── midnight_cowbell_funk.yaml Midnight Cowbell Funk (Antigravity, 2026-12-20)
 ├── pydroid_play.py    launcher script for Pydroid (terminal/Run button)
+├── render_all.py      automatic rendering without the CLI (inbox/ -> rendered/)
+├── inbox/             put song YAML files here for render_all.py
+├── rendered/          WAV + report output of render_all.py
 ├── tests/test_wrapper.py      unittest tests
 ├── generated/         rendered WAVs from play/preview (created as needed)
 ├── out/               rendered example songs (WAV/MP3/report/canonical)
@@ -148,6 +154,23 @@ offer the builder to users first. The same sync rule covers the
 owner's personal Muse Space "Ohrinator Wrapper-API" (a dashboard
 with a German prompt builder in their Muse app): Muse updates it
 alongside the package, other agents flag changes that affect it.
+
+## Render without the CLI
+
+No command line needed: put your song YAML files into the
+`inbox/` folder and run `render_all.py` – in Pydroid via the Run
+button, on a PC by double-clicking it. No arguments.
+
+The script validates and renders every YAML file in `inbox/`
+automatically. WAV and report land in `rendered/` with the same
+name (`my_song.yaml` becomes `rendered/my_song.wav` plus
+`rendered/my_song.report.json`). Songs that have not changed
+since the last run are skipped; a broken YAML does not stop the
+others. At the end you get a summary: rendered, skipped, failed
+(with the exact error message). Set `PLAY_AFTER_RENDER = True`
+at the top of the script if the newest song should play right
+after rendering (off by default; on the phone this needs the
+Pydroid Run button).
 
 ## CLI
 
@@ -349,7 +372,9 @@ rules (sorted, no overlap, not beyond the song end, gaps warn,
 no sound change, report start times),
 a mini-song render (duration/peak), determinism with the same seed,
 that every YAML under `examples/` (templates and the eight
-full songs in `examples/songs/`) validates,
+full songs in `examples/songs/`) validates, that `render_all.py`
+renders valid inbox YAMLs, reports broken ones without stopping,
+skips unchanged songs and re-renders changed ones,
 that all 6 new instruments and 14 SFX render audibly, the
 velocity curve takes effect on MT-70/Violin/Casio, SFX `pitch` scales
 duration (+12 half, −12 double) and at 0 delivers the in-game sound

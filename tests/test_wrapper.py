@@ -2,7 +2,9 @@
 
 Run from the proof-slice folder:  python3 -m unittest discover -s tests -v
 """
+import contextlib
 import copy
+import io
 import json
 import re
 import subprocess
@@ -26,6 +28,8 @@ from ohrinator_wrapper.engines import (  # noqa: E402
     instrument_engine, marbletone_extras)
 from ohrinator_wrapper.song import (  # noqa: E402
     midi_to_name, note_to_midi, song_schema)
+
+import render_all  # noqa: E402
 
 MINI_SONG = {
     "title": "Mini",
@@ -1008,6 +1012,88 @@ class TestExampleSongs(unittest.TestCase):
             with self.subTest(example=path.name):
                 data = yaml.safe_load(path.read_text(encoding="utf-8"))
                 validate_song(data)
+
+
+class TestRenderAll(unittest.TestCase):
+    """render_all.py: inbox YAMLs validate + render automatically."""
+
+    def run_inbox(self, base):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            summary = render_all.render_inbox(base)
+        return summary, out.getvalue()
+
+    def write_song(self, inbox, name="good.yaml", title="Mini"):
+        song = copy.deepcopy(MINI_SONG)
+        song["title"] = title
+        (inbox / name).write_text(yaml.safe_dump(song),
+                                  encoding="utf-8")
+
+    def test_valid_renders_and_invalid_is_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            inbox = base / "inbox"
+            inbox.mkdir()
+            self.write_song(inbox)
+            (inbox / "bad.yaml").write_text(
+                "title: Bad\nbpm: 120\ntracks:\n"
+                "  - name: P\n    type: instrument\n"
+                "    instrument: nope\n"
+                "    events: [{beat: 0, note: C4}]\n",
+                encoding="utf-8")
+            summary, output = self.run_inbox(base)
+            self.assertEqual([i["name"] for i in summary["rendered"]],
+                             ["good.yaml"])
+            self.assertEqual([i["name"] for i in summary["failed"]],
+                             ["bad.yaml"])
+            self.assertIn("tracks[0].instrument",
+                          summary["failed"][0]["error"])
+            self.assertTrue((base / "rendered" / "good.wav").is_file())
+            report = json.loads(
+                (base / "rendered" / "good.report.json")
+                .read_text(encoding="utf-8"))
+            self.assertEqual(report["title"], "Mini")
+            self.assertIn("source_sha256", report)
+            self.assertIn("Summary:", output)
+
+    def test_second_run_skips_unchanged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            inbox = base / "inbox"
+            inbox.mkdir()
+            self.write_song(inbox)
+            first, _ = self.run_inbox(base)
+            self.assertEqual(len(first["rendered"]), 1)
+            second, _ = self.run_inbox(base)
+            self.assertEqual(second["rendered"], [])
+            self.assertEqual([i["name"] for i in second["skipped"]],
+                             ["good.yaml"])
+
+    def test_changed_yaml_renders_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            inbox = base / "inbox"
+            inbox.mkdir()
+            self.write_song(inbox)
+            self.run_inbox(base)
+            self.write_song(inbox, title="Mini 2")
+            summary, _ = self.run_inbox(base)
+            self.assertEqual([i["name"] for i in summary["rendered"]],
+                             ["good.yaml"])
+            report = json.loads(
+                (base / "rendered" / "good.report.json")
+                .read_text(encoding="utf-8"))
+            self.assertEqual(report["title"], "Mini 2")
+
+    def test_empty_inbox_is_friendly_and_ok(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = render_all.main(base)
+            self.assertEqual(code, 0)
+            self.assertTrue((base / "inbox").is_dir())
+            self.assertIn("No songs found", out.getvalue())
 
 
 class TestCli(unittest.TestCase):
