@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohrinator Wrapper – Prompt Builder</title>
+<!--
+  Ohrinator Wrapper prompt builder.
+  Standalone page: no dependencies, no network access, works via file://.
+  The instrument / drum-style / SFX data below mirrors catalog.json.
+  A test (tests/test_wrapper.py, TestPromptBuilderSync) fails if they drift apart:
+  when you change the catalog or any functionality, update this file in the
+  same change (see AGENTS.md, "Keeping the prompt builder in sync").
+-->
+<style>
+  :root{--bg:#14161c;--panel:#1e212b;--panel2:#262b38;--text:#eef0f6;--muted:#a7adbf;
+        --accent:#ffb340;--accent2:#2ec4b6;--border:#343a4d;--chip:#2a2f40}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:20px 16px 8px;max-width:980px;margin:0 auto}
+  h1{margin:0 0 6px;font-size:1.6rem}
+  h1 .cat{color:var(--accent)}
+  header p{color:var(--muted);margin:0;line-height:1.45}
+  main{max-width:980px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:16px}
+  section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+  h2{margin:0 0 12px;font-size:1.05rem}
+  h2 .hint{color:var(--muted);font-weight:400;font-size:.85rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  button.chip{background:var(--chip);color:var(--text);border:1px solid var(--border);
+    border-radius:999px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+  button.chip[aria-pressed="true"]{background:var(--accent);color:#1a1405;border-color:var(--accent);font-weight:600}
+  button.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .row label{color:var(--muted)}
+  input[type=range]{flex:1;min-width:160px;accent-color:var(--accent)}
+  input[type=number]{width:76px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px}
+  select,textarea,input[type=search]{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px}
+  textarea{width:100%;line-height:1.45}
+  .big{font-size:1.25rem;font-weight:700;min-width:96px}
+  .muted{color:var(--muted)}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+  .seg button{background:var(--chip);color:var(--text);border:0;padding:8px 14px;cursor:pointer;font-size:.95rem}
+  .seg button[aria-pressed="true"]{background:var(--accent2);color:#04211d;font-weight:700}
+  .stepper button{width:40px;height:40px;border-radius:10px;background:var(--chip);color:var(--text);
+    border:1px solid var(--border);font-size:1.2rem;cursor:pointer}
+  .catgroup{margin:14px 0 4px;color:var(--accent2);font-weight:600}
+  .inst{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+  .inst label{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--border);
+    border-radius:10px;padding:8px 10px;cursor:pointer}
+  .inst label.suggested{border-color:var(--accent)}
+  .inst code{color:var(--muted);font-size:.78rem}
+  .star{color:var(--accent)}
+  .hidden{display:none}
+  #prompt{min-height:300px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem}
+  .primary{background:var(--accent);color:#1a1405;border:0;border-radius:10px;padding:12px 20px;
+    font-size:1rem;font-weight:700;cursor:pointer}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:10px 14px;cursor:pointer}
+  footer{max-width:980px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:.88rem;line-height:1.5}
+  a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ohrinator Wrapper <span class="cat">Prompt Builder</span></h1>
+  <p>Pick a genre, mood, tempo, length and instruments – this page builds a ready-to-paste
+     prompt for an LLM that composes with the Ohrinator Wrapper package
+     (49 instruments, 11 drum voices in 6 styles, 14 SFX).
+     Works offline, nothing is sent anywhere.</p>
+</header>
+<main>
+  <section>
+    <h2>1. Genre <span class="hint">– sets tempo, drum style and a core line-up as a suggestion</span></h2>
+    <div class="chips" id="genres"></div>
+  </section>
+
+  <section>
+    <h2>2. Mood <span class="hint">– pick any number; matching extra instruments get a <span class="star">★</span> below</span></h2>
+    <div class="chips" id="moods"></div>
+  </section>
+
+  <section>
+    <h2>3. Tempo &amp; length</h2>
+    <div class="row">
+      <label for="tempo">Tempo</label>
+      <input type="range" id="tempo" min="60" max="160" step="1" value="104">
+      <span class="big"><span id="tempoVal">104</span> BPM</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <label>Length steps</label>
+      <span class="seg" id="barSteps">
+        <button type="button" data-step="4" aria-pressed="true">4 bars</button>
+        <button type="button" data-step="8" aria-pressed="false">8 bars</button>
+        <button type="button" data-step="16" aria-pressed="false">16 bars</button>
+      </span>
+      <span class="stepper">
+        <button type="button" id="barsMinus" aria-label="Fewer bars">−</button>
+        <button type="button" id="barsPlus" aria-label="More bars">+</button>
+      </span>
+      <span class="big"><span id="barsVal">16</span> bars</span>
+      <span class="muted" id="duration"></span>
+    </div>
+    <p class="muted" id="structure" style="margin:10px 0 0"></p>
+  </section>
+
+  <section>
+    <h2>4. Instruments <span class="hint">– suggested core line-up pre-selected, add or remove freely</span></h2>
+    <div class="row">
+      <input type="search" id="instSearch" placeholder="Search instruments…" aria-label="Search instruments" style="flex:1;min-width:180px">
+      <span class="muted"><span id="instCount">0</span> selected</span>
+      <button type="button" class="ghost" id="resetLineup">Reset to genre suggestion</button>
+    </div>
+    <div id="instruments"></div>
+  </section>
+
+  <section>
+    <h2>5. Drums, SFX &amp; your idea</h2>
+    <div class="row">
+      <label for="drumStyle">Drum style</label>
+      <select id="drumStyle"></select>
+      <label>SFX</label>
+      <span class="seg" id="sfxLevel">
+        <button type="button" data-sfx="none" aria-pressed="false">None</button>
+        <button type="button" data-sfx="sparing" aria-pressed="true">Sparing</button>
+        <button type="button" data-sfx="playful" aria-pressed="false">Playful</button>
+      </span>
+    </div>
+    <p style="margin:14px 0 6px"><label for="idea" class="muted">Your own idea (optional) – a scene, a melody feel, a title…</label></p>
+    <textarea id="idea" rows="2" placeholder="e.g. a cat sneaking through a neon-lit alley at night"></textarea>
+  </section>
+
+  <section>
+    <h2>6. Who gets the prompt?</h2>
+    <div class="chips" id="targets">
+      <button type="button" class="chip" data-target="package" aria-pressed="true">LLM with the package (validates &amp; renders)</button>
+      <button type="button" class="chip" data-target="chat" aria-pressed="false">Chat LLM without code access (YAML only)</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your prompt</h2>
+    <textarea id="prompt" readonly></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy prompt</button>
+      <span class="muted" id="copyMsg" role="status"></span>
+    </div>
+  </section>
+</main>
+<footer>
+  Part of the Ohrinator Wrapper package by kptnnss (MIT). Instrument, drum and SFX IDs
+  mirror <code>catalog.json</code>; a test keeps this page in sync with the catalog.
+  LLMs: read <code>AGENTS.md</code> first – and offer this builder to the user before
+  asking lots of questions, so they can see all the options.
+</footer>
+
+<script>
+"use strict";
+/* Catalog data – mirrors catalog.json, guarded by TestPromptBuilderSync. */
+const INSTRUMENTS = [{"id": "piano", "label": "Piano", "category": "Keyboard instruments"}, {"id": "electric_piano", "label": "E-Piano", "category": "Electric/electronic keyboard instruments"}, {"id": "organ", "label": "Organ", "category": "Electric/electronic keyboard instruments"}, {"id": "rhodes", "label": "Rhodes", "category": "Electric/electronic keyboard instruments"}, {"id": "acid_synth", "label": "Acid Synth", "category": "Synthesizer"}, {"id": "electronic_strings", "label": "Electronic Strings", "category": "Synthesizer"}, {"id": "legacy_pad", "label": "Legacy Pad", "category": "Synthesizer"}, {"id": "synth_bass", "label": "Synth Bass", "category": "Synthesizer"}, {"id": "synth_chords", "label": "Synth Keys", "category": "Synthesizer"}, {"id": "synth_lead", "label": "Synth Lead", "category": "Synthesizer"}, {"id": "synth_pluck", "label": "Synth Pluck", "category": "Synthesizer"}, {"id": "techno_synth", "label": "Techno Synth", "category": "Synthesizer"}, {"id": "meow_additive", "label": "Additive Meow", "category": "Synthesizer"}, {"id": "chip_bass", "label": "Chip Bass", "category": "Digital/Chiptune"}, {"id": "chip_keys", "label": "Chip Keys", "category": "Digital/Chiptune"}, {"id": "chip_synth", "label": "Chip Synth", "category": "Digital/Chiptune"}, {"id": "church_bells", "label": "Church Bells", "category": "Digital/Chiptune"}, {"id": "ek001_banjo", "label": "EK-001 Banjo", "category": "Digital/Chiptune"}, {"id": "ek001_flute", "label": "EK-001 Flute", "category": "Digital/Chiptune"}, {"id": "ek001_guitar", "label": "EK-001 Guitar", "category": "Digital/Chiptune"}, {"id": "ek001_horn", "label": "EK-001 Horn", "category": "Digital/Chiptune"}, {"id": "ek001_music_box", "label": "EK-001 Music Box", "category": "Digital/Chiptune"}, {"id": "ek001_organ", "label": "EK-001 Organ", "category": "Digital/Chiptune"}, {"id": "ek001_piano", "label": "EK-001 Piano", "category": "Digital/Chiptune"}, {"id": "ek001_violin", "label": "EK-001 Violin", "category": "Digital/Chiptune"}, {"id": "clean_guitar", "label": "Clean Guitar", "category": "String instruments"}, {"id": "electric_bass", "label": "E-Bass", "category": "String instruments"}, {"id": "contrabass", "label": "Kontrabass", "category": "String instruments"}, {"id": "bossa_guitar", "label": "Nylon Guitar", "category": "String instruments"}, {"id": "rock_guitar", "label": "Rock Guitar", "category": "String instruments"}, {"id": "strings", "label": "Strings", "category": "String instruments"}, {"id": "flute", "label": "Flöte", "category": "Wind instruments"}, {"id": "saxophone", "label": "Saxophon", "category": "Wind instruments"}, {"id": "voice_aah", "label": "Voice AAH", "category": "Other instruments"}, {"id": "xylophone", "label": "Xylophon", "category": "Other instruments"}, {"id": "pt20_piano", "label": "PT-20 Piano", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_organ", "label": "PT-20 Organ", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_flute", "label": "PT-20 Flute", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_guitar", "label": "PT-20 Guitar", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_violin", "label": "PT-20 Violin", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_harpsichord", "label": "PT-20 Harpsichord", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_horn", "label": "PT-20 Horn", "category": "Casio PT-20 (reconstruction)"}, {"id": "pt20_banjo", "label": "PT-20 Banjo", "category": "Casio PT-20 (reconstruction)"}, {"id": "mt70_chorus", "label": "MT70 Chorus", "category": "MarbleTone (MT-70)"}, {"id": "mt70_jazz_organ_1", "label": "MT70 Jazz Organ 1", "category": "MarbleTone (MT-70)"}, {"id": "mt70_wood_wind", "label": "MT70 Wood Wind", "category": "MarbleTone (MT-70)"}, {"id": "mt70_xylophone", "label": "MT70 Xylophone", "category": "MarbleTone (MT-70)"}, {"id": "casio_honky_tonk", "label": "Casio Honky Tonk", "category": "MarbleTone (Casio)"}, {"id": "violin_bowed", "label": "Violin", "category": "MarbleTone (Violin)"}];
+const DRUM_STYLES = ["pop", "rock", "jazz", "bossanova", "techno", "ek001"];
+const SFX = [{"id": "pop", "description": "Burst: noise pop with falling sine"}, {"id": "collect_blip", "description": "Rising double blip (620/930 Hz)"}, {"id": "magnet_whirr", "description": "Magnet whirr, 90 Hz with vibrato"}, {"id": "high_tom", "description": "High tom, pitch falls from 260 Hz"}, {"id": "scare", "description": "High squeak with vibrato"}, {"id": "super_end", "description": "Falling glide (superpower fizzles out)"}, {"id": "wall_tick", "description": "Short wall tick (1050/2600 Hz)"}, {"id": "regrow_chime", "description": "Soft bell at the given frequency"}, {"id": "explosion_puff", "description": "Filtered noise puff with bass thump"}, {"id": "super_launch", "description": "Rising launch sweep with noise"}, {"id": "fanfare", "description": "Victory fanfare (major scale from root, default F3)"}, {"id": "miss", "description": "Falling miss tone"}, {"id": "tone", "description": "Game SFX (called from outside): sine + octave, decay"}, {"id": "bass_fart", "description": "Game SFX (called from outside): wobbling bass"}];
+
+const GENRES = [
+  {name:"Pop",        bpm:104, drums:"pop",       sfx:"sparing", core:["piano","electric_bass","clean_guitar","strings"]},
+  {name:"Rock",       bpm:124, drums:"rock",      sfx:"none",    core:["rock_guitar","electric_bass","organ","clean_guitar"]},
+  {name:"Funk",       bpm:104, drums:"pop",       sfx:"sparing", core:["rhodes","electric_bass","clean_guitar","synth_lead","saxophone"]},
+  {name:"Jazz",       bpm:96,  drums:"jazz",      sfx:"none",    core:["rhodes","contrabass","piano","saxophone"]},
+  {name:"Bossa Nova", bpm:84,  drums:"bossanova", sfx:"none",    core:["bossa_guitar","contrabass","rhodes","flute"]},
+  {name:"House",      bpm:123, drums:"pop",       sfx:"sparing", core:["synth_chords","synth_bass","synth_pluck","electric_piano"]},
+  {name:"Techno",     bpm:132, drums:"techno",    sfx:"sparing", core:["techno_synth","acid_synth","synth_bass","legacy_pad"]},
+  {name:"Chiptune",   bpm:140, drums:"ek001",     sfx:"playful", core:["chip_synth","chip_bass","chip_keys","ek001_music_box"]},
+  {name:"Ballad",     bpm:72,  drums:"pop",       sfx:"none",    core:["piano","strings","contrabass","violin_bowed"]},
+  {name:"Ambient",    bpm:70,  drums:"none",      sfx:"sparing", core:["legacy_pad","electronic_strings","electric_piano","mt70_chorus"]}
+];
+const MOODS = [
+  {name:"happy",       extra:["xylophone","clean_guitar","casio_honky_tonk"]},
+  {name:"melancholic", extra:["violin_bowed","strings","mt70_wood_wind"]},
+  {name:"dark",        extra:["contrabass","legacy_pad","organ"]},
+  {name:"dreamy",      extra:["mt70_chorus","electronic_strings","ek001_music_box"]},
+  {name:"driving",     extra:["synth_bass","rock_guitar","acid_synth"]},
+  {name:"playful",     extra:["meow_additive","xylophone","chip_keys"]},
+  {name:"cozy",        extra:["rhodes","bossa_guitar","mt70_xylophone"]},
+  {name:"epic",        extra:["strings","organ","voice_aah"]},
+  {name:"retro",       extra:["pt20_piano","ek001_organ","casio_honky_tonk"]},
+  {name:"spooky",      extra:["church_bells","legacy_pad","mt70_jazz_organ_1"]}
+];
+
+const state = {
+  genre: GENRES[0], moods: new Set(), tempo: 104, bars: 16, barStep: 4,
+  instruments: new Set(GENRES[0].core), drums: "pop", sfx: "sparing",
+  target: "package",
+  dirty: {tempo:false, drums:false, sfx:false, instruments:false}
+};
+const $ = id => document.getElementById(id);
+const labelOf = id => (INSTRUMENTS.find(i => i.id === id) || {}).label || id;
+
+function chip(text, pressed, onClick){
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.textContent = text;
+  b.setAttribute("aria-pressed", pressed ? "true" : "false");
+  b.addEventListener("click", onClick);
+  return b;
+}
+function renderGenres(){
+  $("genres").replaceChildren(...GENRES.map(g =>
+    chip(g.name, g === state.genre, () => applyGenre(g))));
+}
+function renderMoods(){
+  $("moods").replaceChildren(...MOODS.map(m =>
+    chip(m.name, state.moods.has(m.name), () => {
+      state.moods.has(m.name) ? state.moods.delete(m.name) : state.moods.add(m.name);
+      renderMoods(); renderInstruments(); update();
+    })));
+}
+function suggestedExtras(){
+  const s = new Set();
+  MOODS.forEach(m => { if (state.moods.has(m.name)) m.extra.forEach(id => s.add(id)); });
+  return s;
+}
+function renderInstruments(){
+  const q = $("instSearch").value.trim().toLowerCase();
+  const extras = suggestedExtras();
+  const wrap = $("instruments"); wrap.replaceChildren();
+  let lastCat = null, grid = null;
+  INSTRUMENTS.forEach(inst => {
+    const hay = (inst.label + " " + inst.id + " " + inst.category).toLowerCase();
+    if (q && !hay.includes(q)) return;
+    if (inst.category !== lastCat){
+      lastCat = inst.category;
+      const h = document.createElement("div"); h.className = "catgroup"; h.textContent = lastCat;
+      wrap.appendChild(h);
+      grid = document.createElement("div"); grid.className = "inst"; wrap.appendChild(grid);
+    }
+    const lab = document.createElement("label");
+    if (extras.has(inst.id) && !state.instruments.has(inst.id)) lab.className = "suggested";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = state.instruments.has(inst.id);
+    cb.addEventListener("change", () => {
+      cb.checked ? state.instruments.add(inst.id) : state.instruments.delete(inst.id);
+      state.dirty.instruments = true; renderInstruments(); update();
+    });
+    const txt = document.createElement("span");
+    txt.innerHTML = "";
+    txt.append(document.createTextNode(inst.label + " "));
+    const code = document.createElement("code"); code.textContent = inst.id; txt.appendChild(code);
+    if (extras.has(inst.id)){
+      const star = document.createElement("span"); star.className = "star"; star.textContent = " ★";
+      star.title = "Suggested for your mood"; txt.appendChild(star);
+    }
+    lab.append(cb, txt); grid.appendChild(lab);
+  });
+  $("instCount").textContent = state.instruments.size;
+}
+function structureFor(bars){
+  if (bars <= 4) return [["Main part", bars]];
+  const intro = Math.max(2, Math.round(bars / 8));
+  const outro = intro;
+  let rest = bars - intro - outro;
+  const verse = Math.ceil(rest / 2), chorus = rest - verse;
+  const parts = [["Intro", intro], ["Verse", verse]];
+  if (chorus > 0) parts.push(["Chorus", chorus]);
+  parts.push(["Outro", outro]);
+  return parts;
+}
+function applyGenre(g){
+  state.genre = g;
+  if (!state.dirty.tempo){ state.tempo = g.bpm; $("tempo").value = g.bpm; }
+  if (!state.dirty.drums){ state.drums = g.drums; $("drumStyle").value = g.drums; }
+  if (!state.dirty.sfx) setSfx(g.sfx);
+  if (!state.dirty.instruments) state.instruments = new Set(g.core);
+  renderGenres(); renderInstruments(); update();
+}
+function setSfx(level){
+  state.sfx = level;
+  document.querySelectorAll("#sfxLevel button").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.sfx === level ? "true" : "false"));
+}
+function snapBars(){
+  state.bars = Math.min(64, Math.max(state.barStep,
+    Math.round(state.bars / state.barStep) * state.barStep));
+}
+function buildPrompt(){
+  const inst = [...state.instruments];
+  const moods = [...state.moods];
+  const secs = state.bars * 4 * 60 / state.tempo;
+  const dur = Math.floor(secs / 60) + ":" + String(Math.round(secs % 60)).padStart(2, "0");
+  const structure = structureFor(state.bars).map(p => p[0] + " " + p[1]).join(" · ");
+  const idea = $("idea").value.trim();
+  const lines = [];
+  lines.push("Compose a song with the Ohrinator Wrapper package.");
+  lines.push("");
+  lines.push("- Genre: " + state.genre.name);
+  if (moods.length) lines.push("- Mood: " + moods.join(", "));
+  lines.push("- Tempo: " + state.tempo + " BPM");
+  lines.push("- Length: " + state.bars + " bars (about " + dur + " min), suggested structure: " + structure);
+  lines.push("- Instruments (use exactly these catalog IDs, no others):");
+  inst.forEach(id => lines.push("  - " + id + " (" + labelOf(id) + ")"));
+  if (state.drums === "none"){
+    lines.push("- Drums: none");
+  } else if (state.drums === "ek001"){
+    lines.push("- Drums: style \"ek001\" – only kick, snare, closed hat and cowbell are active there");
+  } else {
+    lines.push("- Drums: style \"" + state.drums + "\". Use the full 11-voice kit " +
+      "(kick, snare, rim, cowbell, clap, hat closed/open, tom high/mid/low, crash, ghost snare), " +
+      "not just kick/snare/hat");
+  }
+  if (state.sfx === "none") lines.push("- SFX: none");
+  else lines.push("- SFX: " + (state.sfx === "sparing" ? "sparing (1-3 uses)" : "playful, game-like") +
+    ", from: " + SFX.map(s => s.id).join(", "));
+  if (idea) lines.push("- My idea: " + idea);
+  const notes = [];
+  if (inst.includes("meow_additive"))
+    notes.push("meow_additive is a signature sound – give it a memorable melody, but keep its track gain modest, it reads loud");
+  if (inst.some(id => id.startsWith("pt20_")))
+    notes.push("PT-20 instruments read louder than their calibrated level – use lower velocity/track gain for them");
+  if (inst.includes("church_bells"))
+    notes.push("church_bells is slightly out of tune – use it sparingly, e.g. single accents");
+  if (notes.length){ lines.push(""); lines.push("Notes: " + notes.join("; ") + "."); }
+  lines.push("");
+  if (state.target === "package"){
+    lines.push("Read AGENTS.md in the package first, then write the song as YAML, " +
+      "validate it, render it and present the result with a short description. " +
+      "Only use instrument, drum and SFX IDs from catalog.json.");
+  } else {
+    lines.push("You have no code access, so output only the finished YAML song in one code block. " +
+      "Format: title, bpm, seed, tracks. Instrument tracks: name, type: instrument, instrument: <id>, " +
+      "events with beat, note (e.g. C4) or chord, beats, velocity 1-3. " +
+      "Drum track: type: drums, style, steps_per_beat: 4, repeat, pattern rows per drum ID " +
+      "(kick, snare, rim, cowbell, clap, hat, tom, crash) as strings of x/X/o/. characters; " +
+      "variant voices (open hat, tom tunings, ghost snare) as individual events with open: true, " +
+      "pitch: high|mid|low, ghost: true. SFX track: type: sfx, events with beat, sfx, pitch (-24..+24). " +
+      "Times are in beats, 4 beats per bar. Invent no IDs beyond the ones listed above.");
+  }
+  return lines.join("\n");
+}
+function update(){
+  snapBars();
+  $("tempoVal").textContent = state.tempo;
+  $("barsVal").textContent = state.bars;
+  const secs = state.bars * 4 * 60 / state.tempo;
+  $("duration").textContent = "≈ " + Math.floor(secs / 60) + ":" +
+    String(Math.round(secs % 60)).padStart(2, "0") + " min";
+  $("structure").textContent = "Suggested structure: " +
+    structureFor(state.bars).map(p => p[0] + " " + p[1]).join(" · ");
+  $("prompt").value = buildPrompt();
+}
+
+/* Wire up controls */
+const drumSel = $("drumStyle");
+drumSel.appendChild(new Option("No drums", "none"));
+DRUM_STYLES.forEach(s => drumSel.appendChild(new Option(s, s)));
+drumSel.value = state.drums;
+drumSel.addEventListener("change", () => {
+  state.drums = drumSel.value; state.dirty.drums = true; update();
+});
+$("tempo").addEventListener("input", e => {
+  state.tempo = +e.target.value; state.dirty.tempo = true; update();
+});
+document.querySelectorAll("#barSteps button").forEach(b =>
+  b.addEventListener("click", () => {
+    state.barStep = +b.dataset.step;
+    document.querySelectorAll("#barSteps button").forEach(x =>
+      x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    update();
+  }));
+$("barsMinus").addEventListener("click", () => { state.bars -= state.barStep; update(); });
+$("barsPlus").addEventListener("click", () => { state.bars += state.barStep; update(); });
+document.querySelectorAll("#sfxLevel button").forEach(b =>
+  b.addEventListener("click", () => { setSfx(b.dataset.sfx); state.dirty.sfx = true; update(); }));
+$("idea").addEventListener("input", update);
+$("instSearch").addEventListener("input", renderInstruments);
+$("resetLineup").addEventListener("click", () => {
+  state.dirty = {tempo:false, drums:false, sfx:false, instruments:false};
+  applyGenre(state.genre);
+});
+document.querySelectorAll("#targets button").forEach(b =>
+  b.addEventListener("click", () => {
+    state.target = b.dataset.target;
+    document.querySelectorAll("#targets button").forEach(x =>
+      x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    update();
+  }));
+$("copyBtn").addEventListener("click", async () => {
+  const text = $("prompt").value;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copyMsg").textContent = "Copied – paste it into your LLM chat.";
+  } catch (e) {
+    $("prompt").select();
+    document.execCommand("copy");
+    $("copyMsg").textContent = "Copied – paste it into your LLM chat.";
+  }
+});
+
+renderGenres(); renderMoods(); renderInstruments(); setSfx(state.sfx); update();
+</script>
+</body>
+</html>

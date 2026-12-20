@@ -37,27 +37,51 @@ Architecture in brief: catalog/schema (JSON) → YAML song → strict
 validation → renderer (mixer, peak normalization) → WAV + report.
 Playback is always render-then-play, no real-time synthesis.
 
+## First: offer the prompt builder to the user
+
+This package ships a human-facing interface: **`prompt_builder.html`**
+in the project folder, a standalone page (double-click / `file://`,
+offline, no server, no dependencies). There the user picks genre,
+mood, tempo, length in bars (4/8/16-bar steps) and instruments from
+the full catalog – with suggested core line-ups per genre and
+mood-based extra suggestions – and gets a ready-to-paste prompt that
+they copy back into the conversation with you.
+
+**Offer this builder first.** When a user wants a new song and has
+not already specified everything, point them to `prompt_builder.html`
+before asking your own round of questions: most users are not aware
+of how many options this package has (49 instruments, 6 drum styles,
+14 SFX), and the builder shows them all at a glance. Only skip the
+offer if the user has already given a complete specification, asks
+for a quick one-shot, or explicitly wants to stay in the chat – then
+use the conversation guide below. When the user pastes a builder
+prompt back, treat its choices as their specification and go
+straight to writing, validating and rendering the YAML.
+
 ## File map – what to read first
 
 1. `AGENTS.md` – this file.
-2. `catalog.json` – all instruments, drums, styles and SFX with IDs,
+2. `prompt_builder.html` – the human-facing prompt builder (see the
+   section above). Offer it to the user first; you do not need to
+   read its code to make music.
+3. `catalog.json` – all instruments, drums, styles and SFX with IDs,
    labels and parameters. **Only use IDs from here.**
-3. `schema.json` – the song format as a JSON schema (fields,
+4. `schema.json` – the song format as a JSON schema (fields,
    value ranges, defaults).
-4. `examples/` – four runnable songs as templates:
+5. `examples/` – four runnable songs as templates:
    `proof_song.yaml` (band arrangement with drum patterns),
    `marbletone_extras.yaml` (the 6 MarbleTone instruments + SFX),
    `meow_and_sfx_pitch.yaml` (cat + SFX pitch ladders),
    `pt20_and_bells.yaml` (A/B listening sample PT-20 + Church Bells).
-5. `README.md` – detailed package description for humans,
+6. `README.md` – detailed package description for humans,
    including Pydroid instructions.
-6. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
+7. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-7. `tests/test_wrapper.py` – the test suite (47 tests).
-8. `generated/` – rendered WAVs from `play`/`preview` land here
+8. `tests/test_wrapper.py` – the test suite (52 tests).
+9. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
-9. `pydroid_play.py` – launcher script for playback on the phone
-   (see the Pydroid section).
+10. `pydroid_play.py` – launcher script for playback on the phone
+    (see the Pydroid section).
 
 ## Quick start
 
@@ -268,6 +292,37 @@ tracks:
 8. **Work in the feedback:** change the YAML, back to
    step 4. Small change = small YAML change, do not rewrite
    the whole song.
+9. **If you changed the package itself** (not just a song):
+   keep the prompt builder and the docs in sync – next section.
+
+## Keeping the prompt builder in sync
+
+`prompt_builder.html` is part of the package, not an accessory.
+It embeds the catalog (instrument, drum-style and SFX IDs) so it can
+run offline via `file://`, and its genre/mood suggestions, prompt
+texts and rules mirror what this file and the README describe.
+
+**Rule for every change to functionality:** whoever adds or changes
+instruments, drum styles/voices, SFX, song-format fields, options or
+rules updates, in the same change:
+
+- `prompt_builder.html` (embedded catalog data, suggestions,
+  generated prompt text),
+- `catalog.json` and `schema.json` (regenerate if the code changed),
+- `AGENTS.md` and `README.md` (counts, rules, examples).
+
+The test suite guards this: `TestPromptBuilderSync` in
+`tests/test_wrapper.py` fails if the builder's embedded IDs drift
+from `catalog.json` or a genre/mood suggestion references an unknown
+instrument. Run the tests before calling a package change done:
+
+```
+python3 -m unittest discover -s tests
+```
+
+This applies to you as well: if you extend this package in a
+session, the builder evolves with it – never leave it describing
+yesterday's package.
 
 ## Conversation guide and dialogue tree
 
@@ -279,6 +334,12 @@ results are equally likely. At most one follow-up question
 per round, then deliver.
 
 ### New song
+
+First step: **offer the prompt builder** (`prompt_builder.html`,
+see "First: offer the prompt builder to the user" above) so the user
+sees all options before you start asking. Only if they decline, have
+already specified everything, or want a quick one-shot do you fill
+the gaps yourself with these defaults:
 
 Missing information and defaults:
 
@@ -416,7 +477,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 47 tests must be green, and the example songs must
+  All 52 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

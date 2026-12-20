@@ -16,6 +16,13 @@ file map, quick start, song format, workflow checklist,
 conversation guide/dialogue tree, Pydroid specifics and limits.
 With it, an agent can get started right away without reading the code.
 
+**For humans:** open [prompt_builder.html](prompt_builder.html) in a
+browser – a standalone prompt builder (offline, no server, no
+dependencies) where you pick genre, mood, tempo, length in bars and
+instruments from the full catalog and copy a ready-made prompt for
+your LLM. Agents are instructed to offer it first, so you see all
+the options instead of having to know them upfront.
+
 ## What this is – and what it is not
 
 **Is:** proof of the whole chain (catalog → YAML song → strict
@@ -98,6 +105,7 @@ proof-slice/
 │       └── marbletone_extras.py   6 instruments + 14 SFX, pygame-free
 ├── catalog.json       generated catalog (JSON)
 ├── schema.json        generated song schema (JSON)
+├── prompt_builder.html standalone prompt builder for humans (offline)
 ├── examples/proof_song.yaml        example song, 12 bars, ~27 s
 ├── examples/marbletone_extras.yaml the 6 new instruments + SFX, ~24 s
 ├── examples/meow_and_sfx_pitch.yaml cat + SFX pitch ladders, ~23 s
@@ -108,6 +116,26 @@ proof-slice/
 ├── out/               rendered example songs (WAV/MP3/report/canonical)
 └── requirements.txt   numpy, PyYAML
 ```
+
+## Prompt builder (for humans)
+
+`prompt_builder.html` is a single self-contained page – double-click
+it, it runs offline via `file://`, no server and no dependencies.
+Pick one of 10 genres (sets tempo, drum style and a suggested core
+line-up), any number of moods (matching extra instruments get a ★),
+tempo (60–160 BPM), length in bars in 4/8/16-bar steps with duration
+estimate and structure suggestion, and any of the 49 catalog
+instruments (grouped, searchable, freely added/removed). Add drum
+style, SFX level and your own idea, choose whether the prompt goes
+to an LLM with the package (validates and renders) or a chat LLM
+without code access (YAML only), then copy the generated prompt into
+your conversation.
+
+The builder is part of the package and evolves with it: its embedded
+catalog data is guarded by a sync test against `catalog.json`, and
+`AGENTS.md` instructs agents to update builder, catalog, schema and
+docs in the same change whenever functionality changes – and to
+offer the builder to users first.
 
 ## CLI
 

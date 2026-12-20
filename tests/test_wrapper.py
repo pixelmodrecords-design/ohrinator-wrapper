@@ -3,6 +3,8 @@
 Run from the proof-slice folder:  python3 -m unittest discover -s tests -v
 """
 import copy
+import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -821,6 +823,63 @@ class TestPlayback(unittest.TestCase):
             with self.assertRaises(ValueError):
                 preview()
         self.assertEqual(fake.calls, [])
+
+
+class TestPromptBuilderSync(unittest.TestCase):
+    """prompt_builder.html embeds the catalog so it works via file://.
+
+    This test is the drift guard: if instruments, drum styles or SFX
+    change in the catalog, the builder page must be updated in the
+    same change (see AGENTS.md, "Keeping the prompt builder in sync").
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parent.parent
+        cls.html = (root / "prompt_builder.html").read_text(
+            encoding="utf-8")
+        cls.catalog = json.loads(
+            (root / "catalog.json").read_text(encoding="utf-8"))
+
+    def embedded(self, const_name):
+        match = re.search(
+            r"const %s = (\[.*?\]);" % const_name, self.html, re.S)
+        self.assertIsNotNone(match, const_name + " not found in builder")
+        return json.loads(match.group(1))
+
+    def test_instrument_ids_match_catalog(self):
+        embedded = [i["id"] for i in self.embedded("INSTRUMENTS")]
+        catalog = [i["id"] for i in self.catalog["instruments"]]
+        self.assertEqual(len(embedded), len(set(embedded)),
+                         "duplicate instrument IDs in prompt_builder.html")
+        self.assertEqual(sorted(embedded), sorted(catalog))
+
+    def test_drum_styles_match_catalog(self):
+        self.assertEqual(sorted(self.embedded("DRUM_STYLES")),
+                         sorted(self.catalog["drum_styles"]))
+
+    def test_sfx_ids_match_catalog(self):
+        embedded = [s["id"] for s in self.embedded("SFX")]
+        catalog = [s["id"] for s in self.catalog["sfx"]]
+        self.assertEqual(len(embedded), len(set(embedded)),
+                         "duplicate SFX IDs in prompt_builder.html")
+        self.assertEqual(sorted(embedded), sorted(catalog))
+
+    def test_genre_and_mood_suggestions_exist(self):
+        known = {i["id"] for i in self.catalog["instruments"]}
+        referenced = set()
+        for match in re.finditer(r"(?:core|extra):\[([^\]]+)\]",
+                                 self.html):
+            referenced |= set(re.findall(r'"([a-z0-9_]+)"',
+                                         match.group(1)))
+        self.assertTrue(referenced, "no genre/mood suggestions found")
+        self.assertEqual(referenced - known, set())
+
+    def test_builder_is_self_contained(self):
+        # No external resources: the page must work offline via file://.
+        self.assertNotRegex(self.html, r"https?://")
+        self.assertNotRegex(self.html, r"<link\b")
+        self.assertNotRegex(self.html, r"<script[^>]+\bsrc=")
 
 
 class TestCli(unittest.TestCase):
