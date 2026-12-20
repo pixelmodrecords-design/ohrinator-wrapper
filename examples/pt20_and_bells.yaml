@@ -6,6 +6,18 @@
 title: PT-20 and Church Bells (Gain Listening Sample)
 bpm: 100
 seed: 19
+sections:
+  - {name: Piano reference, start_bar: 1, bars: 1}
+  - {name: PT-20 Piano, start_bar: 2, bars: 1}
+  - {name: PT-20 Organ, start_bar: 3, bars: 1}
+  - {name: PT-20 Flute, start_bar: 4, bars: 1}
+  - {name: PT-20 Guitar, start_bar: 5, bars: 1}
+  - {name: PT-20 Violin, start_bar: 6, bars: 1}
+  - {name: PT-20 Harpsichord, start_bar: 7, bars: 1}
+  - {name: PT-20 Horn, start_bar: 8, bars: 1}
+  - {name: PT-20 Banjo, start_bar: 9, bars: 1}
+  - {name: Church Bells, start_bar: 10, bars: 1}
+  - {name: Piano reference (end), start_bar: 11, bars: 1}
 tracks:
   - name: Referenz Piano
     type: instrument

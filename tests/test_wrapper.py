@@ -145,6 +145,110 @@ class TestValidation(unittest.TestCase):
         self.assertTrue(any("ek001" in w for w in warnings), warnings)
 
 
+class TestSections(unittest.TestCase):
+    """Readable structure list: metadata only, strict rules."""
+
+    def song_with_sections(self, sections):
+        song = copy.deepcopy(MINI_SONG)  # 1 bar: pattern ends beat 4
+        # Stretch to 4 bars so sections have room.
+        song["tracks"][0]["events"].append(
+            {"beat": 12, "note": "C4", "beats": 3.8, "velocity": 2})
+        song["sections"] = sections
+        return song
+
+    def test_valid_sections_canonical(self):
+        canonical, warnings = validate_song(self.song_with_sections([
+            {"name": "Intro", "start_bar": 1, "bars": 2},
+            {"name": "Main", "start_bar": 3, "bars": 2},
+        ]))
+        self.assertEqual(warnings, [])
+        self.assertEqual(
+            [(sec["name"], sec["start_bar"], sec["bars"],
+              sec["start_beat"], sec["end_beat"])
+             for sec in canonical["sections"]],
+            [("Intro", 1, 2, 0.0, 8.0), ("Main", 3, 2, 8.0, 16.0)])
+
+    def test_no_sections_still_valid(self):
+        canonical, warnings = validate_song(copy.deepcopy(MINI_SONG))
+        self.assertEqual(canonical["sections"], [])
+        self.assertEqual(warnings, [])
+
+    def test_sections_do_not_change_sound(self):
+        song = self.song_with_sections(
+            [{"name": "All", "start_bar": 1, "bars": 4}])
+        with_sections, _ = validate_song(song)
+        del song["sections"]
+        without, _ = validate_song(song)
+        mix_a, _ = render_song(with_sections)
+        mix_b, _ = render_song(without)
+        self.assertTrue(np.array_equal(mix_a, mix_b))
+
+    def test_overlap_is_error(self):
+        errors = errors_of(self.song_with_sections([
+            {"name": "Intro", "start_bar": 1, "bars": 3},
+            {"name": "Main", "start_bar": 3, "bars": 2},
+        ]))
+        self.assertTrue(any("overlaps" in e for e in errors), errors)
+
+    def test_unsorted_is_error(self):
+        errors = errors_of(self.song_with_sections([
+            {"name": "Main", "start_bar": 3, "bars": 2},
+            {"name": "Intro", "start_bar": 1, "bars": 2},
+        ]))
+        self.assertTrue(any("sorted" in e for e in errors), errors)
+
+    def test_beyond_song_end_is_error(self):
+        errors = errors_of(self.song_with_sections([
+            {"name": "Too long", "start_bar": 1, "bars": 5},
+        ]))
+        self.assertTrue(any("song ends at bar 4" in e for e in errors),
+                        errors)
+
+    def test_gap_warns_but_passes(self):
+        _canonical, warnings = validate_song(self.song_with_sections([
+            {"name": "Intro", "start_bar": 1, "bars": 1},
+            {"name": "Main", "start_bar": 4, "bars": 1},
+        ]))
+        self.assertTrue(any("gap" in w and "bars 2-3" in w
+                            for w in warnings), warnings)
+
+    def test_bad_section_fields(self):
+        errors = errors_of(self.song_with_sections([
+            {"name": " ", "start_bar": 0, "bars": 1.5, "color": "red"},
+        ]))
+        self.assertTrue(any("sections[0].name" in e for e in errors),
+                        errors)
+        self.assertTrue(any("sections[0].start_bar" in e
+                            for e in errors), errors)
+        self.assertTrue(any("sections[0].bars" in e for e in errors),
+                        errors)
+        self.assertTrue(any("sections[0].color" in e for e in errors),
+                        errors)
+        errors = errors_of(self.song_with_sections([]))
+        self.assertTrue(any("song.sections" in e for e in errors),
+                        errors)
+
+    def test_report_lists_sections_with_times(self):
+        canonical, warnings = validate_song(self.song_with_sections([
+            {"name": "Intro", "start_bar": 1, "bars": 2},
+            {"name": "Main", "start_bar": 3, "bars": 2},
+        ]))
+        _mix, report = render_song(canonical, warnings)
+        # 120 BPM: 0.5 s per beat, Main starts at beat 8 = 4.0 s.
+        self.assertEqual(
+            [(sec["name"], sec["start_beat"], sec["start_seconds"])
+             for sec in report["sections"]],
+            [("Intro", 0.0, 0.0), ("Main", 8.0, 4.0)])
+
+    def test_schema_has_sections(self):
+        schema = song_schema()
+        self.assertIn("sections", schema["properties"])
+        section = schema["definitions"]["section"]
+        self.assertEqual(section["required"],
+                         ["name", "start_bar", "bars"])
+        self.assertFalse(section["additionalProperties"])
+
+
 class TestRender(unittest.TestCase):
     def test_mini_song_renders(self):
         canonical, warnings = validate_song(copy.deepcopy(MINI_SONG))
@@ -874,6 +978,14 @@ class TestPromptBuilderSync(unittest.TestCase):
                                          match.group(1)))
         self.assertTrue(referenced, "no genre/mood suggestions found")
         self.assertEqual(referenced - known, set())
+
+    def test_builder_writes_sections_list(self):
+        # The generated prompt must carry the exact sections list
+        # (both targets share buildPrompt; the chat target also
+        # explains the format).
+        self.assertIn('"sections:"', self.html)
+        self.assertIn("start_bar: ", self.html)
+        self.assertIn("title, bpm, seed, sections, tracks", self.html)
 
     def test_builder_is_self_contained(self):
         # No external resources: the page must work offline via file://.

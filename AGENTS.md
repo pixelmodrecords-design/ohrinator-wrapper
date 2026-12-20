@@ -77,7 +77,7 @@ straight to writing, validating and rendering the YAML.
    including Pydroid instructions.
 7. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-8. `tests/test_wrapper.py` – the test suite (52 tests).
+8. `tests/test_wrapper.py` – the test suite (63 tests).
 9. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
 10. `pydroid_play.py` – launcher script for playback on the phone
@@ -150,7 +150,8 @@ Pydroid section below applies – in the terminal it only renders.
 
 ## The YAML song format
 
-A song has `title`, `bpm` (30–300), optional `seed` (default 1)
+A song has `title`, `bpm` (30–300), optional `seed` (default 1),
+an optional `sections` list (readable structure, see below)
 and `tracks`. Each track has `name`, `type` (`instrument`, `drums`
 or `sfx`), optional `gain` (0–2, default 1.0) and `pan`
 (-1 left to +1 right, default 0). Times are in beats from the
@@ -162,6 +163,9 @@ Minimal example with all three track types (validates and renders):
 title: Minimal example
 bpm: 100
 seed: 7
+sections:
+  - {name: Intro, start_bar: 1, bars: 1}
+  - {name: Main, start_bar: 2, bars: 1}
 tracks:
   - name: Rhodes
     type: instrument
@@ -198,6 +202,20 @@ tracks:
 
 ### Rules you need to know
 
+- **Sections (structure list):** optional top-level `sections`
+  list, one entry per song part with `name`, `start_bar`
+  (1-based) and `bars` (length in bars, fixed 4 beats per bar).
+  Sections are metadata only – they do not change the sound, but
+  they make the structure readable at a glance, they appear in
+  the render report with start beat and start time, and the Suno
+  demo brief reads them. Rules: sorted by `start_bar`, no
+  overlaps, not beyond the song's last bar (the final partial bar
+  counts as a full bar) – violations are validation errors.
+  Gaps between sections are allowed but produce a warning.
+  **Write sections while composing**, not afterwards: note the
+  structure you intend (Intro/Verse/Chorus/Outro or descriptive
+  names) into the YAML right away. Songs without `sections`
+  stay valid.
 - **Strict validation, no silent fallbacks.** Unknown
   instruments, notes, fields or values outside the ranges
   produce an error with a path, e.g.
@@ -266,7 +284,9 @@ tracks:
    `catalog.json` or the `catalog` output. When in doubt, look it up,
    do not guess.
 3. **Write the YAML.** Save it as a file (e.g. next to the examples
-   or in the project folder), descriptive `title`, set `seed`.
+   or in the project folder), descriptive `title`, set `seed`,
+   and note the intended structure in the `sections` list while
+   composing.
 4. **Validate:**
 
    ```
@@ -284,7 +304,7 @@ tracks:
    ```
 
 6. **Read the report:** duration, peak, normalization gain, RMS,
-   track overview. Plausible? (Duration vs. bar count/BPM, mix not
+   track overview, sections with start times. Plausible? (Duration vs. bar count/BPM, mix not
    clipping.)
 7. **Present the result:** WAV (or MP3, if you create one)
    plus a short description: instrumentation, tempo, length, what the user
@@ -348,7 +368,9 @@ Missing information and defaults:
   discernible.
 - **Tempo:** default 100–112 BPM. Calm 80–90, driving 120–140.
 - **Length:** default 8–12 bars (loopable). Only longer for a "song" with
-  structure.
+  structure. Whatever you compose, write the `sections` list
+  (name/start_bar/bars) into the YAML so the structure stays
+  readable.
 - **Instruments:** default small band: Rhodes or Piano (chords),
   electric bass, one melody instrument, drums. Only use the cat (`meow_additive`)
   if it fits or is wanted – then gladly as the
@@ -393,15 +415,18 @@ drum style `pop`. On the phone, the Pydroid section applies.
 
 ### After presenting a finished song: offer a Suno demo brief
 
-Wrapper songs make good demos for Suno songs, but the YAML stores
-notes with beat positions, not section names. You know the structure
-you composed, so keep track of it while writing. After presenting a
+Wrapper songs make good demos for Suno songs. If the YAML has a
+`sections` list, read the structure (names, start bars, bar
+counts) from there; only reconstruct it from the events if the
+song has no sections. That is why you note sections while
+composing. After presenting a
 finished song, ask at the end whether the user also wants the
 **structure and instrumentation as a Suno demo brief**. Only produce
 it if they say yes. The brief contains:
 
 - Title, genre, key, BPM and chord progression
-- The sections with bar counts, as Suno metatags in square brackets
+- The sections with bar counts (from the YAML `sections` list if
+  present), as Suno metatags in square brackets
   on their own lines (e.g. `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`,
   `[Chorus]`, `[Bridge]`, `[Drop]`, `[Outro]`), ready to paste into
   Suno's lyrics field
@@ -477,7 +502,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 52 tests must be green, and the example songs must
+  All 63 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

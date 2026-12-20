@@ -157,6 +157,16 @@ def render_song(song: dict, warnings: list[str] | None = None):
                 else {})}
             for t in song["tracks"]
         ],
+        "sections": [
+            {"name": sec["name"], "start_bar": sec["start_bar"],
+             "bars": sec["bars"], "start_beat": sec["start_beat"],
+             "start_seconds": round(sec["start_beat"]
+                                    * seconds_per_beat, 3),
+             "end_beat": sec["end_beat"],
+             "end_seconds": round(sec["end_beat"]
+                                  * seconds_per_beat, 3)}
+            for sec in song.get("sections", [])
+        ],
         "event_count": sum(len(t["events"]) for t in song["tracks"]),
         "note_count": note_count,
         "drum_hit_count": len(drum_hits),

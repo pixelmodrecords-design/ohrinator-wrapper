@@ -4,6 +4,10 @@
 title: Proof-Slice Demo
 bpm: 112
 seed: 42
+sections:
+  - {name: Intro groove, start_bar: 1, bars: 4}
+  - {name: Rock guitar enters, start_bar: 5, bars: 4}
+  - {name: Synth lead, start_bar: 9, bars: 4}
 tracks:
   - name: Rhodes Chords
     type: instrument

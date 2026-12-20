@@ -240,6 +240,9 @@ drums, styles or notes are errors. Only the documented defaults
 title: My Song
 bpm: 112          # 30–300
 seed: 42          # drum RNG, same seed = same sound
+sections:         # optional readable structure (metadata only)
+  - {name: Intro, start_bar: 1, bars: 4}
+  - {name: Main, start_bar: 5, bars: 8}
 tracks:
   - name: Rhodes
     type: instrument
@@ -275,6 +278,13 @@ tracks:
       - {beat: 32, sfx: fanfare}          # root (MIDI) optional, default 53
 ```
 
+- `sections` (optional): readable structure list with `name`,
+  `start_bar` (1-based) and `bars`, fixed 4 beats per bar.
+  Metadata only – no sound change, old songs without it stay
+  valid. Sorted by `start_bar`, no overlaps, not beyond the
+  song's last bar (final partial bar counts as a full bar);
+  gaps between sections are warnings, not errors. The render
+  report lists sections with start beat and start time.
 - Notes: name (`C4`, `F#3`, `Bb2`) or MIDI number 0–127; `chord` is
   a list of at least 2 notes. Exactly one of `note`/`chord`.
 - Drum velocity is a number >0 up to 1.5. `open` only works on `hat`,
@@ -312,7 +322,8 @@ tracks:
 The renderer mixes stereo with gain/pan per track, caches notes,
 normalizes to peak ≤ 0.98 when needed (factor is in the report) and
 writes 16-bit WAV without scipy. The report contains duration, peak before/after
-normalization, RMS, track/event counts and warnings.
+normalization, RMS, track/event counts, sections with start
+beats/times and warnings.
 
 ## Tests
 
@@ -321,7 +332,9 @@ python3 -m unittest discover -s tests -v
 ```
 
 Checks catalog counts (49/8/6/14), that validation catches unknown
-instruments/drums/SFX/notes/keys and wrong ranges,
+instruments/drums/SFX/notes/keys and wrong ranges, the `sections`
+rules (sorted, no overlap, not beyond the song end, gaps warn,
+no sound change, report start times),
 a mini-song render (duration/peak), determinism with the same seed,
 that all 6 new instruments and 14 SFX render audibly, the
 velocity curve takes effect on MT-70/Violin/Casio, SFX `pitch` scales

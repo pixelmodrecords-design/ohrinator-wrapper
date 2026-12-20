@@ -23,6 +23,14 @@
       "minimum": 0,
       "default": 1
     },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Optional readable structure list (metadata only, no sound change). 1-based bars, 4 beats per bar, sorted by start_bar, no overlaps, not beyond the song's last bar; gaps are warnings.",
+      "items": {
+        "$ref": "#/definitions/section"
+      }
+    },
     "tracks": {
       "type": "array",
       "minItems": 1,
@@ -32,6 +40,31 @@
     }
   },
   "definitions": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "start_bar",
+        "bars"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "start_bar": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "First bar of the section, 1-based"
+        },
+        "bars": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Length in bars (4 beats per bar)"
+        }
+      }
+    },
     "note": {
       "description": "Note name such as C4/F#3/Bb2 or MIDI 0-127",
       "anyOf": [

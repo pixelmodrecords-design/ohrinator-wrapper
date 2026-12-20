@@ -5,6 +5,14 @@
 title: MarbleTone Extras Demo
 bpm: 96
 seed: 7
+sections:
+  - {name: MT70 Chorus, start_bar: 1, bars: 2}
+  - {name: MT70 Jazz Organ, start_bar: 3, bars: 2}
+  - {name: MT70 Wood Wind, start_bar: 5, bars: 1}
+  - {name: MT70 Xylophone, start_bar: 6, bars: 1}
+  - {name: Casio Honky Tonk, start_bar: 7, bars: 1}
+  - {name: Violin, start_bar: 8, bars: 1}
+  - {name: Finale, start_bar: 9, bars: 1}
 tracks:
   - name: MT70 Chorus
     type: instrument

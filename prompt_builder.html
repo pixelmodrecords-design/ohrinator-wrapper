@@ -283,7 +283,15 @@ function buildPrompt(){
   const moods = [...state.moods];
   const secs = state.bars * 4 * 60 / state.tempo;
   const dur = Math.floor(secs / 60) + ":" + String(Math.round(secs % 60)).padStart(2, "0");
-  const structure = structureFor(state.bars).map(p => p[0] + " " + p[1]).join(" · ");
+  const parts = structureFor(state.bars);
+  const structure = parts.map(p => p[0] + " " + p[1]).join(" · ");
+  let nextBar = 1;
+  const sectionLines = parts.map(p => {
+    const line = "  - {name: " + p[0] + ", start_bar: " + nextBar +
+      ", bars: " + p[1] + "}";
+    nextBar += p[1];
+    return line;
+  });
   const idea = $("idea").value.trim();
   const lines = [];
   lines.push("Compose a song with the Ohrinator Wrapper package.");
@@ -292,6 +300,9 @@ function buildPrompt(){
   if (moods.length) lines.push("- Mood: " + moods.join(", "));
   lines.push("- Tempo: " + state.tempo + " BPM");
   lines.push("- Length: " + state.bars + " bars (about " + dur + " min), suggested structure: " + structure);
+  lines.push("- Write exactly this sections list into the YAML (readable structure, 1-based bars, 4 beats per bar):");
+  lines.push("sections:");
+  sectionLines.forEach(l => lines.push(l));
   lines.push("- Instruments (use exactly these catalog IDs, no others):");
   inst.forEach(id => lines.push("  - " + id + " (" + labelOf(id) + ")"));
   if (state.drums === "none"){
@@ -322,7 +333,8 @@ function buildPrompt(){
       "Only use instrument, drum and SFX IDs from catalog.json.");
   } else {
     lines.push("You have no code access, so output only the finished YAML song in one code block. " +
-      "Format: title, bpm, seed, tracks. Instrument tracks: name, type: instrument, instrument: <id>, " +
+      "Format: title, bpm, seed, sections, tracks. The sections list above goes into the YAML " +
+      "as-is (name, start_bar 1-based, bars; sorted, no overlaps). Instrument tracks: name, type: instrument, instrument: <id>, " +
       "events with beat, note (e.g. C4) or chord, beats, velocity 1-3. " +
       "Drum track: type: drums, style, steps_per_beat: 4, repeat, pattern rows per drum ID " +
       "(kick, snare, rim, cowbell, clap, hat, tom, crash) as strings of x/X/o/. characters; " +

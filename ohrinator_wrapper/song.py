@@ -15,7 +15,9 @@ import yaml
 
 from . import catalog
 
-TOP_KEYS = {"title", "bpm", "seed", "tracks"}
+TOP_KEYS = {"title", "bpm", "seed", "sections", "tracks"}
+SECTION_KEYS = {"name", "start_bar", "bars"}
+BEATS_PER_BAR = 4  # sections count bars; the format is fixed 4/4
 TRACK_KEYS = {"name", "type", "instrument", "style", "gain", "pan",
               "events", "pattern", "steps_per_beat", "repeat"}
 INSTRUMENT_EVENT_KEYS = {"beat", "note", "chord", "beats", "velocity"}
@@ -249,22 +251,26 @@ def _validate_sfx_event(event, path, errors):
 
 
 def _expand_pattern(track, path, errors, style, warnings):
-    """Pattern strings -> explicit drum events (canonical form)."""
+    """Pattern strings -> (explicit drum events, pattern end beat).
+
+    The end beat counts the full pattern length including trailing
+    rests, so sections may cover a pattern that ends quietly.
+    """
     pattern = track["pattern"]
     if not isinstance(pattern, dict) or not pattern:
         errors.append(f"{path}.pattern: mapping of drum -> pattern string required")
-        return []
+        return [], 0.0
     steps = track.get("steps_per_beat", 4)
     if steps not in ALLOWED_STEPS_PER_BEAT or isinstance(steps, bool):
         errors.append(
             f"{path}.steps_per_beat: must be one of "
             f"{ALLOWED_STEPS_PER_BEAT}, got {steps!r}")
-        return []
+        return [], 0.0
     repeat = track.get("repeat", 1)
     if isinstance(repeat, bool) or not isinstance(repeat, int) \
             or not 1 <= repeat <= 256:
         errors.append(f"{path}.repeat: integer 1-256 required")
-        return []
+        return [], 0.0
     lengths = set()
     for drum, row in pattern.items():
         if drum not in catalog.DRUMS:
@@ -286,9 +292,9 @@ def _expand_pattern(track, path, errors, style, warnings):
         errors.append(
             f"{path}.pattern: all rows must have the same length, "
             f"got {sorted(lengths)}")
-        return []
+        return [], 0.0
     if errors:
-        return []
+        return [], 0.0
     row_len = lengths.pop()
     events = []
     for rep in range(repeat):
@@ -304,7 +310,113 @@ def _expand_pattern(track, path, errors, style, warnings):
                     warnings.append(
                         f"{path}.pattern.{drum}: silent in style 'ek001'.")
                 events.append(event)
-    return events
+    return events, repeat * row_len / steps
+
+
+def _song_end_beat(canonical_tracks, pattern_ends, bpm) -> float:
+    """Last sounding beat: event ends and full pattern lengths.
+
+    Instrument events end at beat+beats, drum hits get a short
+    0.25-beat tail (as in the renderer), SFX end after their
+    (pitch-scaled) duration. Patterns count their full length
+    including trailing rests.
+    """
+    seconds_per_beat = 60.0 / bpm
+    end = max(pattern_ends, default=0.0)
+    for track in canonical_tracks:
+        for event in track["events"]:
+            if track["type"] == "instrument":
+                end = max(end, event["beat"] + event["beats"])
+            elif track["type"] == "sfx":
+                seconds = catalog.marbletone_extras.sfx_duration(
+                    event["sfx"], event["params"],
+                    pitch=event.get("pitch", 0.0))
+                end = max(end, event["beat"] + seconds / seconds_per_beat)
+            else:
+                end = max(end, event["beat"] + 0.25)
+    return end
+
+
+def _validate_sections(data, canonical_tracks, pattern_ends, bpm,
+                       errors, warnings) -> list[dict]:
+    """Optional readable structure list (metadata, no sound change).
+
+    Sections count 1-based bars at BEATS_PER_BAR beats per bar.
+    They must be sorted by start_bar, must not overlap and must not
+    reach beyond the song's last bar (the final partial bar counts
+    as a full bar). Gaps between sections are allowed but warned
+    about, so an incomplete structure list is visible, not silent.
+    """
+    if "sections" not in data:
+        return []
+    raw = data["sections"]
+    if not isinstance(raw, list) or not raw:
+        errors.append("song.sections: non-empty list required")
+        return []
+    sections = []
+    for i, section in enumerate(raw):
+        path = f"sections[{i}]"
+        if not isinstance(section, dict):
+            errors.append(f"{path}: section must be a mapping")
+            continue
+        _check_unknown_keys(section, SECTION_KEYS, path, errors)
+        name = section.get("name")
+        if not isinstance(name, str) or not name.strip():
+            errors.append(f"{path}.name: non-empty string required")
+            name = f"Section {i + 1}"
+        values = {}
+        for key in ("start_bar", "bars"):
+            value = section.get(key)
+            if isinstance(value, bool) or not isinstance(value, int) \
+                    or value < 1:
+                errors.append(
+                    f"{path}.{key}: integer >= 1 required, got {value!r}")
+                value = 1
+            values[key] = value
+        start_beat = (values["start_bar"] - 1) * BEATS_PER_BAR
+        sections.append({
+            "name": name.strip(),
+            "start_bar": values["start_bar"],
+            "bars": values["bars"],
+            "start_beat": float(start_beat),
+            "end_beat": float(start_beat + values["bars"] * BEATS_PER_BAR),
+        })
+    for i in range(1, len(sections)):
+        prev, cur = sections[i - 1], sections[i]
+        if cur["start_bar"] < prev["start_bar"]:
+            errors.append(
+                f"sections[{i}].start_bar: sections must be sorted by "
+                f"start_bar ({cur['name']!r} starts at bar "
+                f"{cur['start_bar']}, after {prev['name']!r} at bar "
+                f"{prev['start_bar']})")
+        elif cur["start_beat"] < prev["end_beat"]:
+            errors.append(
+                f"sections[{i}].start_bar: {cur['name']!r} (bar "
+                f"{cur['start_bar']}) overlaps {prev['name']!r} "
+                f"(bars {prev['start_bar']}-"
+                f"{prev['start_bar'] + prev['bars'] - 1})")
+        elif cur["start_beat"] > prev["end_beat"]:
+            gap_from = prev["start_bar"] + prev["bars"]
+            warnings.append(
+                f"sections: gap between {prev['name']!r} and "
+                f"{cur['name']!r} - bars {gap_from}-"
+                f"{cur['start_bar'] - 1} are not covered by any section.")
+    if sections and sections[0]["start_bar"] > 1:
+        warnings.append(
+            f"sections: bars 1-{sections[0]['start_bar'] - 1} before "
+            f"{sections[0]['name']!r} are not covered by any section.")
+    if bpm and not errors:
+        end_beat = _song_end_beat(canonical_tracks, pattern_ends, bpm)
+        # The final partial bar counts as a full bar.
+        last_bar = max(1, -(-end_beat // BEATS_PER_BAR))
+        for i, section in enumerate(sections):
+            last_section_bar = section["start_bar"] + section["bars"] - 1
+            if last_section_bar > last_bar:
+                errors.append(
+                    f"sections[{i}]: {section['name']!r} ends at bar "
+                    f"{last_section_bar}, but the song ends at bar "
+                    f"{int(last_bar)} (beat {end_beat:g})")
+    return sections
 
 
 def validate_song(data: dict) -> tuple[dict, list[str]]:
@@ -337,6 +449,7 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
         tracks_raw = []
 
     canonical_tracks = []
+    pattern_ends = []
     seen_names = set()
     for ti, track in enumerate(tracks_raw):
         path = f"tracks[{ti}]"
@@ -396,8 +509,10 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
                 style = "pop"
             canonical["style"] = style
             if "pattern" in track:
-                canonical["events"].extend(_expand_pattern(
-                    track, path, errors, style, warnings))
+                pattern_events, pattern_end = _expand_pattern(
+                    track, path, errors, style, warnings)
+                canonical["events"].extend(pattern_events)
+                pattern_ends.append(pattern_end)
             elif "steps_per_beat" in track or "repeat" in track:
                 errors.append(
                     f"{path}: steps_per_beat/repeat only allowed "
@@ -425,10 +540,13 @@ def validate_song(data: dict) -> tuple[dict, list[str]]:
         canonical["events"].sort(key=lambda e: e["beat"])
         canonical_tracks.append(canonical)
 
+    sections = _validate_sections(data, canonical_tracks, pattern_ends,
+                                  bpm, errors, warnings)
     if errors:
         raise SongValidationError(errors)
     canonical_song = {"title": title, "bpm": bpm, "seed": seed,
                       "sample_rate": catalog.SAMPLE_RATE,
+                      "sections": sections,
                       "tracks": canonical_tracks}
     return canonical_song, warnings
 
@@ -445,10 +563,31 @@ def song_schema() -> dict:
             "title": {"type": "string", "minLength": 1},
             "bpm": {"type": "number", "minimum": 30, "maximum": 300},
             "seed": {"type": "integer", "minimum": 0, "default": 1},
+            "sections": {
+                "type": "array", "minItems": 1,
+                "description": "Optional readable structure list "
+                               "(metadata only, no sound change). "
+                               "1-based bars, 4 beats per bar, sorted "
+                               "by start_bar, no overlaps, not beyond "
+                               "the song's last bar; gaps are warnings.",
+                "items": {"$ref": "#/definitions/section"}},
             "tracks": {"type": "array", "minItems": 1,
                        "items": {"$ref": "#/definitions/track"}},
         },
         "definitions": {
+            "section": {
+                "type": "object", "additionalProperties": False,
+                "required": ["name", "start_bar", "bars"],
+                "properties": {
+                    "name": {"type": "string", "minLength": 1},
+                    "start_bar": {"type": "integer", "minimum": 1,
+                                  "description": "First bar of the "
+                                                 "section, 1-based"},
+                    "bars": {"type": "integer", "minimum": 1,
+                             "description": "Length in bars "
+                                            "(4 beats per bar)"},
+                },
+            },
             "note": {
                 "description": "Note name such as C4/F#3/Bb2 or MIDI 0-127",
                 "anyOf": [

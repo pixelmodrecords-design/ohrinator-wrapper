@@ -8,6 +8,10 @@
 title: Cat and SFX Pitch
 bpm: 96
 seed: 19
+sections:
+  - {name: Cat melody, start_bar: 1, bars: 5}
+  - {name: SFX pitch ladders, start_bar: 6, bars: 2}
+  - {name: Finale, start_bar: 8, bars: 1}
 tracks:
   - name: Cat
     type: instrument

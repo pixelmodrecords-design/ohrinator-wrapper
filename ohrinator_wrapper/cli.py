@@ -70,8 +70,12 @@ def cmd_validate(args) -> int:
     for warning in warnings:
         print(f"Warning: {warning}", file=sys.stderr)
     events = sum(len(t["events"]) for t in canonical["tracks"])
+    sections = canonical.get("sections", [])
+    section_note = (f", {len(sections)} sections "
+                    f"({', '.join(sec['name'] for sec in sections)})"
+                    if sections else "")
     print(f"OK: '{canonical['title']}' – {len(canonical['tracks'])} tracks, "
-          f"{events} events, {canonical['bpm']:g} BPM, "
+          f"{events} events{section_note}, {canonical['bpm']:g} BPM, "
           f"seed {canonical['seed']}")
     if args.canonical:
         _dump(canonical, args.canonical)
