@@ -992,6 +992,52 @@ class TestPromptBuilderSync(unittest.TestCase):
         self.assertIn("start_bar: ", self.html)
         self.assertIn("title, bpm, seed, sections, tracks", self.html)
 
+    def test_structure_templates_present(self):
+        for template_id in ("pop_standard", "pop_extended",
+                            "theme_variations", "aaa", "blues12",
+                            "head_solos", "funk_vamp", "build_drop",
+                            "chiptune_loop", "ambient_flow"):
+            self.assertIn('id:"%s"' % template_id, self.html)
+        for name in ("Pop/Rock Standard", "Pop/Rock Extended",
+                     "Theme and Variations", "AAA (Strophic)",
+                     "12-Bar Blues", "Jazz/Bossa Head & Solos",
+                     "Funk Vamp", "Electronic Build & Drop",
+                     "Chiptune Loop", "Ambient Flow"):
+            self.assertIn(name, self.html)
+        # Dropdown + per-element checkboxes + warning line.
+        self.assertIn('id="structureTemplate"', self.html)
+        self.assertIn('id="structureElements"', self.html)
+        self.assertIn('id="structureWarning"', self.html)
+        self.assertIn("At least one structure element", self.html)
+
+    def test_structure_genre_suggestions_and_dirty_flag(self):
+        for mapping in ('"Pop",        structure:"pop_standard"',
+                        '"Rock",       structure:"pop_standard"',
+                        '"Funk",       structure:"funk_vamp"',
+                        '"Jazz",       structure:"head_solos"',
+                        '"Bossa Nova", structure:"head_solos"',
+                        '"House",      structure:"build_drop"',
+                        '"Techno",     structure:"build_drop"',
+                        '"Chiptune",   structure:"chiptune_loop"',
+                        '"Ballad",     structure:"aaa"',
+                        '"Ambient",    structure:"ambient_flow"'):
+            self.assertIn(mapping, self.html)
+        # A manually chosen structure survives genre switches.
+        self.assertIn("if (!state.dirty.structure)", self.html)
+        self.assertIn("state.dirty.structure = true", self.html)
+
+    def test_structure_allocation_is_musical_not_proportional(self):
+        # The old proportional split (Intro 3 / Verse 9 / Chorus 9) is gone.
+        self.assertNotIn("function structureFor", self.html)
+        self.assertNotIn("Math.round(bars / 8)", self.html)
+        self.assertNotIn("Suggested structure", self.html)
+        # Musical allocation: element kinds, 4-bar chunks, 2-bar steps,
+        # 12-bar blues blocks with the I-IV-V hint in the prompt.
+        self.assertIn("const STRUCTURE_TEMPLATES", self.html)
+        self.assertIn("function allocateStructure", self.html)
+        self.assertIn("12-bar blues progression", self.html)
+        self.assertIn('"- Song structure (" + tpl.name + "): "', self.html)
+
     def test_builder_is_self_contained(self):
         # No external resources: the page must work offline via file://.
         self.assertNotRegex(self.html, r"https?://")

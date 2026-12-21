@@ -51,6 +51,12 @@
   .inst code{color:var(--muted);font-size:.78rem}
   .star{color:var(--accent)}
   .hidden{display:none}
+  .struct{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .struct label{display:flex;gap:6px;align-items:center;background:var(--panel2);
+    border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer}
+  .struct label.off{opacity:.45}
+  .struct .bars{color:var(--accent);font-weight:700}
+  .warn{color:var(--accent);margin:10px 0 0}
   #prompt{min-height:300px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem}
   .primary{background:var(--accent);color:#1a1405;border:0;border-radius:10px;padding:12px 20px;
     font-size:1rem;font-weight:700;cursor:pointer}
@@ -62,7 +68,7 @@
 <body>
 <header>
   <h1>Ohrinator Wrapper <span class="cat">Prompt Builder</span></h1>
-  <p>Pick a genre, mood, tempo, length and instruments – this page builds a ready-to-paste
+  <p>Pick a genre, mood, tempo, length, song structure and instruments – this page builds a ready-to-paste
      prompt for an LLM that composes with the Ohrinator Wrapper package
      (49 instruments, 11 drum voices in 6 styles, 14 SFX).
      Works offline, nothing is sent anywhere.</p>
@@ -96,10 +102,17 @@
         <button type="button" id="barsMinus" aria-label="Fewer bars">−</button>
         <button type="button" id="barsPlus" aria-label="More bars">+</button>
       </span>
-      <span class="big"><span id="barsVal">16</span> bars</span>
+      <span class="big"><span id="barsVal">32</span> bars</span>
       <span class="muted" id="duration"></span>
     </div>
+    <div class="row" style="margin-top:14px">
+      <label for="structureTemplate">Song structure</label>
+      <select id="structureTemplate"></select>
+      <span class="muted">genre suggests a template; uncheck elements to drop them</span>
+    </div>
+    <div class="struct" id="structureElements"></div>
     <p class="muted" id="structure" style="margin:10px 0 0"></p>
+    <p class="warn hidden" id="structureWarning" role="status"></p>
   </section>
 
   <section>
@@ -160,16 +173,16 @@ const DRUM_STYLES = ["pop", "rock", "jazz", "bossanova", "techno", "ek001"];
 const SFX = [{"id": "pop", "description": "Burst: noise pop with falling sine"}, {"id": "collect_blip", "description": "Rising double blip (620/930 Hz)"}, {"id": "magnet_whirr", "description": "Magnet whirr, 90 Hz with vibrato"}, {"id": "high_tom", "description": "High tom, pitch falls from 260 Hz"}, {"id": "scare", "description": "High squeak with vibrato"}, {"id": "super_end", "description": "Falling glide (superpower fizzles out)"}, {"id": "wall_tick", "description": "Short wall tick (1050/2600 Hz)"}, {"id": "regrow_chime", "description": "Soft bell at the given frequency"}, {"id": "explosion_puff", "description": "Filtered noise puff with bass thump"}, {"id": "super_launch", "description": "Rising launch sweep with noise"}, {"id": "fanfare", "description": "Victory fanfare (major scale from root, default F3)"}, {"id": "miss", "description": "Falling miss tone"}, {"id": "tone", "description": "Game SFX (called from outside): sine + octave, decay"}, {"id": "bass_fart", "description": "Game SFX (called from outside): wobbling bass"}];
 
 const GENRES = [
-  {name:"Pop",        bpm:104, drums:"pop",       sfx:"sparing", core:["piano","electric_bass","clean_guitar","strings"]},
-  {name:"Rock",       bpm:124, drums:"rock",      sfx:"none",    core:["rock_guitar","electric_bass","organ","clean_guitar"]},
-  {name:"Funk",       bpm:104, drums:"pop",       sfx:"sparing", core:["rhodes","electric_bass","clean_guitar","synth_lead","saxophone"]},
-  {name:"Jazz",       bpm:96,  drums:"jazz",      sfx:"none",    core:["rhodes","contrabass","piano","saxophone"]},
-  {name:"Bossa Nova", bpm:84,  drums:"bossanova", sfx:"none",    core:["bossa_guitar","contrabass","rhodes","flute"]},
-  {name:"House",      bpm:123, drums:"pop",       sfx:"sparing", core:["synth_chords","synth_bass","synth_pluck","electric_piano"]},
-  {name:"Techno",     bpm:132, drums:"techno",    sfx:"sparing", core:["techno_synth","acid_synth","synth_bass","legacy_pad"]},
-  {name:"Chiptune",   bpm:140, drums:"ek001",     sfx:"playful", core:["chip_synth","chip_bass","chip_keys","ek001_music_box"]},
-  {name:"Ballad",     bpm:72,  drums:"pop",       sfx:"none",    core:["piano","strings","contrabass","violin_bowed"]},
-  {name:"Ambient",    bpm:70,  drums:"none",      sfx:"sparing", core:["legacy_pad","electronic_strings","electric_piano","mt70_chorus"]}
+  {name:"Pop",        structure:"pop_standard",        bpm:104, drums:"pop",       sfx:"sparing", core:["piano","electric_bass","clean_guitar","strings"]},
+  {name:"Rock",       structure:"pop_standard",       bpm:124, drums:"rock",      sfx:"none",    core:["rock_guitar","electric_bass","organ","clean_guitar"]},
+  {name:"Funk",       structure:"funk_vamp",       bpm:104, drums:"pop",       sfx:"sparing", core:["rhodes","electric_bass","clean_guitar","synth_lead","saxophone"]},
+  {name:"Jazz",       structure:"head_solos",       bpm:96,  drums:"jazz",      sfx:"none",    core:["rhodes","contrabass","piano","saxophone"]},
+  {name:"Bossa Nova", structure:"head_solos", bpm:84,  drums:"bossanova", sfx:"none",    core:["bossa_guitar","contrabass","rhodes","flute"]},
+  {name:"House",      structure:"build_drop",      bpm:123, drums:"pop",       sfx:"sparing", core:["synth_chords","synth_bass","synth_pluck","electric_piano"]},
+  {name:"Techno",     structure:"build_drop",     bpm:132, drums:"techno",    sfx:"sparing", core:["techno_synth","acid_synth","synth_bass","legacy_pad"]},
+  {name:"Chiptune",   structure:"chiptune_loop",   bpm:140, drums:"ek001",     sfx:"playful", core:["chip_synth","chip_bass","chip_keys","ek001_music_box"]},
+  {name:"Ballad",     structure:"aaa",     bpm:72,  drums:"pop",       sfx:"none",    core:["piano","strings","contrabass","violin_bowed"]},
+  {name:"Ambient",    structure:"ambient_flow",    bpm:70,  drums:"none",      sfx:"sparing", core:["legacy_pad","electronic_strings","electric_piano","mt70_chorus"]}
 ];
 const MOODS = [
   {name:"happy",       extra:["xylophone","clean_guitar","casio_honky_tonk"]},
@@ -184,11 +197,136 @@ const MOODS = [
   {name:"spooky",      extra:["church_bells","legacy_pad","mt70_jazz_organ_1"]}
 ];
 
+/* Structure templates: named section layouts with musical bar allocation.
+   Element kinds carry a minimum, a weight and a soft cap; bars are handed
+   out in 4-bar chunks to main parts and 2-bar steps to small parts, so
+   section lengths stay musical (2/4/8/12) instead of proportional. */
+const ELEMENT_KINDS = {
+  intro:     {min:2, weight:1, cap:4},
+  outro:     {min:2, weight:1, cap:4},
+  break:     {min:2, weight:1, cap:4},
+  build:     {min:4, weight:2, cap:8},
+  breakdown: {min:4, weight:2, cap:8},
+  main:      {min:4, weight:2, cap:12},
+  hook:      {min:4, weight:3, cap:12}
+};
+const el = (name, kind) => ({name, kind: kind || "main"});
+const STRUCTURE_TEMPLATES = [
+  {id:"pop_standard", name:"Pop/Rock Standard", elements:[
+    el("Intro","intro"), el("Verse"), el("Chorus","hook"),
+    el("Instrumental Break","break"), el("Verse"), el("Chorus","hook"),
+    el("Outro","outro")]},
+  {id:"pop_extended", name:"Pop/Rock Extended", elements:[
+    el("Intro","intro"), el("Verse"), el("Chorus","hook"), el("Verse"),
+    el("Chorus","hook"), el("Solo"), el("Bridge"), el("Chorus","hook"),
+    el("Outro","outro")]},
+  {id:"theme_variations", name:"Theme and Variations", elements:[
+    el("Theme","hook"), el("Variation 1"), el("Variation 2"),
+    el("Variation 3"), el("Outro","outro")]},
+  {id:"aaa", name:"AAA (Strophic)", elements:[
+    el("Verse 1"), el("Instrumental Break","break"), el("Verse 2"),
+    el("Instrumental Break","break"), el("Verse 3"), el("Outro","outro")],
+   defaultOff:[1,3]},
+  {id:"blues12", name:"12-Bar Blues", blues:true, elements:[]},
+  {id:"head_solos", name:"Jazz/Bossa Head & Solos", elements:[
+    el("Intro","intro"), el("Theme","hook"), el("Solo"), el("Theme","hook"),
+    el("Solo"), el("Theme","hook"), el("Outro","outro")]},
+  {id:"funk_vamp", name:"Funk Vamp", elements:[
+    el("Intro","intro"), el("Groove","hook"), el("Break","break"),
+    el("Groove","hook"), el("Solo"), el("Groove","hook"), el("Outro","outro")]},
+  {id:"build_drop", name:"Electronic Build & Drop", elements:[
+    el("Intro","intro"), el("Build","build"), el("Drop","hook"),
+    el("Breakdown","breakdown"), el("Build","build"), el("Drop","hook"),
+    el("Outro","outro")]},
+  {id:"chiptune_loop", name:"Chiptune Loop", elements:[
+    el("Intro","intro"), el("Loop A","hook"), el("Loop B"), el("Loop A","hook"),
+    el("Outro","outro")]},
+  {id:"ambient_flow", name:"Ambient Flow", elements:[
+    el("Intro","intro"), el("Theme","hook"), el("Variation"), el("Outro","outro")]}
+];
+const templateById = id =>
+  STRUCTURE_TEMPLATES.find(t => t.id === id) || STRUCTURE_TEMPLATES[0];
+function templateElements(tpl, bars){
+  if (!tpl.blues) return tpl.elements;
+  const count = Math.max(1, Math.min(5, Math.round(bars / 12)));
+  return Array.from({length:count}, (_, i) =>
+    ({name:"Chorus " + (i + 1) + " (12-bar)", kind:"hook"}));
+}
+function allocateStructure(tpl, elements, disabled, targetBars){
+  const active = elements.map((e, i) => ({...e, index:i}))
+    .filter(e => !disabled.has(e.index));
+  if (tpl.blues){
+    const parts = active.map(e => [e.name, 12, e.index]);
+    return {parts, total:parts.length * 12,
+            warning: parts.length * 12 === targetBars ? "" :
+              "12-bar blues rounds the length to " + (parts.length * 12) +
+              " bars (whole 12-bar choruses)."};
+  }
+  const alloc = active.map(e => ELEMENT_KINDS[e.kind].min);
+  const minTotal = alloc.reduce((a, b) => a + b, 0);
+  let warning = "";
+  if (targetBars < minTotal){
+    warning = "Length is too short for the active structure elements – " +
+      "using the minimum of " + minTotal + " bars. Increase the length " +
+      "or uncheck elements.";
+  }
+  let remaining = Math.max(0, targetBars - minTotal);
+  const pick = (kinds, chunk, respectCap, preferHook) => {
+    let best = -1, bestScore = Infinity;
+    active.forEach((e, i) => {
+      const k = ELEMENT_KINDS[e.kind];
+      if (!kinds.includes(e.kind)) return;
+      if (respectCap && alloc[i] + chunk > k.cap) return;
+      const score = alloc[i] / k.weight;
+      const tie = Math.abs(score - bestScore) < 1e-9;
+      const hookWins = preferHook && best >= 0 &&
+        e.kind === "hook" && active[best].kind !== "hook";
+      if (score < bestScore - 1e-9 || (tie && (hookWins ||
+          (preferHook && e.kind === active[best].kind && i > best)))){
+        best = i; bestScore = score;
+      }
+    });
+    return best;
+  };
+  const mainKinds = ["main", "hook"];
+  const smallKinds = ["intro", "outro", "break", "build", "breakdown"];
+  while (remaining >= 4){
+    let i = pick(mainKinds, 4, true, true);
+    if (i < 0) i = pick(["build", "breakdown"], 4, true);
+    if (i < 0) break;
+    alloc[i] += 4; remaining -= 4;
+  }
+  while (remaining >= 2){
+    let i = pick(smallKinds, 2, true);
+    if (i < 0) break;
+    alloc[i] += 2; remaining -= 2;
+  }
+  while (remaining >= 4){
+    const i = pick(mainKinds, 4, false, true);
+    if (i < 0) break;
+    alloc[i] += 4; remaining -= 4;
+  }
+  while (remaining >= 2){
+    const i = pick([...mainKinds, ...smallKinds], 2, false);
+    if (i < 0) break;
+    alloc[i] += 2; remaining -= 2;
+  }
+  const parts = active.map((e, i) => [e.name, alloc[i], e.index]);
+  return {parts, total:parts.reduce((a, p) => a + p[1], 0), warning};
+}
+function currentStructure(){
+  const tpl = templateById(state.structure);
+  const elements = templateElements(tpl, state.bars);
+  const result = allocateStructure(tpl, elements, state.structureOff, state.bars);
+  return {tpl, elements, ...result};
+}
+
 const state = {
-  genre: GENRES[0], moods: new Set(), tempo: 104, bars: 16, barStep: 4,
+  genre: GENRES[0], moods: new Set(), tempo: 104, bars: 32, barStep: 4,
   instruments: new Set(GENRES[0].core), drums: "pop", sfx: "sparing",
-  target: "package",
-  dirty: {tempo:false, drums:false, sfx:false, instruments:false}
+  target: "package", structure: GENRES[0].structure,
+  structureOff: new Set(templateById(GENRES[0].structure).defaultOff || []),
+  dirty: {tempo:false, drums:false, sfx:false, instruments:false, structure:false}
 };
 const $ = id => document.getElementById(id);
 const labelOf = id => (INSTRUMENTS.find(i => i.id === id) || {}).label || id;
@@ -250,16 +388,44 @@ function renderInstruments(){
   });
   $("instCount").textContent = state.instruments.size;
 }
-function structureFor(bars){
-  if (bars <= 4) return [["Main part", bars]];
-  const intro = Math.max(2, Math.round(bars / 8));
-  const outro = intro;
-  let rest = bars - intro - outro;
-  const verse = Math.ceil(rest / 2), chorus = rest - verse;
-  const parts = [["Intro", intro], ["Verse", verse]];
-  if (chorus > 0) parts.push(["Chorus", chorus]);
-  parts.push(["Outro", outro]);
-  return parts;
+function renderStructureElements(){
+  const {elements, parts} = currentStructure();
+  const barsOf = {};
+  parts.forEach(p => { barsOf[p[2]] = p[1]; });
+  const wrap = $("structureElements");
+  wrap.replaceChildren(...elements.map((e, i) => {
+    const lab = document.createElement("label");
+    const off = state.structureOff.has(i);
+    if (off) lab.className = "off";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !off;
+    cb.addEventListener("change", () => {
+      if (!cb.checked &&
+          elements.length - state.structureOff.size <= 1){
+        cb.checked = true;
+        $("structureWarning").textContent =
+          "At least one structure element must stay active.";
+        $("structureWarning").classList.remove("hidden");
+        return;
+      }
+      cb.checked ? state.structureOff.delete(i) : state.structureOff.add(i);
+      state.dirty.structure = true;
+      renderStructureElements(); update();
+    });
+    const txt = document.createElement("span");
+    txt.textContent = e.name + " ";
+    const bars = document.createElement("span");
+    bars.className = "bars";
+    bars.textContent = off ? "" : barsOf[i];
+    lab.append(cb, txt, bars);
+    return lab;
+  }));
+}
+function setStructureTemplate(id){
+  state.structure = id;
+  state.structureOff = new Set(templateById(id).defaultOff || []);
+  $("structureTemplate").value = id;
+  renderStructureElements();
 }
 function applyGenre(g){
   state.genre = g;
@@ -267,6 +433,7 @@ function applyGenre(g){
   if (!state.dirty.drums){ state.drums = g.drums; $("drumStyle").value = g.drums; }
   if (!state.dirty.sfx) setSfx(g.sfx);
   if (!state.dirty.instruments) state.instruments = new Set(g.core);
+  if (!state.dirty.structure) setStructureTemplate(g.structure);
   renderGenres(); renderInstruments(); update();
 }
 function setSfx(level){
@@ -281,9 +448,9 @@ function snapBars(){
 function buildPrompt(){
   const inst = [...state.instruments];
   const moods = [...state.moods];
-  const secs = state.bars * 4 * 60 / state.tempo;
+  const {tpl, parts, total} = currentStructure();
+  const secs = total * 4 * 60 / state.tempo;
   const dur = Math.floor(secs / 60) + ":" + String(Math.round(secs % 60)).padStart(2, "0");
-  const parts = structureFor(state.bars);
   const structure = parts.map(p => p[0] + " " + p[1]).join(" · ");
   let nextBar = 1;
   const sectionLines = parts.map(p => {
@@ -299,7 +466,11 @@ function buildPrompt(){
   lines.push("- Genre: " + state.genre.name);
   if (moods.length) lines.push("- Mood: " + moods.join(", "));
   lines.push("- Tempo: " + state.tempo + " BPM");
-  lines.push("- Length: " + state.bars + " bars (about " + dur + " min), suggested structure: " + structure);
+  lines.push("- Length: " + total + " bars (about " + dur + " min)");
+  lines.push("- Song structure (" + tpl.name + "): " + structure);
+  if (tpl.blues)
+    lines.push("- Harmony: 12-bar blues progression per chorus " +
+      "(I-I-I-I / IV-IV-I-I / V-IV-I-I or a variation)");
   lines.push("- Write exactly this sections list into the YAML (readable structure, 1-based bars, 4 beats per bar):");
   lines.push("sections:");
   sectionLines.forEach(l => lines.push(l));
@@ -348,15 +519,29 @@ function update(){
   snapBars();
   $("tempoVal").textContent = state.tempo;
   $("barsVal").textContent = state.bars;
-  const secs = state.bars * 4 * 60 / state.tempo;
+  const {parts, total, warning} = currentStructure();
+  const secs = total * 4 * 60 / state.tempo;
   $("duration").textContent = "≈ " + Math.floor(secs / 60) + ":" +
     String(Math.round(secs % 60)).padStart(2, "0") + " min";
-  $("structure").textContent = "Suggested structure: " +
-    structureFor(state.bars).map(p => p[0] + " " + p[1]).join(" · ");
+  $("structure").textContent = "Structure: " +
+    parts.map(p => p[0] + " " + p[1]).join(" · ") +
+    "  (" + total + " bars)";
+  const warn = $("structureWarning");
+  warn.textContent = warning;
+  warn.classList.toggle("hidden", !warning);
+  renderStructureElements();
   $("prompt").value = buildPrompt();
 }
 
 /* Wire up controls */
+const structSel = $("structureTemplate");
+STRUCTURE_TEMPLATES.forEach(t => structSel.appendChild(new Option(t.name, t.id)));
+structSel.value = state.structure;
+structSel.addEventListener("change", () => {
+  state.dirty.structure = true;
+  setStructureTemplate(structSel.value);
+  update();
+});
 const drumSel = $("drumStyle");
 drumSel.appendChild(new Option("No drums", "none"));
 DRUM_STYLES.forEach(s => drumSel.appendChild(new Option(s, s)));
@@ -381,7 +566,7 @@ document.querySelectorAll("#sfxLevel button").forEach(b =>
 $("idea").addEventListener("input", update);
 $("instSearch").addEventListener("input", renderInstruments);
 $("resetLineup").addEventListener("click", () => {
-  state.dirty = {tempo:false, drums:false, sfx:false, instruments:false};
+  state.dirty = {tempo:false, drums:false, sfx:false, instruments:false, structure:false};
   applyGenre(state.genre);
 });
 document.querySelectorAll("#targets button").forEach(b =>
@@ -403,7 +588,8 @@ $("copyBtn").addEventListener("click", async () => {
   }
 });
 
-renderGenres(); renderMoods(); renderInstruments(); setSfx(state.sfx); update();
+renderGenres(); renderMoods(); renderInstruments(); setSfx(state.sfx);
+renderStructureElements(); update();
 </script>
 </body>
 </html>

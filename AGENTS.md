@@ -47,7 +47,11 @@ in the project folder, a standalone page (double-click / `file://`,
 offline, no server, no dependencies). It is also hosted publicly at
 https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html – give
 users that link when they do not have the package at hand. There the user picks genre,
-mood, tempo, length in bars (4/8/16-bar steps) and instruments from
+mood, tempo, length in bars (4/8/16-bar steps), a song-structure
+template (Pop/Rock Standard/Extended, Theme and Variations, AAA,
+12-Bar Blues, Jazz/Bossa Head & Solos, Funk Vamp, Electronic
+Build & Drop, Chiptune Loop, Ambient Flow – the genre suggests one,
+each element can be unchecked) and instruments from
 the full catalog – with suggested core line-ups per genre and
 mood-based extra suggestions – and gets a ready-to-paste prompt that
 they copy back into the conversation with you.
@@ -116,7 +120,7 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    examples, catalog appendix, limits and troubleshooting.
 9. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-10. `tests/test_wrapper.py` – the test suite (72 tests).
+10. `tests/test_wrapper.py` – the test suite (75 tests).
 11. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
 12. `pydroid_play.py` – launcher script for playback on the phone
@@ -566,7 +570,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 72 tests must be green, and the example songs must
+  All 75 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

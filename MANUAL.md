@@ -419,11 +419,12 @@ Choosing a genre suggests:
 
 - a tempo,
 - a drum style (or no drums for Ambient),
-- an SFX level, and
+- an SFX level,
+- a song-structure template (see step 3), and
 - a core instrument line-up.
 
 These are suggestions, not locks. If you manually changed tempo,
-drums, SFX level, or instruments, switching genre keeps your manual
+drums, SFX level, structure, or instruments, switching genre keeps your manual
 choices. The **Reset to genre suggestion** button clears those manual
 choices and reapplies the current genre suggestion.
 
@@ -451,26 +452,62 @@ Moods do not force instruments into the song. Matching extra
 instruments get a ★ marker in the instrument list so they are easy to
 spot and add deliberately.
 
-#### 3. Tempo and length
+#### 3. Tempo, length and song structure
 
 - **Tempo:** slider from 60 to 160 BPM. This is a builder range, not
   a format limit; YAML itself allows 30–300 BPM.
 - **Length steps:** choose 4-, 8-, or 16-bar steps, then use the
   minus/plus stepper. Length is snapped to the chosen step and
-  clamped between one step and 64 bars.
-- The page shows an approximate duration and a suggested structure.
-  Duration is bars × 4 beats at the chosen tempo, before render
-  ring-out.
+  clamped between one step and 64 bars (default 32).
+- **Song structure:** a dropdown of arrangement templates. The genre
+  suggests one (Pop/Rock → Pop/Rock Standard, Funk → Funk Vamp,
+  Jazz/Bossa Nova → Jazz/Bossa Head & Solos, House/Techno →
+  Electronic Build & Drop, Chiptune → Chiptune Loop, Ballad → AAA
+  (Strophic), Ambient → Ambient Flow); a manually chosen template
+  or element selection survives genre switches, like tempo and
+  drum style. The templates are:
 
-The suggested structure is deterministic:
+  | Template | Elements |
+  | --- | --- |
+  | Pop/Rock Standard | Intro · Verse · Chorus · Instrumental Break · Verse · Chorus · Outro |
+  | Pop/Rock Extended | Intro · Verse · Chorus · Verse · Chorus · Solo · Bridge · Chorus · Outro |
+  | Theme and Variations | Theme · Variation 1 · Variation 2 · Variation 3 · Outro |
+  | AAA (Strophic) | Verse 1 · Verse 2 · Verse 3 · Outro (instrumental breaks optional, off by default) |
+  | 12-Bar Blues | whole 12-bar choruses, count follows the length |
+  | Jazz/Bossa Head & Solos | Intro · Theme · Solo · Theme · Solo · Theme · Outro |
+  | Funk Vamp | Intro · Groove · Break · Groove · Solo · Groove · Outro |
+  | Electronic Build & Drop | Intro · Build · Drop · Breakdown · Build · Drop · Outro |
+  | Chiptune Loop | Intro · Loop A · Loop B · Loop A · Outro |
+  | Ambient Flow | Intro · Theme · Variation · Outro |
 
-- Up to 4 bars: one “Main part”.
-- Longer songs: Intro and Outro of `max(2, round(bars / 8))` bars
-  each, with the remaining bars split into Verse and Chorus.
+- **Element checkboxes:** every element occurrence can be unchecked
+  individually (for example the second Verse off, the Bridge on);
+  at least one element must stay active. The number next to each
+  element is its allocated bar count.
+- The page shows an approximate duration and the live structure,
+  e.g. “Structure: Intro 4 · Verse 12 · Chorus 12 · Instrumental
+  Break 4 · Verse 12 · Chorus 16 · Outro 4 (64 bars)”. Duration is
+  bars × 4 beats at the chosen tempo, before render ring-out.
 
-The generated prompt contains that structure as an exact `sections`
-list with cumulative 1-based `start_bar` values. The LLM is told to
-write that list into the YAML as-is.
+Bar allocation is musical, not proportional: Intro/Outro/Break get
+2–4 bars, Build/Breakdown 4–8, main parts (Verse, Chorus, Theme,
+Solo, Groove, Drop, Loop, Variation, Bridge) start at 4 and grow in
+4-bar chunks weighted towards hooks (Chorus/Theme/Drop/Groove), so
+section lengths stay in 2/4/8/12/16-bar blocks and sum exactly to
+the chosen length. Two exceptions are shown as a warning instead of
+producing crooked numbers:
+
+- **12-Bar Blues** rounds the length to whole 12-bar choruses
+  (64 bars → 60), and the prompt adds the I–IV–V progression hint
+  (I-I-I-I / IV-IV-I-I / V-IV-I-I or a variation).
+- If the length is shorter than the active elements' minimum, the
+  minimum distribution is used and the page warns to increase the
+  length or uncheck elements.
+
+The generated prompt names the template, lists the structure, and
+contains it as an exact `sections` list with cumulative 1-based
+`start_bar` values. The LLM is told to write that list into the
+YAML as-is.
 
 #### 4. Instruments
 
@@ -526,7 +563,8 @@ is unavailable, the page selects the prompt text so it can be copied
 manually.
 
 A generated prompt contains, in order: genre, moods if any, tempo,
-length and approximate duration, suggested structure, the exact
+length and approximate duration, the structure template and its
+section list (plus the blues progression hint for 12-Bar Blues), the exact
 `sections` list, selected instruments with labels, drum instruction,
 SFX instruction, your idea if given, conditional instrument notes,
 and the target-specific workflow or format rules.
@@ -1411,7 +1449,7 @@ Run the suite from the package folder:
 python -m unittest discover -s tests -v
 ```
 
-The suite currently contains **72 tests** and needs no extra test
+The suite currently contains **75 tests** and needs no extra test
 framework. It covers:
 
 - catalog counts and unique instrument IDs,
@@ -1423,7 +1461,8 @@ framework. It covers:
 - MarbleTone extras, SFX pitch semantics, and Additive Meow,
 - playback backends, generated files, preview validation, and
   `pydroid_play.py`,
-- prompt-builder catalog sync and self-containment,
+- prompt-builder catalog sync, structure templates and
+  self-containment,
 - validation of every example YAML,
 - `render_all.py` inbox behavior,
 - CLI exit codes,

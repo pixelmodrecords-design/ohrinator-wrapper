@@ -151,7 +151,12 @@ server and no dependencies.
 Pick one of 10 genres (sets tempo, drum style and a suggested core
 line-up), any number of moods (matching extra instruments get a ★),
 tempo (60–160 BPM), length in bars in 4/8/16-bar steps with duration
-estimate and structure suggestion, and any of the 49 catalog
+estimate, a song-structure template (Pop/Rock Standard/Extended,
+Theme and Variations, AAA (Strophic), 12-Bar Blues, Jazz/Bossa
+Head & Solos, Funk Vamp, Electronic Build & Drop, Chiptune Loop,
+Ambient Flow – suggested by the genre, every element individually
+uncheckable, bars allocated in musical 2/4/8/12-bar blocks instead
+of proportionally), and any of the 49 catalog
 instruments (grouped, searchable, freely added/removed). Add drum
 style, SFX level and your own idea, choose whether the prompt goes
 to an LLM with the package (validates and renders) or a chat LLM
@@ -380,8 +385,8 @@ beats/times and warnings.
 python3 -m unittest discover -s tests -v
 ```
 
-72 tests. Checks catalog counts (49/8/6/14), that the prompt-builder
-and MANUAL.md catalog IDs stay in sync with `catalog.json`, that validation catches unknown
+75 tests. Checks catalog counts (49/8/6/14), that the prompt-builder
+structure templates and MANUAL.md catalog IDs stay in sync with `catalog.json`, that validation catches unknown
 instruments/drums/SFX/notes/keys and wrong ranges, the `sections`
 rules (sorted, no overlap, not beyond the song end, gaps warn,
 no sound change, report start times),
