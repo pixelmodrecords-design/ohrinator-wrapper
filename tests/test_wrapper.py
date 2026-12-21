@@ -6,6 +6,7 @@ import contextlib
 import copy
 import io
 import json
+import math
 import re
 import subprocess
 import sys
@@ -293,6 +294,24 @@ class TestMarbleToneExtras(unittest.TestCase):
             # Gain-calibrated: velocity-2 RMS mean around 0.085
             # (MIDI 60 close to it)
             self.assertLess(rms, 0.2, iid)
+
+    def test_mt70_instruments_in_tune(self):
+        # Regression guard: the MT70 Xylophone preset once used
+        # rate=1.6 and sounded +813 cents sharp. All four MT-70
+        # instruments must put their fundamental at the written
+        # pitch (A4 = 440 Hz here, tolerance +/-50 cents).
+        for iid in ("mt70_chorus", "mt70_jazz_organ_1",
+                    "mt70_wood_wind", "mt70_xylophone"):
+            sig = marbletone_extras.render_note(iid, 69, 1.0, 2)
+            window = sig[5000:30000]
+            spectrum = np.abs(np.fft.rfft(
+                window * np.hanning(len(window))))
+            peak_bin = int(np.argmax(spectrum))
+            left, center, right = spectrum[peak_bin - 1:peak_bin + 2]
+            offset = 0.5 * (left - right) / (left - 2 * center + right)
+            peak_hz = (peak_bin + offset) * 44100 / len(window)
+            cents = 1200 * math.log2(peak_hz / 440.0)
+            self.assertLessEqual(abs(cents), 50, (iid, peak_hz, cents))
 
     def test_velocity_curve_mt70_violin_casio(self):
         for iid in marbletone_extras.INSTRUMENTS:

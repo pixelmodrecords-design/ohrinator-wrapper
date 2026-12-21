@@ -187,7 +187,8 @@ def build_catalog() -> dict:
             "pitch +12 = raw sequence; resampling, duration scales.",
             "All 49 instruments are gain-calibrated to "
             "RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), "
-            "most recently PT-20 and Church Bells on 2026-12-19.",
+            "most recently MT70 Xylophone on 2026-12-21 "
+            "(retuned to written pitch, gain recalibrated).",
             "MarbleTone extras (6 instruments, 14 SFX) were extracted "
             "pygame-free; duplicates from the MarbleTone file were not "
             "taken over.",

@@ -1449,7 +1449,7 @@ Run the suite from the package folder:
 python -m unittest discover -s tests -v
 ```
 
-The suite currently contains **75 tests** and needs no extra test
+The suite currently contains **76 tests** and needs no extra test
 framework. It covers:
 
 - catalog counts and unique instrument IDs,
@@ -1458,7 +1458,8 @@ framework. It covers:
 - sections validation and render-report times,
 - deterministic rendering, normalization, gain calibration, drum
   styles, and all drum voices,
-- MarbleTone extras, SFX pitch semantics, and Additive Meow,
+- MarbleTone extras (including MT-70 tuning within ±50 cents),
+  SFX pitch semantics, and Additive Meow,
 - playback backends, generated files, preview validation, and
   `pydroid_play.py`,
 - prompt-builder catalog sync, structure templates and

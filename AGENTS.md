@@ -120,7 +120,7 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    examples, catalog appendix, limits and troubleshooting.
 9. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-10. `tests/test_wrapper.py` – the test suite (75 tests).
+10. `tests/test_wrapper.py` – the test suite (76 tests).
 11. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
 12. `pydroid_play.py` – launcher script for playback on the phone
@@ -570,7 +570,7 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 75 tests must be green, and the example songs must
+  All 76 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)

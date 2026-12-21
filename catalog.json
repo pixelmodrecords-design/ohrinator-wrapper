@@ -744,7 +744,7 @@
     "Style 'ek001' has only kick, snare, closed hat, and cowbell; rim/clap/tom/crash and open hat are silent there (warning).",
     "'meow_additive' (Additive Meow) is deterministic (seeded breath RNG) and gain-calibrated to RMS 0.085 like the other instruments.",
     "All 14 SFX play one octave lower by default and twice as long as the raw generator sequence (in-game sound, confirmed by ear by kptnnss 2026-12-19); tone/bass_fart are game SFX that were called from outside. SFX pitch (semitones -24..+24) is relative to that: pitch 0 = in-game sound, pitch +12 = raw sequence; resampling, duration scales.",
-    "All 49 instruments are gain-calibrated to RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), most recently PT-20 and Church Bells on 2026-12-19.",
+    "All 49 instruments are gain-calibrated to RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), most recently MT70 Xylophone on 2026-12-21 (retuned to written pitch, gain recalibrated).",
     "MarbleTone extras (6 instruments, 14 SFX) were extracted pygame-free; duplicates from the MarbleTone file were not taken over."
   ]
 }

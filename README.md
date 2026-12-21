@@ -385,7 +385,7 @@ beats/times and warnings.
 python3 -m unittest discover -s tests -v
 ```
 
-75 tests. Checks catalog counts (49/8/6/14), that the prompt-builder
+76 tests. Checks catalog counts (49/8/6/14), that the prompt-builder
 structure templates and MANUAL.md catalog IDs stay in sync with `catalog.json`, that validation catches unknown
 instruments/drums/SFX/notes/keys and wrong ranges, the `sections`
 rules (sorted, no overlap, not beyond the song end, gaps warn,
@@ -395,7 +395,8 @@ that every YAML under `examples/` (templates and the eight
 full songs in `examples/songs/`) validates, that `render_all.py`
 renders valid inbox YAMLs, reports broken ones without stopping,
 skips unchanged songs and re-renders changed ones,
-that all 6 new instruments and 14 SFX render audibly, the
+that all 6 new instruments and 14 SFX render audibly, that all four MT-70 instruments are in tune
+(fundamental within ±50 cents), the
 velocity curve takes effect on MT-70/Violin/Casio, SFX `pitch` scales
 duration (+12 half, −12 double) and at 0 delivers the in-game sound
 (one octave below the raw sequence, all 14 SFX),

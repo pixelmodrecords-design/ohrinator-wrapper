@@ -69,14 +69,15 @@ INSTRUMENTS = {
 
 # Measured 2026-12-19, mean RMS before gain (velocity 2, 0.5 s,
 # MIDI 48/60/72): Chorus 0.2239 / Jazz Organ 0.2438 / Wood Wind
-# 0.2804 / Xylophone 0.1635 / Casio 0.3170 / violin 0.4117.
+# 0.2804 / Casio 0.3170 / violin 0.4117. Xylophone re-measured
+# 2026-12-21 after retuning its preset rate 1.6 -> 1.0: 0.1650.
 # Gain = 0.085 / mean; after that velocity-2 mean 0.085, velocity-3
 # peaks 0.17-0.48 (below the engine's 0.72 headroom limit).
 OUTPUT_GAIN = {
     "mt70_chorus": 0.380,
     "mt70_jazz_organ_1": 0.349,
     "mt70_wood_wind": 0.303,
-    "mt70_xylophone": 0.520,
+    "mt70_xylophone": 0.515,
     "casio_honky_tonk": 0.268,
     "violin_bowed": 0.206,
 }
@@ -93,7 +94,7 @@ _MT70_PRESETS = {
                       "atk": .05, "dec": .4, "rate": 1.0},
     "Xylophone":     {"harms": [1, 2.76, 5.4, 8.9],
                       "amps": [1.0, .5, .25, .12],
-                      "atk": .002, "dec": .28, "rate": 1.6},
+                      "atk": .002, "dec": .28, "rate": 1.0},
 }
 
 
