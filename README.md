@@ -16,7 +16,9 @@ file map, quick start, song format, workflow checklist,
 conversation guide/dialogue tree, Pydroid specifics and limits.
 With it, an agent can get started right away without reading the code.
 
-**For humans:** open [prompt_builder.html](prompt_builder.html) in a
+**For humans:** use the prompt builder online at
+[https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html](https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html)
+or open [prompt_builder.html](prompt_builder.html) in a
 browser – a standalone prompt builder (offline, no server, no
 dependencies) where you pick genre, mood, tempo, length in bars and
 instruments from the full catalog and copy a ready-made prompt for
@@ -142,8 +144,10 @@ proof-slice/
 
 ## Prompt builder (for humans)
 
-`prompt_builder.html` is a single self-contained page – double-click
-it, it runs offline via `file://`, no server and no dependencies.
+`prompt_builder.html` is a single self-contained page. Use it online
+at [https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html](https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html),
+or double-click the local file – it runs offline via `file://`, no
+server and no dependencies.
 Pick one of 10 genres (sets tempo, drum style and a suggested core
 line-up), any number of moods (matching extra instruments get a ★),
 tempo (60–160 BPM), length in bars in 4/8/16-bar steps with duration

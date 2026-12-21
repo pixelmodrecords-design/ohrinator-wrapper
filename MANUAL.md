@@ -167,9 +167,10 @@ SFX IDs must come from `catalog.json`. Invented IDs fail validation.
   longer patterns, or additional drum tracks.
 - There is no MCP server or VS Code extension yet. They are parked
   until they prove worth building.
-- GitHub Pages is not enabled for the repository, so
-  `prompt_builder.html` is used locally from the cloned or unzipped
-  package, not from a public project URL.
+- The prompt builder is also hosted via GitHub Pages at
+  https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html
+  and can be used online without downloading the package; the local
+  file from the cloned or unzipped package works offline.
 
 ---
 
@@ -392,6 +393,10 @@ There are two prompt-builder surfaces with the same job:
   English page. Double-click it or open it via `file://`. It works
   offline, needs no server, sends nothing anywhere, and embeds the
   catalog data so it can run without reading `catalog.json`.
+- **The hosted prompt builder** at
+  https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html:
+  the same page served via GitHub Pages from the public repository,
+  for users who do not have the package downloaded.
 - **The owner's Muse Space “Ohrinator Wrapper-API”**: a personal
   dashboard in the owner's Muse app with a German prompt builder
   that mirrors the package. It is not part of the repository and is
@@ -1474,8 +1479,10 @@ Silent drift is a bug.
   playing the WAV depends on the device. On Android, the Run-button
   path is the proven one; terminal playback may fail for SDL/JNI
   reasons that have nothing to do with the song.
-- **GitHub Pages is not enabled.** The prompt builder is a local
-  file, not a hosted page.
+- **GitHub Pages hosts the prompt builder** at
+  https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html.
+  It is a static page from the public repository; rendering still
+  happens locally or in an LLM with the package.
 - **MCP and VS Code are parked.** No coding-agent interface beyond
   `AGENTS.md`, the CLI, and the files themselves is provided.
 - **No package version stamp workflow.** `catalog_version` in

@@ -44,7 +44,9 @@ Playback is always render-then-play, no real-time synthesis.
 
 This package ships a human-facing interface: **`prompt_builder.html`**
 in the project folder, a standalone page (double-click / `file://`,
-offline, no server, no dependencies). There the user picks genre,
+offline, no server, no dependencies). It is also hosted publicly at
+https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html – give
+users that link when they do not have the package at hand. There the user picks genre,
 mood, tempo, length in bars (4/8/16-bar steps) and instruments from
 the full catalog – with suggested core line-ups per genre and
 mood-based extra suggestions – and gets a ready-to-paste prompt that
@@ -52,6 +54,7 @@ they copy back into the conversation with you.
 
 **Offer this builder first.** When a user wants a new song and has
 not already specified everything, point them to `prompt_builder.html`
+(local file, or online at https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html)
 before asking your own round of questions: most users are not aware
 of how many options this package has (49 instruments, 6 drum styles,
 14 SFX), and the builder shows them all at a glance. Only skip the
