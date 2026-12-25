@@ -318,6 +318,122 @@ tracks:
 - **`generated/` folder:** `play`/`preview` put their WAVs there
   and do not delete them. `render` writes exactly to the `-o` path.
 
+## Playstyles: how an instrument plays, not just which one
+
+Choosing an instrument is only half the decision. The other half is its
+**playstyle**: how it phrases. If you only name an instrument, you will
+play your own default for it, and every song starts to sound alike. So for
+every track, decide instrument *and* playstyle, and say both when you
+present the song. Put the playstyle in the track name, e.g.
+`Saxophone (hymnic)`, so it stays visible in the YAML.
+
+These playstyles come from years of listening tests with these engines.
+They are defaults, not cages:
+
+- Where an instrument has exactly one playstyle per role, that is the
+  default. Deviate when the song asks for it, but as a decision, not by
+  accident.
+- Where several playstyles exist, genre sets the options and mood weights
+  the choice. A cheerful song weights clear, moving playstyles higher
+  without excluding sustained ones; a calm song the other way round.
+- Note length, articulation and sound length are three different things.
+  A short note can ring out; a long note can be played staccato in feel
+  through velocity and gaps.
+
+### Lead and accompaniment signatures
+
+- **Saxophone** — accompaniment: *mixed* (short answers, fills in the
+  gaps, stay out of the lead's way). Lead: *hymnic* — large, memorable
+  interval leaps, long carrying main notes, short connecting notes,
+  deliberate pauses, enough hold for the vibrato to arrive. Do not write
+  legato runs or staccato figures for it; other instruments do that better.
+- **Flute** — accompaniment: *light* (short, airy answer phrases with
+  pauses, a little release on longer notes). Lead: *lyrical* — long
+  flowing melodic arcs, mostly stepwise, occasional leaps, discreet
+  modulation on held notes.
+- **Synth pluck** — accompaniment: *arpeggio*. Lead: *pluck melody*.
+  It is already short and percussive; no separate staccato needed.
+- **Chip synth** — accompaniment: *ostinato*. Lead: *chip melody*, one
+  octave lower than you first think, for the Game Boy character.
+- **Rock guitar** — chords: *power chords* / *rhythm chords* (deep body,
+  upper voices ringing out). Lead: *single notes* in a lower register,
+  singing and brassy rather than cleanly plucked; *mixed / legato /
+  staccato* keep that character with different phrasing.
+- **Clean guitar** — chords: *chords* / *arpeggiated chords*. Lead:
+  *single notes / mixed / legato / staccato*. Never a pad.
+- **Bossa guitar** — chords: *bossa chords* / *arpeggiated chords*. Lead:
+  *single notes / mixed / legato* (mixed = short articulations, longer
+  notes get a little more sustain). No staccato lead.
+- **Synth lead** — lead: *mixed / legato / staccato / sequence / sustain*.
+  No stabs; stabs belong to the piano.
+- **Meow (meow_additive)** — a signature sound, use it like a guest vocal:
+  few notes, placed where they are heard, velocity 1 unless it leads.
+  It sounds louder than it measures; keep its track gain low.
+- **The two vocal synths** — there are exactly two voice-like instruments,
+  and they are not interchangeable. **Voice AAH (voice_aah)** is the open
+  "aaah": choir-like, present, carries harmony lines and answers. **MT-70
+  Chorus (mt70_chorus)** is the rounder "oooh": softer, more pad-like,
+  sits behind other instruments. Name the vowel in the track name, e.g.
+  `Voice AAH (aaah harmony)` or `MT70 Chorus (oooh pad)`, and in the Suno
+  brief, or the receiving system will pick its own choir.
+
+### Keys, chords, pads
+
+- **Piano** — *chords / single notes / stab* (short percussive house-piano
+  chord hits) / arpeggio figures. The stab is a piano playstyle, not a
+  synth lead one.
+- **Electric piano, Rhodes** — *chords / single notes* / arpeggio figures.
+- **Organ** — keys: *chords / single notes* / arpeggio figures. Pad:
+  *classic / swell*. No organ lead unless asked.
+- **Synth chords** — *chords / sustained chords* / arp chords / tracker.
+- **Strings, electronic strings** — *chords / sustained chords*; as pad:
+  *classic / swell*.
+- **Legacy pad** — pad only: *classic / swell*. It is its own instrument
+  with its own sound, not a generic synth pad.
+- Pad playstyles *classic* and *swell* apply to every pad instrument:
+  classic = chords enter and hold evenly; swell = slow build, notes
+  overlap and breathe.
+
+### Bass
+
+- **Electric bass, contrabass, synth bass** — bass role; arpeggio figures
+  where the genre wants movement (synth bass: no random figure).
+- **Chip bass** — arpeggio figures only, see below.
+
+### Arpeggio figures (chip and keys)
+
+Arpeggio figures are playstyles, not instruments. Symbols from the
+original system: ↑ up, ↓ down, ↕ up/down, ⇄ alternating, +12 octave,
+⤨ random, ≋ arp chords, ≫ tracker.
+
+- Chip bass and chip keys: ↑ ↓ ↕ ⇄ +12 ⤨
+- Chip chords (synth chords): ≋ ≫
+- Piano, electric piano, Rhodes, organ: ↑ ↓ ↕ ⇄ +12
+- Write the figure out as explicit notes; the figure name goes in the
+  track name, e.g. `Chip Keys (up/down)`.
+
+### Instruments without a fixed playstyle yet
+
+PT-20 and EK-001 family, the other MT-70 extras, casio honky tonk, violin,
+church bells, xylophone and acid synth have no audited playstyle. Treat
+them by role: state the playstyle you chose in the track name and phrase
+deliberately. Two known traps:
+
+- **Xylophone / MT-70 xylophone**: the default everyone reaches for is fast
+  percussive stabs. If the song wants slow dripping single notes with
+  pauses, write exactly that and say so in the Suno brief, or the next
+  system will stab again.
+- **Church bells**: slightly out of tune, always were. Sparse single hits
+  at section starts, never sustained harmony.
+
+### In the Suno brief
+
+Name the playstyle next to every instrument, with its negation where a
+default would otherwise take over: "xylophone, slow dripping single notes
+with pauses, no fast stabs", "saxophone lead, hymnic, long notes and wide
+leaps, no runs". An instrument named without a playstyle will be played
+in the receiving system's default style.
+
 ## Workflow – checklist for every task
 
 1. **Understand the instruction.** If something essential is missing, ask (see
@@ -329,7 +445,8 @@ tracks:
 3. **Write the YAML.** Save it as a file (e.g. next to the examples
    or in the project folder), descriptive `title`, set `seed`,
    and note the intended structure in the `sections` list while
-   composing.
+   composing. Decide a playstyle per track (see Playstyles above)
+   and put it in the track name.
 4. **Validate:**
 
    ```
@@ -495,8 +612,10 @@ it if they say yes. The brief contains:
   on their own lines (e.g. `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`,
   `[Chorus]`, `[Bridge]`, `[Drop]`, `[Outro]`), ready to paste into
   Suno's lyrics field
-- Per section: which instruments play and what they do (e.g. "Rhodes
-  chops, disco bass enters, full drum kit with open hats")
+- Per section: which instruments play, in which playstyle, and what
+  they do (e.g. "Rhodes chops, disco bass enters, full drum kit with
+  open hats"). Name the playstyle next to every instrument, with its
+  negation where a default would otherwise take over (see Playstyles)
 - A ready-to-copy Suno style prompt describing genre, mood,
   instrumentation and tempo
 
