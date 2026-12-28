@@ -65,11 +65,11 @@ a re-render.
 
 ### 1.2 Inventory
 
-The current catalog (`catalog_version: proof-slice-3`) contains:
+The current catalog (`catalog_version: proof-slice-5`) contains:
 
 | Area | Count |
 | --- | ---: |
-| Instruments | 49 |
+| Instruments | 54 |
 | Drum IDs | 8 |
 | Percussive drum voices | 11, plus ghost snare articulation |
 | Drum styles | 6 |
@@ -111,7 +111,7 @@ The important components are:
 | `pydroid_play.py` | Pydroid Run-button launcher for playback |
 | `catalog.json` | Machine-readable instrument/drum/SFX catalog |
 | `schema.json` | Machine-readable YAML song schema |
-| `examples/` | Four format templates and eight full example songs |
+| `examples/` | Five format templates and eight full example songs |
 | `inbox/` | Drop song YAML files here for `render_all.py` |
 | `rendered/` | WAV and report output from `render_all.py` |
 | `generated/` | WAV output from `play` and `preview`, created as needed |
@@ -511,7 +511,7 @@ YAML as-is.
 
 #### 4. Instruments
 
-All 49 catalog instruments are listed by category with label and ID.
+All 54 catalog instruments are listed by category with label and ID.
 Use the search field to filter by label, ID, or category. Check or
 uncheck freely; the counter shows how many are selected. Genre core
 instruments start selected, mood extras carry a ★, and manual
@@ -1292,6 +1292,7 @@ broken example can slip into the package.
 | `examples/marbletone_extras.yaml` | The six MarbleTone instruments plus SFX |
 | `examples/meow_and_sfx_pitch.yaml` | Additive Meow melody and SFX pitch ladders showing the resampling semantics |
 | `examples/pt20_and_bells.yaml` | Gain listening sample: piano reference, eight PT-20 instruments, Church Bells, piano again |
+| `examples/turbo_extras.yaml` | Listening sample for the five turbo voices: kalimba ostinato, glockenspiel accents, bassoon counter-line, cello line, reverse cymbal swells into Main/Outro |
 
 ### 8.2 Full example songs
 
@@ -1376,6 +1377,11 @@ the validator and preview, but IDs are unambiguous and preferred.
 | `mt70_xylophone` | MT70 Xylophone | MarbleTone (MT-70) |
 | `casio_honky_tonk` | Casio Honky Tonk | MarbleTone (Casio) |
 | `violin_bowed` | Violin | MarbleTone (Violin) |
+| `kalimba` | Kalimba | Other instruments |
+| `glockenspiel` | Glockenspiel | Other instruments |
+| `bassoon` | Bassoon | Wind instruments |
+| `cello` | Cello | String instruments |
+| `reverse_cymbal` | Reverse Cymbal | Other instruments |
 <!-- catalog-appendix:instruments:end -->
 
 ### 9.2 Drums
@@ -1449,7 +1455,7 @@ Run the suite from the package folder:
 python -m unittest discover -s tests -v
 ```
 
-The suite currently contains **76 tests** and needs no extra test
+The suite currently contains **81 tests** and needs no extra test
 framework. It covers:
 
 - catalog counts and unique instrument IDs,
@@ -1459,6 +1465,9 @@ framework. It covers:
 - deterministic rendering, normalization, gain calibration, drum
   styles, and all drum voices,
 - MarbleTone extras (including MT-70 tuning within ±50 cents),
+  turbo extras (kalimba, glockenspiel, bassoon, cello, reverse
+  cymbal: catalog, velocity curve, determinism, sharp swell
+  with hard cut and no tail),
   SFX pitch semantics, and Additive Meow,
 - playback backends, generated files, preview validation, and
   `pydroid_play.py`,
@@ -1496,8 +1505,10 @@ Silent drift is a bug.
 
 ### 10.3 Limits and open points, honestly
 
-- **Gain philosophy is open.** All 49 instruments are RMS-calibrated
-  to the same reference, but perceived loudness still differs:
+- **Gain philosophy is open.** 53 of 54 instruments are
+  RMS-calibrated to the same reference (the reverse cymbal is a
+  peak-set transition effect), but perceived loudness still
+  differs:
   Additive Meow and PT-20 instruments can sound too loud at equal
   RMS. The direction is not “align everything exactly”; songs are
   still mixed and mastered. For now, balance with track gain and

@@ -1,5 +1,5 @@
 {
-  "catalog_version": "proof-slice-3",
+  "catalog_version": "proof-slice-5",
   "sample_rate": 44100,
   "channels": 2,
   "instruments": [
@@ -296,6 +296,46 @@
       "label": "Violin",
       "category": "MarbleTone (Violin)",
       "source": "marbletone_extras"
+    },
+    {
+      "id": "kalimba",
+      "label": "Kalimba",
+      "category": "Other instruments",
+      "description": "Thumb piano: soft plucked tines, warm fundamental with a short metallic shimmer, natural ring-out about 1.2 s given a long enough note.",
+      "playstyle": "Interlocking plucked patterns, ostinatos and gentle melodies; let notes ring into each other, sparse bass notes under a repeating figure.",
+      "source": "turbo_extras"
+    },
+    {
+      "id": "glockenspiel",
+      "label": "Glockenspiel",
+      "category": "Other instruments",
+      "description": "Bright metal bars (inharmonic partials 1/2.76/5.4/8.9), clear bell-like attack, ring-out about 1.5 s given a long enough note. Its own voice, not the MT-70 xylophone.",
+      "playstyle": "Sparkling accents and high doubling of a melody; few notes, placed where they shine, velocity 1-2.",
+      "source": "turbo_extras"
+    },
+    {
+      "id": "bassoon",
+      "label": "Bassoon",
+      "category": "Wind instruments",
+      "description": "Reed voice with strong odd/even harmonics and delayed vibrato, woody and slightly nasal.",
+      "playstyle": "Warm bass lines and dry, characterful counter-melodies; sustained notes with small steps, staccato figures for comic effect.",
+      "source": "turbo_extras"
+    },
+    {
+      "id": "cello",
+      "label": "Cello",
+      "category": "String instruments",
+      "description": "Bowed string voice, slow attack (70 ms), delayed vibrato, rich harmonic rolloff.",
+      "playstyle": "Singing low melodies and sustained harmony lines; long notes, stepwise movement, leave room for the bow.",
+      "source": "turbo_extras"
+    },
+    {
+      "id": "reverse_cymbal",
+      "label": "Reverse Cymbal",
+      "category": "Other instruments",
+      "description": "Metallic noise wash that stays quiet for most of the note, then swells sharply and unevenly up to a hard cut on the last sample -- no decay tail after it. Pitch is irrelevant; the note length is the swell time. Built by ear after measuring a CC0 Freesound sample by Lynx_5969; no sample in the package. Effect voice: gain set by peak (vel. 3 peak about 0.71), not RMS-equal like the other instruments.",
+      "playstyle": "Transition effect: place the note so beat + beats lands exactly on the target beat (bar end, section start, drop, chorus); the swell sucks into it and the hard cut marks it. Nothing rings after the cut.",
+      "source": "turbo_extras"
     }
   ],
   "instrument_velocity": {
@@ -744,7 +784,8 @@
     "Style 'ek001' has only kick, snare, closed hat, and cowbell; rim/clap/tom/crash and open hat are silent there (warning).",
     "'meow_additive' (Additive Meow) is deterministic (seeded breath RNG) and gain-calibrated to RMS 0.085 like the other instruments.",
     "All 14 SFX play one octave lower by default and twice as long as the raw generator sequence (in-game sound, confirmed by ear by kptnnss 2026-12-19); tone/bass_fart are game SFX that were called from outside. SFX pitch (semitones -24..+24) is relative to that: pitch 0 = in-game sound, pitch +12 = raw sequence; resampling, duration scales.",
-    "All 49 instruments are gain-calibrated to RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), most recently MT70 Xylophone on 2026-12-21 (retuned to written pitch, gain recalibrated).",
-    "MarbleTone extras (6 instruments, 14 SFX) were extracted pygame-free; duplicates from the MarbleTone file were not taken over."
+    "53 of 54 instruments are gain-calibrated to RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), most recently the turbo extras on 2026-12-28 (kalimba, glockenspiel, bassoon, cello). reverse_cymbal is the documented exception: a transition effect, gain set by peak (vel. 3 peak about 0.71), not RMS-equal.",
+    "MarbleTone extras (6 instruments, 14 SFX) were extracted pygame-free; duplicates from the MarbleTone file were not taken over.",
+    "Turbo extras kalimba, glockenspiel, bassoon and cello come from midi_mashup_II_Turbo.py. reverse_cymbal was rebuilt by ear 2026-12-28 after measuring a CC0 Freesound sample by Lynx_5969 (no sample in the package): quiet for most of the note, then a sharp uneven swell to a hard cut on the last sample, no decay tail. Place beat + beats exactly on the target beat. Its noise is seeded, renders stay deterministic."
   ]
 }

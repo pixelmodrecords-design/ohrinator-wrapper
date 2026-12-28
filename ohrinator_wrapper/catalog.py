@@ -1,4 +1,4 @@
-"""Catalog of the one engine: 49 instruments, 11 drum voices
+"""Catalog of the one engine: 54 instruments, 11 drum voices
 (8 drum IDs), 6 styles, 14 SFX.
 
 The catalog is the machine-readable truth for agents: anything not
@@ -6,7 +6,8 @@ listed here is rejected by validation (no silent engine fallbacks).
 """
 from __future__ import annotations
 
-from .engines import audio_engine, instrument_engine, marbletone_extras
+from .engines import (audio_engine, instrument_engine,
+                      marbletone_extras, turbo_extras)
 
 SAMPLE_RATE = 44100
 
@@ -76,7 +77,8 @@ EK001_AUDIBLE = ("kick", "snare", "hat", "cowbell")
 
 
 def instruments() -> list[dict]:
-    """All 49 instruments (43 engine + 6 MarbleTone extras)."""
+    """All 54 instruments (43 engine + 6 MarbleTone extras
+    + 5 turbo extras)."""
     result = [
         {"id": iid, "label": label,
          "category": _ID_TO_CATEGORY.get(iid, "Other"),
@@ -89,12 +91,20 @@ def instruments() -> list[dict]:
         for iid, (label, category, _kind, _preset)
         in marbletone_extras.INSTRUMENTS.items()
     ]
+    result += [
+        {"id": iid, "label": label, "category": category,
+         "description": description, "playstyle": playstyle,
+         "source": "turbo_extras"}
+        for iid, (label, category, description, playstyle)
+        in turbo_extras.INSTRUMENTS.items()
+    ]
     return result
 
 
 def instrument_ids() -> set[str]:
     return ({iid for iid, _ in instrument_engine.INSTRUMENT_CATALOG}
-            | set(marbletone_extras.INSTRUMENTS))
+            | set(marbletone_extras.INSTRUMENTS)
+            | set(turbo_extras.INSTRUMENTS))
 
 
 def resolve_instrument(name) -> str | None:
@@ -140,7 +150,7 @@ def sfx_catalog() -> list[dict]:
 def build_catalog() -> dict:
     """Complete catalog as a JSON-ready dict."""
     return {
-        "catalog_version": "proof-slice-3",
+        "catalog_version": "proof-slice-5",
         "sample_rate": SAMPLE_RATE,
         "channels": 2,
         "instruments": instruments(),
@@ -185,12 +195,24 @@ def build_catalog() -> dict:
             "called from outside. SFX pitch (semitones "
             "-24..+24) is relative to that: pitch 0 = in-game sound, "
             "pitch +12 = raw sequence; resampling, duration scales.",
-            "All 49 instruments are gain-calibrated to "
+            "53 of 54 instruments are gain-calibrated to "
             "RMS mean 0.085 (vel. 2, 0.5 s, MIDI 48/60/72), "
-            "most recently MT70 Xylophone on 2026-12-21 "
-            "(retuned to written pitch, gain recalibrated).",
+            "most recently the turbo extras on 2026-12-28 "
+            "(kalimba, glockenspiel, bassoon, cello). "
+            "reverse_cymbal is the documented exception: a "
+            "transition effect, gain set by peak (vel. 3 peak "
+            "about 0.71), not RMS-equal.",
             "MarbleTone extras (6 instruments, 14 SFX) were extracted "
             "pygame-free; duplicates from the MarbleTone file were not "
             "taken over.",
+            "Turbo extras kalimba, glockenspiel, bassoon and "
+            "cello come from midi_mashup_II_Turbo.py. "
+            "reverse_cymbal was rebuilt by ear 2026-12-28 after "
+            "measuring a CC0 Freesound sample by Lynx_5969 (no "
+            "sample in the package): quiet for most of the note, "
+            "then a sharp uneven swell to a hard cut on the last "
+            "sample, no decay tail. Place beat + beats exactly "
+            "on the target beat. Its noise is seeded, renders "
+            "stay deterministic.",
         ],
     }

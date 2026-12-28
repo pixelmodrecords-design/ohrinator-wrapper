@@ -39,7 +39,7 @@ limits and troubleshooting.
 
 **Is:** proof of the whole chain (catalog → YAML song → strict
 validation → deterministic render → report) with the one engine:
-49 instruments, 11 drum voices (8 drum IDs) in 6 styles, 14 SFX.
+54 instruments, 11 drum voices (8 drum IDs) in 6 styles, 14 SFX.
 Kept lean, but
 real: no mock, no placeholders.
 
@@ -81,9 +81,13 @@ recalibrated: RMS mean (velocity 2, 0.5 s, MIDI 48/60/72) was
 The eight PT-20 instruments sat at RMS means from 0.089 to
 0.178 – most of them clearly too loud, PT-20 Piano at 0.178
 a good twice as loud as the target –, Church Bells at 0.061 too
-quiet. Now all 49 instruments sit at an RMS mean of 0.085
+quiet. Now 53 of 54 instruments sit at an RMS mean of 0.085
 (velocity 2, 0.5 s, MIDI 48/60/72), velocity-3 peaks below 0.72;
-a test checks this for the complete catalog. Listening sample:
+a test checks this for the complete catalog. The exception is
+`reverse_cymbal` (rebuilt by ear 2026-12-28 after measuring a
+CC0 Freesound sample by Lynx_5969; no sample in the package):
+a transition effect with a sharp uneven swell and hard cut,
+gain set by peak (velocity-3 peak about 0.71), not RMS-equal. Listening sample:
 `examples/pt20_and_bells.yaml` plays the same phrase in sequence
 on Piano (reference), the eight PT-20 instruments, Church Bells
 and Piano again, all gain 1 without drums.
@@ -99,7 +103,7 @@ three-week project – it just has to do what it should.
 ```
 proof-slice/
 ├── ohrinator_wrapper/
-│   ├── catalog.py     Catalog: 49 instruments, 11 drum voices (8 IDs),
+│   ├── catalog.py     Catalog: 54 instruments, 11 drum voices (8 IDs),
 │   │                  6 styles, 14 SFX
 │   ├── song.py        Load YAML, strict validation, canonical form,
 │   │                  JSON schema
@@ -114,7 +118,8 @@ proof-slice/
 │       ├── audio_engine.py        DRUMINATOR Drums v1.0 (unchanged)
 │       ├── instrument_engine.py   43 instruments, adapter v0.3
 │       │                          (Meow deterministic; gains Meow/PT-20/Bells)
-│       └── marbletone_extras.py   6 instruments + 14 SFX, pygame-free
+│       ├── marbletone_extras.py   6 instruments + 14 SFX, pygame-free
+│       └── turbo_extras.py        5 voices from midi_mashup_II_Turbo.py
 ├── catalog.json       generated catalog (JSON)
 ├── schema.json        generated song schema (JSON)
 ├── prompt_builder.html standalone prompt builder for humans (offline)
@@ -123,6 +128,8 @@ proof-slice/
 ├── examples/marbletone_extras.yaml the 6 new instruments + SFX, ~24 s
 ├── examples/meow_and_sfx_pitch.yaml cat + SFX pitch ladders, ~23 s
 ├── examples/pt20_and_bells.yaml   PT-20 + Bells gain listening sample, ~28 s
+├── examples/turbo_extras.yaml     kalimba/glockenspiel/bassoon/cello/
+│                                  reverse cymbal listening sample, ~25 s
 ├── examples/songs/            eight full songs composed with this package
 │   ├── christmas_pop.yaml       "Candlelight and Cocoa" (Muse, 2026-12-19)
 │   ├── leipzig_groove_104.yaml  Leipzig Groove 104 (Gemini, 2026-12-19)
@@ -156,7 +163,7 @@ Theme and Variations, AAA (Strophic), 12-Bar Blues, Jazz/Bossa
 Head & Solos, Funk Vamp, Electronic Build & Drop, Chiptune Loop,
 Ambient Flow – suggested by the genre, every element individually
 uncheckable, bars allocated in musical 2/4/8/12-bar blocks instead
-of proportionally), and any of the 49 catalog
+of proportionally), and any of the 54 catalog
 instruments (grouped, searchable, freely added/removed). Add drum
 style, SFX level and your own idea, choose whether the prompt goes
 to an LLM with the package (validates and renders) or a chat LLM
@@ -385,7 +392,7 @@ beats/times and warnings.
 python3 -m unittest discover -s tests -v
 ```
 
-76 tests. Checks catalog counts (49/8/6/14), that the prompt-builder
+81 tests. Checks catalog counts (54/8/6/14), that the prompt-builder
 structure templates and MANUAL.md catalog IDs stay in sync with `catalog.json`, that validation catches unknown
 instruments/drums/SFX/notes/keys and wrong ranges, the `sections`
 rules (sorted, no overlap, not beyond the song end, gaps warn,
@@ -401,8 +408,9 @@ velocity curve takes effect on MT-70/Violin/Casio, SFX `pitch` scales
 duration (+12 half, −12 double) and at 0 delivers the in-game sound
 (one octave below the raw sequence, all 14 SFX),
 `pitch: 99` is rejected, the cat renders bit-identically and
-is gain-calibrated (RMS mean 0.085), that all 49 instruments
-sit at an RMS mean of 0.085 (velocity-3 peak ≤ 0.72), the package imports and renders even with
+is gain-calibrated (RMS mean 0.085), that 53 of 54 instruments
+sit at an RMS mean of 0.085 (reverse cymbal peak-set instead;
+velocity-3 peak ≤ 0.72 for all), the package imports and renders even with
 pygame blocked, and the playback backend
 with fake players (backend selection jnius before pygame before intent before
 desktop, pygame sound load/play/wait/stop, missing

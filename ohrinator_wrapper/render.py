@@ -15,7 +15,8 @@ from pathlib import Path
 import numpy as np
 
 from . import catalog
-from .engines import audio_engine, instrument_engine, marbletone_extras
+from .engines import (audio_engine, instrument_engine,
+                      marbletone_extras, turbo_extras)
 
 SAMPLE_RATE = catalog.SAMPLE_RATE
 TAIL_SECONDS = 1.2          # ring-out after the last event
@@ -56,9 +57,12 @@ def _song_end_beat(song: dict, seconds_per_beat: float) -> float:
 
 
 def _render_note(instrument, midi, length, velocity):
-    """One engine: 43 instruments + 6 MarbleTone extras, one call."""
+    """One engine: 43 + 6 MarbleTone + 5 turbo extras, one call."""
     if instrument in marbletone_extras.INSTRUMENTS:
         return marbletone_extras.render_note(
+            instrument, midi, length, velocity)
+    if instrument in turbo_extras.INSTRUMENTS:
+        return turbo_extras.render_note(
             instrument, midi, length, velocity)
     return instrument_engine.render_note(instrument, midi, length, velocity)
 

@@ -26,7 +26,7 @@ from ohrinator_wrapper import (  # noqa: E402
     PlaybackError, SongValidationError, build_catalog, playback,
     render_song, validate_song)
 from ohrinator_wrapper.engines import (  # noqa: E402
-    instrument_engine, marbletone_extras)
+    instrument_engine, marbletone_extras, turbo_extras)
 from ohrinator_wrapper.song import (  # noqa: E402
     midi_to_name, note_to_midi, song_schema)
 
@@ -63,7 +63,7 @@ def errors_of(song):
 class TestCatalog(unittest.TestCase):
     def test_counts(self):
         catalog = build_catalog()
-        self.assertEqual(len(catalog["instruments"]), 49)
+        self.assertEqual(len(catalog["instruments"]), 54)
         self.assertEqual(len(catalog["drums"]), 8)
         self.assertEqual(len(catalog["drum_styles"]), 6)
         self.assertEqual(len(catalog["sfx"]), 14)
@@ -511,22 +511,31 @@ class TestMeow(unittest.TestCase):
         self.assertLess(means[1], means[2])
 
     def test_all_instruments_gain_calibrated(self):
-        # All 49 instruments (engine + MarbleTone extras) at an
-        # RMS mean of 0.085 (velocity 2, 0.5 s, MIDI 48/60/72) and
-        # velocity-3 peak <= 0.72. Most recently PT-20/Church Bells 2026-12-19.
+        # 53 of 54 instruments (engine + MarbleTone + turbo
+        # extras) at an RMS mean of 0.085 (velocity 2, 0.5 s,
+        # MIDI 48/60/72) and velocity-3 peak <= 0.72. Turbo
+        # extras added 2026-12-28. Documented exception:
+        # reverse_cymbal is a transition effect whose sharp late
+        # swell is gain-set by peak (vel. 3 peak about 0.71),
+        # not RMS-equal -- RMS equality would clip or bury it.
         renderers = [(iid, instrument_engine.render_note)
                      for iid, _ in instrument_engine.INSTRUMENT_CATALOG]
         renderers += [(iid, marbletone_extras.render_note)
                       for iid in marbletone_extras.INSTRUMENTS]
-        self.assertEqual(len(renderers), 49)
+        renderers += [(iid, turbo_extras.render_note)
+                      for iid in turbo_extras.INSTRUMENTS]
+        self.assertEqual(len(renderers), 54)
         for iid, render in renderers:
             rms = [float(np.sqrt(np.mean(render(iid, midi, 0.5, 2) ** 2)))
                    for midi in (48, 60, 72)]
-            self.assertAlmostEqual(float(np.mean(rms)), 0.085,
-                                   delta=0.002, msg=iid)
+            if iid != "reverse_cymbal":
+                self.assertAlmostEqual(float(np.mean(rms)), 0.085,
+                                       delta=0.002, msg=iid)
             peak = max(float(np.max(np.abs(render(iid, midi, 0.5, 3))))
                        for midi in (48, 60, 72))
             self.assertLessEqual(peak, 0.72, iid)
+            if iid == "reverse_cymbal":
+                self.assertAlmostEqual(peak, 0.71, delta=0.02)
 
     def test_meow_track_no_warning_and_deterministic(self):
         song = copy.deepcopy(MINI_SONG)
@@ -654,6 +663,77 @@ def make_fake_pygame(busy_polls=None):
     module = types.ModuleType("pygame")
     module.mixer = FakePygameMixer(busy_polls=busy_polls)
     return module
+
+
+class TestTurboExtras(unittest.TestCase):
+    """Five voices from midi_mashup_II_Turbo.py (2026-12-28)."""
+
+    IDS = ("kalimba", "glockenspiel", "bassoon", "cello",
+           "reverse_cymbal")
+
+    def test_in_catalog_with_description_and_playstyle(self):
+        by_id = {i["id"]: i for i in build_catalog()["instruments"]}
+        for iid in self.IDS:
+            self.assertIn(iid, by_id)
+            self.assertEqual(by_id[iid]["source"], "turbo_extras")
+            self.assertTrue(by_id[iid]["description"])
+            self.assertTrue(by_id[iid]["playstyle"])
+        # Glockenspiel is its own voice, not the MT-70 xylophone.
+        self.assertIn("mt70_xylophone", by_id)
+        self.assertNotEqual(by_id["glockenspiel"]["label"],
+                            by_id["mt70_xylophone"]["label"])
+
+    def test_render_and_velocity_curve(self):
+        for iid in self.IDS:
+            means = []
+            for velocity in (1, 2, 3):
+                rms = [float(np.sqrt(np.mean(
+                    turbo_extras.render_note(iid, midi, 0.5,
+                                             velocity) ** 2)))
+                    for midi in (48, 60, 72)]
+                means.append(float(np.mean(rms)))
+            if iid != "reverse_cymbal":  # effect, peak-set gain
+                self.assertAlmostEqual(means[1], 0.085, delta=0.002,
+                                       msg=iid)
+            self.assertLess(means[0], means[1], iid)
+            self.assertLess(means[1], means[2], iid)
+
+    def test_deterministic_including_reverse_cymbal_noise(self):
+        for iid in self.IDS:
+            a = turbo_extras.render_note(iid, 60, 1.0, 2)
+            b = turbo_extras.render_note(iid, 60, 1.0, 2)
+            self.assertTrue(np.array_equal(a, b), iid)
+        # Reverse cymbal pitch is irrelevant, length is swell time.
+        self.assertTrue(np.array_equal(
+            turbo_extras.render_note("reverse_cymbal", 48, 1.0, 2),
+            turbo_extras.render_note("reverse_cymbal", 72, 1.0, 2)))
+
+    def test_reverse_cymbal_swells_and_cuts_at_end(self):
+        # Approved by ear 2026-12-28: uneven sharp swell, peak at
+        # the very end, hard cut, no decay tail after the note.
+        sig = turbo_extras.render_note("reverse_cymbal", 60, 1.0, 2)
+        sr = turbo_extras.SAMPLE_RATE
+        self.assertEqual(len(sig), sr)  # nothing after the cut
+        tenth = len(sig) // 10
+        first = float(np.sqrt(np.mean(sig[:tenth] ** 2)))
+        last = float(np.sqrt(np.mean(sig[-tenth:] ** 2)))
+        self.assertGreater(last, 10 * first)
+        peak_at = int(np.argmax(np.abs(sig))) / len(sig)
+        self.assertGreaterEqual(peak_at, 0.95)
+
+    def test_song_with_all_five_validates_and_renders(self):
+        song = copy.deepcopy(MINI_SONG)
+        song["tracks"] = [
+            {"name": iid, "type": "instrument", "instrument": iid,
+             "events": [{"beat": 0, "note": "C4", "beats": 2,
+                         "velocity": 2}]}
+            for iid in self.IDS]
+        canonical, warnings = validate_song(song)
+        self.assertEqual(warnings, [])
+        mix_a, _ = render_song(canonical, warnings)
+        mix_b, _ = render_song(canonical)
+        self.assertTrue(np.array_equal(mix_a, mix_b))
+        self.assertGreater(float(np.max(np.abs(mix_a))), 0.0)
 
 
 class TestPlayback(unittest.TestCase):

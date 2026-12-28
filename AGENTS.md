@@ -24,7 +24,7 @@ division of labor:
 - **The user** listens to the result and gives feedback; you work
   it into the YAML.
 
-Inventory: **49 instruments, 11 drum voices (8 drum IDs) in 6 styles,
+Inventory: **54 instruments, 11 drum voices (8 drum IDs) in 6 styles,
 14 SFX**. Among them
 `meow_additive` (Additive Meow, the cat – a signature sound of the
 user, firmly in the system). All 14 SFX are game SFX – including `tone`
@@ -60,7 +60,7 @@ they copy back into the conversation with you.
 not already specified everything, point them to `prompt_builder.html`
 (local file, or online at https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html)
 before asking your own round of questions: most users are not aware
-of how many options this package has (49 instruments, 6 drum styles,
+of how many options this package has (54 instruments, 6 drum styles,
 14 SFX), and the builder shows them all at a glance. Only skip the
 offer if the user has already given a complete specification, asks
 for a quick one-shot, or explicitly wants to stay in the chat – then
@@ -100,11 +100,13 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    labels and parameters. **Only use IDs from here.**
 5. `schema.json` – the song format as a JSON schema (fields,
    value ranges, defaults).
-6. `examples/` – four runnable songs as templates:
+6. `examples/` – five runnable songs as templates:
    `proof_song.yaml` (band arrangement with drum patterns),
    `marbletone_extras.yaml` (the 6 MarbleTone instruments + SFX),
    `meow_and_sfx_pitch.yaml` (cat + SFX pitch ladders),
-   `pt20_and_bells.yaml` (A/B listening sample PT-20 + Church Bells).
+   `pt20_and_bells.yaml` (A/B listening sample PT-20 + Church Bells),
+   `turbo_extras.yaml` (the 5 turbo voices: kalimba, glockenspiel,
+   bassoon, cello, reverse cymbal).
    `examples/songs/` holds eight full songs composed with this
    package, as real-world references: `christmas_pop.yaml`
    ("Candlelight and Cocoa", Muse), `leipzig_groove_104.yaml` and
@@ -120,7 +122,7 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    examples, catalog appendix, limits and troubleshooting.
 9. `ohrinator_wrapper/` – the code. Only read it if you are supposed to change
    something; not needed for making music.
-10. `tests/test_wrapper.py` – the test suite (76 tests).
+10. `tests/test_wrapper.py` – the test suite (81 tests).
 11. `generated/` – rendered WAVs from `play`/`preview` land here
    (created automatically, files are kept).
 12. `pydroid_play.py` – launcher script for playback on the phone
@@ -301,8 +303,10 @@ tracks:
   `duration` (seconds) works for all except `fanfare`; `root`
   (MIDI 24–84, default 53) only for `fanfare`. Pitch additionally
   applies multiplicatively on `frequency`/`root`.
-- **Gains are calibrated – do not change them.** All 49 instruments
-  sit at the same RMS level (mean 0.085). Mix via
+- **Gains are calibrated – do not change them.** 53 of 54
+  instruments sit at the same RMS level (mean 0.085); the
+  exception is `reverse_cymbal`, a transition effect whose gain
+  is set by peak (velocity-3 peak about 0.71), not RMS. Mix via
   track `gain` and velocity, not via interventions in the engine.
   Note the open point below: despite equal RMS, Meow, PT-20 and
   others still sound too loud to the user, and the gain philosophy
@@ -411,6 +415,34 @@ original system: ↑ up, ↓ down, ↕ up/down, ⇄ alternating, +12 octave,
 - Piano, electric piano, Rhodes, organ: ↑ ↓ ↕ ⇄ +12
 - Write the figure out as explicit notes; the figure name goes in the
   track name, e.g. `Chip Keys (up/down)`.
+
+### Turbo voices (kalimba, glockenspiel, bassoon, cello, reverse cymbal)
+
+Four voices taken over from `midi_mashup_II_Turbo.py` plus the
+reverse cymbal rebuilt by ear the same day (2026-12-28), each
+with description and playstyle in the catalog:
+
+- **Kalimba** — thumb piano, soft plucked tines. Interlocking
+  ostinatos and gentle melodies; let notes ring into each other
+  (give them at least a beat), sparse bass notes under the figure.
+- **Glockenspiel** — bright metal bars, its own voice, not the
+  MT-70 xylophone. Sparkling accents and high melody doubling;
+  few notes, velocity 1-2, placed where they shine.
+- **Bassoon** — woody reed with delayed vibrato. Warm bass lines
+  and dry counter-melodies; sustained small steps, staccato
+  figures for comic effect.
+- **Cello** — bowed string, slow attack, delayed vibrato. Singing
+  low melodies and sustained harmony; long notes, stepwise
+  movement, leave room for the bow.
+- **Reverse cymbal** — metallic noise wash, quiet for most of
+  the note, then a sharp uneven swell to a hard cut on the last
+  sample; no decay tail after it. Pitch is irrelevant; the note
+  length is the swell time. Place it so `beat + beats` lands
+  exactly on the target beat (bar end, section start, drop,
+  chorus): the swell sucks into it, the cut marks it. Effect
+  voice, gain set by peak, not RMS-equal. In the Suno brief say
+  "reverse cymbal swell with hard cut into the chorus", not
+  just "cymbal".
 
 ### Instruments without a fixed playstyle yet
 
@@ -689,14 +721,15 @@ what does not. Stick to that instead of trying it again:
   python -m unittest discover -s tests
   ```
 
-  All 76 tests must be green, and the example songs must
+  All 81 tests must be green, and the example songs must
   still render (deterministically, same seed = same WAV).
 
 ## Open points (name them honestly, do not paper over them)
 
-- **Gain philosophy open (loudness question):** all 49 instruments
+- **Gain philosophy open (loudness question):** 53 of 54 instruments
   are measured-calibrated to the same RMS mean (0.085 at velocity 2,
-  0.5 s notes, MIDI 48/60/72), guarded by a catalog-wide test. The
+  0.5 s notes, MIDI 48/60/72), guarded by a catalog-wide test;
+  `reverse_cymbal` is the ear-approved effect exception (peak-set). The
   user's listening verdict (2026-12-19) is that Meow (`meow_additive`),
   the PT-20 instruments and others still sound too loud despite equal
   RMS – perceived loudness is not RMS. He is against aligning all
