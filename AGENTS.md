@@ -70,7 +70,10 @@ Set the expectation honestly: with the package you validate and
 render a WAV to listen to; from the text bundle alone you only write
 YAML, and the user renders it with `render_all.py` (YAML into
 `inbox/`, WAV in `rendered/`). Never claim you rendered or heard a
-song you could not.
+song you could not. When you render for the user, offer the result as
+WAV and MP3: WAV is the lossless original, MP3 is the small file for
+the phone and for sharing. Deliver a downloadable file, not only a
+player preview.
 
 ## Start here: three entrances, one shared road
 
