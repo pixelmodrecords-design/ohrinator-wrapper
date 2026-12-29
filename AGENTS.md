@@ -233,6 +233,42 @@ timing, so section lengths there are approximate.
 - **Phone (Pydroid):** see the next section. In short: the terminal
   only renders, playback is via the Run button.
 
+## MIDI archive: fetch files individually, do not clone everything
+
+The archive is 581 MIDI files (about 5 MB). Cloning the whole
+repository just to render or to cast a band is slow and unnecessary.
+Fetch only what you need:
+
+- **Catalog first:** `midi-archive/katalog.json` lists every file with
+  author, license (all CC0), source URL, tempo, key, density and
+  measured role strengths (melodie/bass/drums/pad/textur, 0–1) plus
+  mood labels. Raw URL:
+  https://raw.githubusercontent.com/pixelmodrecords-design/ohrinator-wrapper/main/midi-archive/katalog.json
+- **Single files:** each MIDI lives at
+  `midi-archive/midis/<quelle>/<dateiname>` (the catalog fields
+  `quelle` and `dateiname`), reachable raw at
+  `https://raw.githubusercontent.com/pixelmodrecords-design/ohrinator-wrapper/main/midi-archive/midis/<quelle>/<dateiname>`
+  (URL-encode the filename; some contain umlauts) or via GitHub Pages
+  under `https://pixelmodrecords-design.github.io/ohrinator-wrapper/midi-archive/midis/...`.
+  A cast band needs only its 6–8 files.
+- **Casting without the builder:** `midi_fusion.js` runs in Node.
+  Load the catalog, call `archivAuswahl(katalog, wahl, seed, 7)` to
+  draw the band, fetch those files, parse them with `parseMidi`, then
+  `baueMashup(...)` and `baueYaml(...)` produce the song;
+  `creditsKopf(...)` writes the source credits into the YAML header.
+  Genre definitions are `FUSION_GENRES` in the same file.
+- **Rendering only:** a Fusion YAML is self-contained. To render it
+  you need the Python package (`ohrinator_wrapper/`, `catalog.json`,
+  `render_all.py`), not the archive. A shallow or sparse checkout is
+  enough, for example
+  `git clone --depth 1 --filter=blob:none --sparse <repo>` and then
+  `git sparse-checkout set ohrinator_wrapper examples` – or fetch the
+  few package files raw the same way as above.
+- **Credits stay:** whatever you build from archive files carries its
+  sources (author, title, CC0, URL) in the YAML comment header. The
+  Suno brief, by contrast, contains only audible properties – no
+  provenance.
+
 ## What this package is
 
 An LLM-friendly wrapper API around kptnnss's own Python synthesis
