@@ -338,13 +338,15 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    `pt20_and_bells.yaml` (A/B listening sample PT-20 + Church Bells),
    `turbo_extras.yaml` (the 5 turbo voices: kalimba, glockenspiel,
    bassoon, cello, reverse cymbal).
-   `examples/songs/` holds eight full songs composed with this
+   `examples/songs/` holds nine full songs composed with this
    package, as real-world references: `christmas_pop.yaml`
    ("Candlelight and Cocoa", Muse), `leipzig_groove_104.yaml` and
    `connewitz_night_funk.yaml` (Gemini), `katzenlicht.yaml` and
    `keller_funk.yaml` (Claude Haiku), `paris_nuit_2001.yaml`
    (Claude Sonnet), `groovy_funk_groove.yaml` (Grok) and
-   `midnight_cowbell_funk.yaml` (Antigravity), all 2026-12-19/20.
+   `midnight_cowbell_funk.yaml` (Antigravity), all 2026-12-19/20, plus
+   `abendlicht_groove.yaml` (Claude Sonnet, 2026-12-29, from the
+   text-bundle test).
 7. `README.md` – detailed package description for humans,
    including Pydroid instructions.
 8. `MANUAL.md` – the complete English manual: all four usage paths

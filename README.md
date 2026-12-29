@@ -130,7 +130,7 @@ proof-slice/
 ├── examples/pt20_and_bells.yaml   PT-20 + Bells gain listening sample, ~28 s
 ├── examples/turbo_extras.yaml     kalimba/glockenspiel/bassoon/cello/
 │                                  reverse cymbal listening sample, ~25 s
-├── examples/songs/            eight full songs composed with this package
+├── examples/songs/            nine full songs composed with this package
 │   ├── christmas_pop.yaml       "Candlelight and Cocoa" (Muse, 2026-12-19)
 │   ├── leipzig_groove_104.yaml  Leipzig Groove 104 (Gemini, 2026-12-19)
 │   ├── connewitz_night_funk.yaml Connewitz Night Funk (Gemini, 2026-12-19)
@@ -138,7 +138,8 @@ proof-slice/
 │   ├── keller_funk.yaml         Keller-Funk (Claude Haiku, 2026-12-19)
 │   ├── paris_nuit_2001.yaml     Paris Nuit 2001 (Claude Sonnet, 2026-12-19)
 │   ├── groovy_funk_groove.yaml  Groovy Funk Groove (Grok, 2026-12-19)
-│   └── midnight_cowbell_funk.yaml Midnight Cowbell Funk (Antigravity, 2026-12-20)
+│   ├── midnight_cowbell_funk.yaml Midnight Cowbell Funk (Antigravity, 2026-12-20)
+│   └── abendlicht_groove.yaml   Abendlicht Groove (Claude Sonnet, 2026-12-29)
 ├── pydroid_play.py    launcher script for Pydroid (terminal/Run button)
 ├── render_all.py      automatic rendering without the CLI (inbox/ -> rendered/)
 ├── inbox/             put song YAML files here for render_all.py

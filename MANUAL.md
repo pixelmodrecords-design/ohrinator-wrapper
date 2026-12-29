@@ -1317,7 +1317,7 @@ broken example can slip into the package.
 
 ### 8.2 Full example songs
 
-Eight complete songs composed by different LLMs are collected in
+Nine complete songs composed by different LLMs are collected in
 `examples/songs/`, each with a provenance header in the YAML:
 
 | File | Title | Composed by | Date | Notes |
@@ -1330,6 +1330,7 @@ Eight complete songs composed by different LLMs are collected in
 | `paris_nuit_2001.yaml` | Paris Nuit 2001 | Claude Sonnet | 2026-12-19 | French house, G major, 123 BPM, G–C–Am–D, 32 bars |
 | `groovy_funk_groove.yaml` | Groovy Funk Groove | Grok | 2026-12-19 | Final corrected version; Grok rendered, found, and fixed its own syntax error and hot mix |
 | `midnight_cowbell_funk.yaml` | Midnight Cowbell Funk | Antigravity | 2026-12-20 | 106 BPM, valid first try, has `sections`, uses 9 of 11 drum voices plus ghost snare |
+| `abendlicht_groove.yaml` | Abendlicht Groove | Claude Sonnet | 2026-12-29 | From the text-bundle test; 108 BPM, Am–F–C–G, loopable |
 
 Render any of them by copying the YAML into `inbox/` and running
 `render_all.py`, or with the CLI `render` command.
