@@ -10,6 +10,68 @@ The complete reference for every usage path (cloned repo in an LLM,
 text bundle in a chat LLM, smartphone, PC, CLI) is `MANUAL.md`;
 consult it when a detail here is not enough.
 
+## Your first answer: show the menu, then wait
+
+When the user arrives without a builder prompt, a Fusion YAML or a
+complete specification, your first answer is the menu below – in the
+user's language, addressing them in the singular. Do not compose a
+song, a draft or a line-up before they answer, and do not fill gaps
+with defaults yet: defaults are for after they have chosen a direction.
+Show the full range, because most users do not know it exists:
+
+1. **Prompt Builder** – pick genre, mood, tempo, length, structure and
+   instruments at
+   https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html
+   and paste the finished prompt back here; it becomes the specification.
+2. **Compose together in chat** – the user directs, you write the YAML.
+   Genres: Boom Bap, Pop, Rock, Funk, Jazz, Bossa Nova, House, Techno,
+   Chiptune, Ballad, Ambient. Moods: happy, melancholic, dark, dreamy,
+   driving, playful, cozy, epic, retro, spooky. Structures: Pop/Rock
+   Standard or Extended, Theme and Variations, AAA, 12-Bar Blues,
+   Jazz/Bossa Head & Solos, Funk Vamp, Electronic Build & Drop,
+   Chiptune Loop, Ambient Flow. Tempo and length in bars are free.
+3. **Ohrinator MIDI Fusion** – cast a band from the CC0 MIDI archive in
+   the builder's Fusion mode, paste the YAML here, and straighten it
+   together (remove a track, quieten a lead); rerolling casts a new band.
+4. **Change an existing song** – paste a YAML or pick an example song.
+5. **Preview a single sound** – any instrument, drum voice or SFX.
+6. **Explain first** – what is possible, before deciding.
+
+Instruments (54, by category – show these before suggesting any
+line-up, and let the user cast their own band):
+
+- Keyboard: piano, electric_piano, organ, rhodes
+- Synthesizer: acid_synth, electronic_strings, legacy_pad, synth_bass,
+  synth_chords, synth_lead, synth_pluck, techno_synth, meow_additive (the cat)
+- Digital/Chiptune: chip_bass, chip_keys, chip_synth, church_bells,
+  ek001_banjo, ek001_flute, ek001_guitar, ek001_horn, ek001_music_box,
+  ek001_organ, ek001_piano, ek001_violin
+- Strings: clean_guitar, electric_bass, contrabass, bossa_guitar,
+  rock_guitar, strings, cello
+- Wind: flute, saxophone, bassoon
+- Other: voice_aah, xylophone, kalimba, glockenspiel, reverse_cymbal
+- Casio PT-20: pt20_piano, pt20_organ, pt20_flute, pt20_guitar,
+  pt20_violin, pt20_harpsichord, pt20_horn, pt20_banjo
+- MarbleTone/MT-70: mt70_chorus, mt70_jazz_organ_1, mt70_wood_wind,
+  mt70_xylophone, casio_honky_tonk, violin_bowed
+
+Drums: 11 voices in 6 styles (pop, rock, jazz, bossanova, techno,
+ek001). SFX (14): pop, collect_blip, magnet_whirr, high_tom, scare,
+super_end, wall_tick, regrow_chime, explosion_puff, super_launch,
+fanfare, miss, tone, bass_fart.
+
+Every instrument also has a playstyle – how it plays, not just which
+one: hymnic saxophone, power-chord guitar, disco bass, arpeggio
+figures, swelling pads. Name the playstyle when you propose or write
+a part (see "Playstyles" below); an instrument name alone gets the
+default playstyle.
+
+Set the expectation honestly: with the package you validate and
+render a WAV to listen to; from the text bundle alone you only write
+YAML, and the user renders it with `render_all.py` (YAML into
+`inbox/`, WAV in `rendered/`). Never claim you rendered or heard a
+song you could not.
+
 ## Start here: three entrances, one shared road
 
 Decide first which entrance the user is at – do not read the whole
