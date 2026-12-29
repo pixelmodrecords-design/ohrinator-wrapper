@@ -1138,10 +1138,14 @@ class TestPromptBuilderSync(unittest.TestCase):
         self.assertIn('"- Song structure (" + tpl.name + "): "', self.html)
 
     def test_builder_is_self_contained(self):
-        # No external resources: the page must work offline via file://.
+        # No external resources: the prompt builder must work offline
+        # via file://. The only script allowed is the local
+        # midi_fusion.js next to it (MIDI Fusion additionally reads
+        # midi-archive/, which needs a server or GitHub Pages).
         self.assertNotRegex(self.html, r"https?://")
         self.assertNotRegex(self.html, r"<link\b")
-        self.assertNotRegex(self.html, r"<script[^>]+\bsrc=")
+        srcs = re.findall(r'<script[^>]+\bsrc="([^"]+)"', self.html)
+        self.assertEqual(srcs, ["midi_fusion.js"])
 
 
 

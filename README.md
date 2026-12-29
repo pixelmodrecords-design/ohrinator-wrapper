@@ -181,6 +181,20 @@ owner's personal Muse Space "Ohrinator Wrapper-API" (a dashboard
 with a German prompt builder in their Muse app): Muse updates it
 alongside the package, other agents flag changes that affect it.
 
+## Ohrinator MIDI Fusion
+
+The prompt builder has a second mode: **Ohrinator MIDI Fusion**.
+Instead of an LLM composing, a seed casts a band from the CC0 MIDI
+archive in `midi-archive/` (581 files, catalog with author, license
+and source URL per file in `midi-archive/katalog.json`, credits in
+`midi-archive/CREDITS.md`). Pick genre and mood, roll a seed – the
+strongest melody leads, the strongest bass and drums form the rhythm
+section, every drawn file contributes its best part. The result is a
+ready YAML song with the sources in a comment header; save it into
+`inbox/` and render as usual. Genre definitions, structure forms,
+instruments and the renderer are shared with the prompt builder;
+the Fusion logic lives in `midi_fusion.js`.
+
 ## Render without the CLI
 
 No command line needed: put your song YAML files into the

@@ -10,6 +10,167 @@ The complete reference for every usage path (cloned repo in an LLM,
 text bundle in a chat LLM, smartphone, PC, CLI) is `MANUAL.md`;
 consult it when a detail here is not enough.
 
+## Start here: three entrances, one shared road
+
+Decide first which entrance the user is at – do not read the whole
+file before acting. The reference sections at the end are for looking
+things up, not for reading first.
+
+1. **Prompt Builder prompt pasted in** – the user already picked genre,
+   mood, tempo, structure and instruments in `prompt_builder.html`.
+   Treat it as their specification: compose the YAML, validate, render.
+2. **Conversation** – no builder prompt. Follow the conversation guide
+   below, and offer the builder first (next section) unless the user
+   already specified everything or wants a quick one-shot.
+3. **Ohrinator MIDI Fusion** – the user wants a band cast from the CC0
+   MIDI archive (`midi-archive/`, 581 files, catalog in
+   `midi-archive/katalog.json`), or pastes a Fusion YAML. In the
+   builder's MIDI Fusion mode a seed casts 6–8 archive files by role
+   strength; the YAML comes out ready, with the sources in a comment
+   header. Your job then is the shared road: validate, render, present,
+   and edit the YAML when the user asks to straighten something out
+   (remove a track, quieten a lead) – the notation is editable, a
+   reroll is a new band.
+
+All three entrances meet on the shared road: YAML song format,
+rendering without the CLI, presenting the song, offering a Suno demo
+brief. Genre definitions and structure templates are shared between
+builder and Fusion (`midi_fusion.js` holds the Fusion logic and the
+genre list (`FUSION_GENRES`); keep both in sync, see "Keeping the prompt builder in sync").
+
+## First: offer the prompt builder to the user
+
+This package ships a human-facing interface: **`prompt_builder.html`**
+in the project folder, a standalone page (double-click / `file://`,
+offline, no server, no dependencies). It is also hosted publicly at
+https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html – give
+users that link when they do not have the package at hand. There the user picks genre,
+mood, tempo, length in bars (4/8/16-bar steps), a song-structure
+template (Pop/Rock Standard/Extended, Theme and Variations, AAA,
+12-Bar Blues, Jazz/Bossa Head & Solos, Funk Vamp, Electronic
+Build & Drop, Chiptune Loop, Ambient Flow – the genre suggests one,
+each element can be unchecked) and instruments from
+the full catalog – with suggested core line-ups per genre and
+mood-based extra suggestions – and gets a ready-to-paste prompt that
+they copy back into the conversation with you.
+
+**Offer this builder first.** When a user wants a new song and has
+not already specified everything, point them to `prompt_builder.html`
+(local file, or online at https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html)
+before asking your own round of questions: most users are not aware
+of how many options this package has (54 instruments, 6 drum styles,
+14 SFX), and the builder shows them all at a glance. Only skip the
+offer if the user has already given a complete specification, asks
+for a quick one-shot, or explicitly wants to stay in the chat – then
+use the conversation guide below. When the user pastes a builder
+prompt back, treat its choices as their specification and go
+straight to writing, validating and rendering the YAML.
+
+## Conversation guide and dialogue tree
+
+Basic rule: **Do not ask unnecessarily.** What the user does not say,
+you fill with the defaults below and briefly name your choice
+so they can correct it. Only ask if the instruction really cannot be carried out without
+the information, or two very different
+results are equally likely. At most one follow-up question
+per round, then deliver.
+
+### New song
+
+First step: **offer the prompt builder** (`prompt_builder.html`,
+see "First: offer the prompt builder to the user" above) so the user
+sees all options before you start asking. Only if they decline, have
+already specified everything, or want a quick one-shot do you fill
+the gaps yourself with these defaults:
+
+Missing information and defaults:
+
+- **Mood/genre:** default friendly-neutral in major or
+  minor pop (e.g. Am–F–C–G). Only ask if no direction at all is
+  discernible.
+- **Tempo:** default 100–112 BPM. Calm 80–90, driving 120–140.
+- **Length:** default 8–12 bars (loopable). Only longer for a "song" with
+  structure. Whatever you compose, write the `sections` list
+  (name/start_bar/bars) into the YAML so the structure stays
+  readable.
+- **Instruments:** default small band: Rhodes or Piano (chords),
+  electric bass, one melody instrument, drums. Only use the cat (`meow_additive`)
+  if it fits or is wanted – then gladly as the
+  melody.
+- **Drums:** default yes, style matching the genre (`rock`, `pop`,
+  `jazz`, `bossanova`, `techno`, `ek001`), using the full 11-voice
+  kit as the genre allows (rim/cowbell/clap/open hat/toms/crash,
+  not just kick/snare/hat). "Calm/ambient" means
+  rather no drums or very quiet ones.
+- **SFX:** default none. Only on request or if the task sounds like a
+  game/retro; then sparingly (1–3 uses).
+
+Branching: If the user gives a concrete template (melody,
+chord progression, "like X"), adopt it and only fill the gaps.
+If they only give a keyword ("make something dark"), decide yourself
+(minor, low tempo, strings/pad, few drums) and deliver.
+
+### Changing an existing song
+
+1. Read the YAML, find the affected tracks/events.
+2. Only change the desired spot; leave the rest unchanged
+   (determinism: unchanged parts sound the same).
+3. Validate, render, briefly name the difference.
+For "louder/quieter": first track `gain`, then velocity. For
+"sound different": swap the instrument (catalog ID), do not touch the engine's
+gains.
+
+### Previewing a single sound
+
+`preview instrument|sfx|drum` (commands above). Note/pitch/style from
+the instruction; defaults: note C4, velocity 2, SFX pitch 0,
+drum style `pop`. On the phone, the Pydroid section applies.
+
+### Fixing errors
+
+- Validation error: read path + message, correct the YAML.
+- Unknown instrument/SFX: look up the ID in the catalog, suggest a similar
+  ID instead of inventing one.
+- No playback backend: pass the message including the `tried:` lines on to the
+  user and check the Pydroid section – the WAV
+  is in `generated/` and can be played manually.
+
+### After presenting a finished song: offer a Suno demo brief
+
+Wrapper songs make good demos for Suno songs. If the YAML has a
+`sections` list, read the structure (names, start bars, bar
+counts) from there; only reconstruct it from the events if the
+song has no sections. That is why you note sections while
+composing. After presenting a
+finished song, ask at the end whether the user also wants the
+**structure and instrumentation as a Suno demo brief**. Only produce
+it if they say yes. The brief contains:
+
+- Title, genre, key, BPM and chord progression
+- The sections with bar counts (from the YAML `sections` list if
+  present), as Suno metatags in square brackets
+  on their own lines (e.g. `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`,
+  `[Chorus]`, `[Bridge]`, `[Drop]`, `[Outro]`), ready to paste into
+  Suno's lyrics field
+- Per section: which instruments play, in which playstyle, and what
+  they do (e.g. "Rhodes chops, disco bass enters, full drum kit with
+  open hats"). Name the playstyle next to every instrument, with its
+  negation where a default would otherwise take over (see Playstyles)
+- A ready-to-copy Suno style prompt describing genre, mood,
+  instrumentation and tempo
+
+Note in the brief that Suno treats the tags as guidance, not exact
+timing, so section lengths there are approximate.
+
+### Playback: phone or PC?
+
+- **PC:** `play`/`preview` directly; backend order is
+  jnius/MediaPlayer → androidhelper → pygame.mixer → Android intent
+  (`am`) → desktop players (ffplay, mpv, aplay, paplay, afplay,
+  termux-media-player). Whatever is found, plays.
+- **Phone (Pydroid):** see the next section. In short: the terminal
+  only renders, playback is via the Run button.
+
 ## What this package is
 
 An LLM-friendly wrapper API around kptnnss's own Python synthesis
@@ -39,34 +200,6 @@ pygame-free; only playback on the phone optionally uses
 Architecture in brief: catalog/schema (JSON) → YAML song → strict
 validation → renderer (mixer, peak normalization) → WAV + report.
 Playback is always render-then-play, no real-time synthesis.
-
-## First: offer the prompt builder to the user
-
-This package ships a human-facing interface: **`prompt_builder.html`**
-in the project folder, a standalone page (double-click / `file://`,
-offline, no server, no dependencies). It is also hosted publicly at
-https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html – give
-users that link when they do not have the package at hand. There the user picks genre,
-mood, tempo, length in bars (4/8/16-bar steps), a song-structure
-template (Pop/Rock Standard/Extended, Theme and Variations, AAA,
-12-Bar Blues, Jazz/Bossa Head & Solos, Funk Vamp, Electronic
-Build & Drop, Chiptune Loop, Ambient Flow – the genre suggests one,
-each element can be unchecked) and instruments from
-the full catalog – with suggested core line-ups per genre and
-mood-based extra suggestions – and gets a ready-to-paste prompt that
-they copy back into the conversation with you.
-
-**Offer this builder first.** When a user wants a new song and has
-not already specified everything, point them to `prompt_builder.html`
-(local file, or online at https://pixelmodrecords-design.github.io/ohrinator-wrapper/prompt_builder.html)
-before asking your own round of questions: most users are not aware
-of how many options this package has (54 instruments, 6 drum styles,
-14 SFX), and the builder shows them all at a glance. Only skip the
-offer if the user has already given a complete specification, asks
-for a quick one-shot, or explicitly wants to stay in the chat – then
-use the conversation guide below. When the user pastes a builder
-prompt back, treat its choices as their specification and go
-straight to writing, validating and rendering the YAML.
 
 ## Rendering without the CLI: render_all.py
 
@@ -127,6 +260,13 @@ YAML into `inbox/`, run `render_all.py`, the WAV appears in
    (created automatically, files are kept).
 12. `pydroid_play.py` – launcher script for playback on the phone
     (see the Pydroid section).
+13. `midi_fusion.js` – Ohrinator MIDI Fusion logic (archive selection,
+    casting, song form, YAML output) plus the shared genre list.
+    Loaded by `prompt_builder.html`; also runs in Node for tests.
+14. `midi-archive/` – the CC0 MIDI archive: 581 files in `midis/`
+    (by source), `katalog.json` with author/license/URL and measured
+    role strengths per file, `CREDITS.md`. All CC0, individually
+    checked; generated YAMLs carry their sources in a comment header.
 
 ## Quick start
 
@@ -322,6 +462,99 @@ tracks:
 - **`generated/` folder:** `play`/`preview` put their WAVs there
   and do not delete them. `render` writes exactly to the `-o` path.
 
+## Workflow – checklist for every task
+
+1. **Understand the instruction.** If something essential is missing, ask (see
+   conversation guide) – but only what you cannot sensibly fill
+   with defaults.
+2. **Check the catalog.** Instruments/drums/SFX only with IDs from
+   `catalog.json` or the `catalog` output. When in doubt, look it up,
+   do not guess.
+3. **Write the YAML.** Save it as a file (e.g. next to the examples
+   or in the project folder), descriptive `title`, set `seed`,
+   and note the intended structure in the `sections` list while
+   composing. Decide a playstyle per track (see Playstyles above)
+   and put it in the track name.
+4. **Validate:**
+
+   ```
+   python -m ohrinator_wrapper validate my_song.yaml
+   ```
+
+   On error: read the path in the message (`tracks[2].events[5]`
+   means third track, sixth event), correct exactly there,
+   validate again. Do not keep guessing until it goes through –
+   the message says what is wrong.
+5. **Render** with a report:
+
+   ```
+   python -m ohrinator_wrapper render my_song.yaml -o out/my_song.wav --report out/my_song.report.json
+   ```
+
+6. **Read the report:** duration, peak, normalization gain, RMS,
+   track overview, sections with start times. Plausible? (Duration vs. bar count/BPM, mix not
+   clipping.)
+7. **Present the result:** WAV (or MP3, if you create one)
+   plus a short description: instrumentation, tempo, length, what the user
+   will hear. Commands for playing it themselves in their own code blocks.
+8. **Work in the feedback:** change the YAML, back to
+   step 4. Small change = small YAML change, do not rewrite
+   the whole song.
+9. **If you changed the package itself** (not just a song):
+   keep the prompt builder, the docs and – if you can reach it –
+   the owner's Muse Space in sync – next section.
+
+## Keeping the prompt builder in sync
+
+`prompt_builder.html` is part of the package, not an accessory.
+It embeds the catalog (instrument, drum-style and SFX IDs) so it can
+run offline via `file://`, and its genre/mood suggestions, prompt
+texts and rules mirror what this file and the README describe.
+
+**Rule for every change to functionality:** whoever adds or changes
+instruments, drum styles/voices, SFX, song-format fields, options or
+rules updates, in the same change:
+
+- `prompt_builder.html` (embedded catalog data, suggestions,
+  generated prompt text) and `midi_fusion.js` (genre list, Fusion
+  forms and casting – the genre definitions are shared, change both),
+- `render_all.py` (the no-CLI inbox workflow, if paths, output
+  folders or messages change),
+- `catalog.json` and `schema.json` (regenerate if the code changed),
+- `AGENTS.md`, `README.md` and `MANUAL.md` (counts, rules, examples,
+  catalog appendix, test count),
+- the owner's Muse Space (see below), if you can reach it.
+
+The owner also maintains a personal Muse Space named
+"Ohrinator Wrapper-API" in their Muse app: a dashboard with a
+German prompt builder that mirrors this package (counts and test
+numbers, builder features such as the `sections` list in generated
+prompts, the example song list). It is not part of this repository
+and no test can guard it, so it drifts unless someone updates it.
+
+- If you are Muse working in the owner's app, update that Space in
+  the same change whenever functionality, counts or the example
+  songs change – same rule as for `prompt_builder.html`.
+- If you are any other agent, you cannot edit the Space. Document
+  your change clearly enough that the owner (or their Muse) can
+  update it afterwards, and say in your report when a change
+  affects what the Space shows.
+
+The test suite guards this: `TestPromptBuilderSync` in
+`tests/test_wrapper.py` fails if the builder's embedded IDs drift
+from `catalog.json` or a genre/mood suggestion references an unknown
+instrument, and `TestManualSync` fails if the `MANUAL.md` catalog
+appendix IDs drift from `catalog.json` or the manual link/sync-rule
+entry disappears. Run the tests before calling a package change done:
+
+```
+python3 -m unittest discover -s tests
+```
+
+This applies to you as well: if you extend this package in a
+session, the builder evolves with it – never leave it describing
+yesterday's package.
+
 ## Playstyles: how an instrument plays, not just which one
 
 Choosing an instrument is only half the decision. The other half is its
@@ -465,203 +698,6 @@ default would otherwise take over: "xylophone, slow dripping single notes
 with pauses, no fast stabs", "saxophone lead, hymnic, long notes and wide
 leaps, no runs". An instrument named without a playstyle will be played
 in the receiving system's default style.
-
-## Workflow – checklist for every task
-
-1. **Understand the instruction.** If something essential is missing, ask (see
-   conversation guide) – but only what you cannot sensibly fill
-   with defaults.
-2. **Check the catalog.** Instruments/drums/SFX only with IDs from
-   `catalog.json` or the `catalog` output. When in doubt, look it up,
-   do not guess.
-3. **Write the YAML.** Save it as a file (e.g. next to the examples
-   or in the project folder), descriptive `title`, set `seed`,
-   and note the intended structure in the `sections` list while
-   composing. Decide a playstyle per track (see Playstyles above)
-   and put it in the track name.
-4. **Validate:**
-
-   ```
-   python -m ohrinator_wrapper validate my_song.yaml
-   ```
-
-   On error: read the path in the message (`tracks[2].events[5]`
-   means third track, sixth event), correct exactly there,
-   validate again. Do not keep guessing until it goes through –
-   the message says what is wrong.
-5. **Render** with a report:
-
-   ```
-   python -m ohrinator_wrapper render my_song.yaml -o out/my_song.wav --report out/my_song.report.json
-   ```
-
-6. **Read the report:** duration, peak, normalization gain, RMS,
-   track overview, sections with start times. Plausible? (Duration vs. bar count/BPM, mix not
-   clipping.)
-7. **Present the result:** WAV (or MP3, if you create one)
-   plus a short description: instrumentation, tempo, length, what the user
-   will hear. Commands for playing it themselves in their own code blocks.
-8. **Work in the feedback:** change the YAML, back to
-   step 4. Small change = small YAML change, do not rewrite
-   the whole song.
-9. **If you changed the package itself** (not just a song):
-   keep the prompt builder, the docs and – if you can reach it –
-   the owner's Muse Space in sync – next section.
-
-## Keeping the prompt builder in sync
-
-`prompt_builder.html` is part of the package, not an accessory.
-It embeds the catalog (instrument, drum-style and SFX IDs) so it can
-run offline via `file://`, and its genre/mood suggestions, prompt
-texts and rules mirror what this file and the README describe.
-
-**Rule for every change to functionality:** whoever adds or changes
-instruments, drum styles/voices, SFX, song-format fields, options or
-rules updates, in the same change:
-
-- `prompt_builder.html` (embedded catalog data, suggestions,
-  generated prompt text),
-- `render_all.py` (the no-CLI inbox workflow, if paths, output
-  folders or messages change),
-- `catalog.json` and `schema.json` (regenerate if the code changed),
-- `AGENTS.md`, `README.md` and `MANUAL.md` (counts, rules, examples,
-  catalog appendix, test count),
-- the owner's Muse Space (see below), if you can reach it.
-
-The owner also maintains a personal Muse Space named
-"Ohrinator Wrapper-API" in their Muse app: a dashboard with a
-German prompt builder that mirrors this package (counts and test
-numbers, builder features such as the `sections` list in generated
-prompts, the example song list). It is not part of this repository
-and no test can guard it, so it drifts unless someone updates it.
-
-- If you are Muse working in the owner's app, update that Space in
-  the same change whenever functionality, counts or the example
-  songs change – same rule as for `prompt_builder.html`.
-- If you are any other agent, you cannot edit the Space. Document
-  your change clearly enough that the owner (or their Muse) can
-  update it afterwards, and say in your report when a change
-  affects what the Space shows.
-
-The test suite guards this: `TestPromptBuilderSync` in
-`tests/test_wrapper.py` fails if the builder's embedded IDs drift
-from `catalog.json` or a genre/mood suggestion references an unknown
-instrument, and `TestManualSync` fails if the `MANUAL.md` catalog
-appendix IDs drift from `catalog.json` or the manual link/sync-rule
-entry disappears. Run the tests before calling a package change done:
-
-```
-python3 -m unittest discover -s tests
-```
-
-This applies to you as well: if you extend this package in a
-session, the builder evolves with it – never leave it describing
-yesterday's package.
-
-## Conversation guide and dialogue tree
-
-Basic rule: **Do not ask unnecessarily.** What the user does not say,
-you fill with the defaults below and briefly name your choice
-so they can correct it. Only ask if the instruction really cannot be carried out without
-the information, or two very different
-results are equally likely. At most one follow-up question
-per round, then deliver.
-
-### New song
-
-First step: **offer the prompt builder** (`prompt_builder.html`,
-see "First: offer the prompt builder to the user" above) so the user
-sees all options before you start asking. Only if they decline, have
-already specified everything, or want a quick one-shot do you fill
-the gaps yourself with these defaults:
-
-Missing information and defaults:
-
-- **Mood/genre:** default friendly-neutral in major or
-  minor pop (e.g. Am–F–C–G). Only ask if no direction at all is
-  discernible.
-- **Tempo:** default 100–112 BPM. Calm 80–90, driving 120–140.
-- **Length:** default 8–12 bars (loopable). Only longer for a "song" with
-  structure. Whatever you compose, write the `sections` list
-  (name/start_bar/bars) into the YAML so the structure stays
-  readable.
-- **Instruments:** default small band: Rhodes or Piano (chords),
-  electric bass, one melody instrument, drums. Only use the cat (`meow_additive`)
-  if it fits or is wanted – then gladly as the
-  melody.
-- **Drums:** default yes, style matching the genre (`rock`, `pop`,
-  `jazz`, `bossanova`, `techno`, `ek001`), using the full 11-voice
-  kit as the genre allows (rim/cowbell/clap/open hat/toms/crash,
-  not just kick/snare/hat). "Calm/ambient" means
-  rather no drums or very quiet ones.
-- **SFX:** default none. Only on request or if the task sounds like a
-  game/retro; then sparingly (1–3 uses).
-
-Branching: If the user gives a concrete template (melody,
-chord progression, "like X"), adopt it and only fill the gaps.
-If they only give a keyword ("make something dark"), decide yourself
-(minor, low tempo, strings/pad, few drums) and deliver.
-
-### Changing an existing song
-
-1. Read the YAML, find the affected tracks/events.
-2. Only change the desired spot; leave the rest unchanged
-   (determinism: unchanged parts sound the same).
-3. Validate, render, briefly name the difference.
-For "louder/quieter": first track `gain`, then velocity. For
-"sound different": swap the instrument (catalog ID), do not touch the engine's
-gains.
-
-### Previewing a single sound
-
-`preview instrument|sfx|drum` (commands above). Note/pitch/style from
-the instruction; defaults: note C4, velocity 2, SFX pitch 0,
-drum style `pop`. On the phone, the Pydroid section applies.
-
-### Fixing errors
-
-- Validation error: read path + message, correct the YAML.
-- Unknown instrument/SFX: look up the ID in the catalog, suggest a similar
-  ID instead of inventing one.
-- No playback backend: pass the message including the `tried:` lines on to the
-  user and check the Pydroid section – the WAV
-  is in `generated/` and can be played manually.
-
-### After presenting a finished song: offer a Suno demo brief
-
-Wrapper songs make good demos for Suno songs. If the YAML has a
-`sections` list, read the structure (names, start bars, bar
-counts) from there; only reconstruct it from the events if the
-song has no sections. That is why you note sections while
-composing. After presenting a
-finished song, ask at the end whether the user also wants the
-**structure and instrumentation as a Suno demo brief**. Only produce
-it if they say yes. The brief contains:
-
-- Title, genre, key, BPM and chord progression
-- The sections with bar counts (from the YAML `sections` list if
-  present), as Suno metatags in square brackets
-  on their own lines (e.g. `[Intro]`, `[Verse 1]`, `[Pre-Chorus]`,
-  `[Chorus]`, `[Bridge]`, `[Drop]`, `[Outro]`), ready to paste into
-  Suno's lyrics field
-- Per section: which instruments play, in which playstyle, and what
-  they do (e.g. "Rhodes chops, disco bass enters, full drum kit with
-  open hats"). Name the playstyle next to every instrument, with its
-  negation where a default would otherwise take over (see Playstyles)
-- A ready-to-copy Suno style prompt describing genre, mood,
-  instrumentation and tempo
-
-Note in the brief that Suno treats the tags as guidance, not exact
-timing, so section lengths there are approximate.
-
-### Playback: phone or PC?
-
-- **PC:** `play`/`preview` directly; backend order is
-  jnius/MediaPlayer → androidhelper → pygame.mixer → Android intent
-  (`am`) → desktop players (ffplay, mpv, aplay, paplay, afplay,
-  termux-media-player). Whatever is found, plays.
-- **Phone (Pydroid):** see the next section. In short: the terminal
-  only renders, playback is via the Run button.
 
 ## Pydroid/Android – specifics
 

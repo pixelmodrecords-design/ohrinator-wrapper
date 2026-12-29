@@ -75,17 +75,24 @@
 </header>
 <main>
   <section>
-    <h2>1. Genre <span class="hint">– sets tempo, drum style and a core line-up as a suggestion</span></h2>
-    <div class="chips" id="genres"></div>
+    <h2>Mode</h2>
+    <div class="chips" id="modeSwitch">
+      <button type="button" class="chip" data-mode="prompt" aria-pressed="true">Prompt Builder – an LLM composes</button>
+      <button type="button" class="chip" data-mode="fusion" aria-pressed="false">Ohrinator MIDI Fusion – a band is cast from the archive</button>
+    </div>
+  </section>
+  <section>
+    <h2>1. Genre &amp; mood <span class="hint">– genre sets tempo, drum style and a core line-up as a suggestion; mood marks extra instruments with a <span class="star">★</span> below</span></h2>
+    <div class="row">
+      <label for="genreSelect">Genre</label>
+      <select id="genreSelect" style="flex:1;min-width:140px"></select>
+      <label for="moodSelect">Mood</label>
+      <select id="moodSelect" style="flex:1;min-width:140px"></select>
+    </div>
   </section>
 
   <section>
-    <h2>2. Mood <span class="hint">– pick any number; matching extra instruments get a <span class="star">★</span> below</span></h2>
-    <div class="chips" id="moods"></div>
-  </section>
-
-  <section>
-    <h2>3. Tempo &amp; length</h2>
+    <h2>2. Tempo, length &amp; structure</h2>
     <div class="row">
       <label for="tempo">Tempo</label>
       <input type="range" id="tempo" min="60" max="160" step="1" value="104">
@@ -115,8 +122,36 @@
     <p class="warn hidden" id="structureWarning" role="status"></p>
   </section>
 
+  <div id="fusionPanel" hidden>
   <section>
-    <h2>4. Instruments <span class="hint">– suggested core line-up pre-selected, add or remove freely</span></h2>
+    <h2>3. Cast the band <span class="hint">– genre, mood, tempo, length and structure above apply to both modes</span></h2>
+    <p class="muted">6 to 8 files from the CC0 MIDI archive (<code>midi-archive/</code>)
+    are cast as a band: strongest melody leads, strongest bass and drums form
+    the rhythm section, every file contributes its best part. Out comes a ready
+    YAML song with the sources in a comment header – save it into
+    <code>inbox/</code> and run <code>render_all.py</code>.</p>
+    <div class="row">
+      <label for="fusionSeed">Seed</label>
+      <input type="number" id="fusionSeed" value="42" style="width:110px">
+      <button type="button" class="ghost" id="fusionReroll">🎲 Reroll</button>
+      <button type="button" class="primary" id="fusionBuild">Cast the band</button>
+      <span class="muted" id="fusionStatus" role="status"></span>
+    </div>
+    <div id="fusionBand" style="margin-top:14px"></div>
+  </section>
+  <section>
+    <h2>Your YAML</h2>
+    <textarea id="fusionYaml" readonly style="min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;width:100%" placeholder="Cast the band and the YAML song appears here."></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="fusionCopy">Copy YAML</button>
+      <button type="button" class="ghost" id="fusionDownload">Download YAML</button>
+      <span class="muted" id="fusionCopyMsg" role="status"></span>
+    </div>
+  </section>
+  </div>
+  <div id="promptPanel">
+  <section>
+    <h2>3. Instruments <span class="hint">– suggested core line-up pre-selected, add or remove freely</span></h2>
     <div class="row">
       <input type="search" id="instSearch" placeholder="Search instruments…" aria-label="Search instruments" style="flex:1;min-width:180px">
       <span class="muted"><span id="instCount">0</span> selected</span>
@@ -126,7 +161,7 @@
   </section>
 
   <section>
-    <h2>5. Drums, SFX &amp; your idea</h2>
+    <h2>4. Drums, SFX &amp; your idea</h2>
     <div class="row">
       <label for="drumStyle">Drum style</label>
       <select id="drumStyle"></select>
@@ -142,7 +177,7 @@
   </section>
 
   <section>
-    <h2>6. Who gets the prompt?</h2>
+    <h2>5. Who gets the prompt?</h2>
     <div class="chips" id="targets">
       <button type="button" class="chip" data-target="package" aria-pressed="true">LLM with the package (validates &amp; renders)</button>
       <button type="button" class="chip" data-target="chat" aria-pressed="false">Chat LLM without code access (YAML only)</button>
@@ -157,6 +192,7 @@
       <span class="muted" id="copyMsg" role="status"></span>
     </div>
   </section>
+  </div>
 </main>
 <footer>
   Part of the Ohrinator Wrapper package by kptnnss (MIT). Instrument, drum and SFX IDs
@@ -174,6 +210,7 @@ const SFX = [{"id": "pop", "description": "Burst: noise pop with falling sine"},
 
 const GENRES = [
   {name:"Pop",        structure:"pop_standard",        bpm:104, drums:"pop",       sfx:"sparing", core:["piano","electric_bass","clean_guitar","strings"]},
+  {name:"Boom Bap",    structure:"pop_standard",        bpm:88,  drums:"pop",       sfx:"sparing", core:["electric_piano","synth_bass","synth_pluck","legacy_pad"]},
   {name:"Rock",       structure:"pop_standard",       bpm:124, drums:"rock",      sfx:"none",    core:["rock_guitar","electric_bass","organ","clean_guitar"]},
   {name:"Funk",       structure:"funk_vamp",       bpm:104, drums:"pop",       sfx:"sparing", core:["rhodes","electric_bass","clean_guitar","synth_lead","saxophone"]},
   {name:"Jazz",       structure:"head_solos",       bpm:96,  drums:"jazz",      sfx:"none",    core:["rhodes","contrabass","piano","saxophone"]},
@@ -339,15 +376,28 @@ function chip(text, pressed, onClick){
   return b;
 }
 function renderGenres(){
-  $("genres").replaceChildren(...GENRES.map(g =>
-    chip(g.name, g === state.genre, () => applyGenre(g))));
+  const sel = $("genreSelect");
+  if (!sel.options.length){
+    GENRES.forEach(g => { const o = document.createElement("option");
+      o.value = g.name; o.textContent = g.name; sel.appendChild(o); });
+    sel.addEventListener("change", () =>
+      applyGenre(GENRES.find(g => g.name === sel.value)));
+  }
+  sel.value = state.genre.name;
 }
 function renderMoods(){
-  $("moods").replaceChildren(...MOODS.map(m =>
-    chip(m.name, state.moods.has(m.name), () => {
-      state.moods.has(m.name) ? state.moods.delete(m.name) : state.moods.add(m.name);
-      renderMoods(); renderInstruments(); update();
-    })));
+  const sel = $("moodSelect");
+  if (!sel.options.length){
+    const none = document.createElement("option");
+    none.value = ""; none.textContent = "any mood"; sel.appendChild(none);
+    MOODS.forEach(m => { const o = document.createElement("option");
+      o.value = m.name; o.textContent = m.name; sel.appendChild(o); });
+    sel.addEventListener("change", () => {
+      state.moods = sel.value ? new Set([sel.value]) : new Set();
+      renderInstruments(); update();
+    });
+  }
+  sel.value = [...state.moods][0] || "";
 }
 function suggestedExtras(){
   const s = new Set();
@@ -590,6 +640,73 @@ $("copyBtn").addEventListener("click", async () => {
 
 renderGenres(); renderMoods(); renderInstruments(); setSfx(state.sfx);
 renderStructureElements(); update();
+</script>
+
+<script src="midi_fusion.js"></script>
+<script>
+"use strict";
+(function(){
+  const $=id=>document.getElementById(id);
+  let katalog=null;
+  const MOOD_MAP={happy:"fröhlich",melancholic:"melancholisch",dark:"düster",
+    dreamy:"verträumt",playful:"verspielt",epic:"episch",spooky:"düster",
+    retro:"verspielt",cozy:"verträumt",driving:"aggressiv"};
+  const FORM_MAP={pop_standard:"standard",pop_extended:"standard",theme_variations:"standard",
+    aaa:"aaa",blues12:"standard",head_solos:"head_solos",funk_vamp:"funk_vamp",
+    build_drop:"build_drop",chiptune_loop:"chiptune_loop",ambient_flow:"ambient_flow"};
+  document.querySelectorAll("#modeSwitch .chip").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll("#modeSwitch .chip").forEach(b=>b.setAttribute("aria-pressed",b===btn?"true":"false"));
+      const fusion=btn.dataset.mode==="fusion";
+      $("fusionPanel").hidden=!fusion; $("promptPanel").hidden=fusion;
+    });
+  });
+  $("fusionReroll").addEventListener("click",()=>{$("fusionSeed").value=Math.floor(Math.random()*100000);});
+  $("fusionBuild").addEventListener("click",async()=>{
+    const status=$("fusionStatus");
+    try{
+      status.textContent="Loading catalog…";
+      if(!katalog)katalog=await (await fetch("midi-archive/katalog.json")).json();
+      const genre=genreNachName(state.genre.name);
+      const mood=[...state.moods].map(m=>MOOD_MAP[m]).find(Boolean)||"egal";
+      const wahl={genre:genre.name,stimmung:mood,tempo:"egal",dichte:"egal"};
+      const seed=Number($("fusionSeed").value)||42;
+      const {auswahl}=archivAuswahl(katalog,wahl,seed,7);
+      const dateien=[];
+      for(const a of auswahl){
+        status.textContent="Loading "+a.eintrag.dateiname+"…";
+        const url="midi-archive/midis/"+a.eintrag.quelle+"/"+encodeURIComponent(a.eintrag.dateiname);
+        const resp=await fetch(url);
+        if(!resp.ok)throw new Error("Archive file not reachable: "+a.eintrag.dateiname);
+        const info=parseMidi(new Uint8Array(await resp.arrayBuffer()),a.eintrag.dateiname);
+        info.gewaehlt=true; dateien.push(info);
+      }
+      const erg=baueMashup(dateien,{seed,jitter:true,bpmModus:"fest",bpm:state.tempo,
+        takteFaktor:Math.min(2,Math.max(0.5,state.bars/48)),
+        form:FORM_MAP[state.structure]||genre.form,
+        drumStil:genre.drums==="none"?"rock":genre.drums,
+        drums:genre.drums==="none"?"aus":"fremd",genreCore:genre.core,leadFaktor:genre.leadFaktor});
+      const idee=$("idea").value.trim();
+      const titel=idee||("Ohrinator MIDI Fusion "+genre.name+" Seed "+seed);
+      erg.yaml=creditsKopf(auswahl,erg.casting,wahl,seed)+baueYaml(erg,titel);
+      $("fusionBand").innerHTML="<p class=\"muted\">"+erg.bpm+" BPM · "+erg.tonart+" · "+
+        erg.sections.map(s=>s.name.split(" (")[0]).join(" → ")+"</p>"+
+        erg.casting.map(c=>{const a=auswahl.find(x=>x.eintrag.dateiname===c.datei);
+          const e=a?a.eintrag:{};
+          return "<div><strong>"+c.rolle+":</strong> "+(e.autor?e.autor+" — ":"")+(e.titel||c.datei)+"</div>";}).join("");
+      $("fusionYaml").value=erg.yaml;
+      status.textContent="Done – save the YAML into inbox/ and run render_all.py.";
+    }catch(err){status.textContent="Error: "+err.message+
+      " (MIDI Fusion needs the midi-archive/ folder next to this page – on GitHub Pages it is already there.)";}
+  });
+  $("fusionCopy").addEventListener("click",async()=>{
+    await navigator.clipboard.writeText($("fusionYaml").value);
+    $("fusionCopyMsg").textContent="Copied.";});
+  $("fusionDownload").addEventListener("click",()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([$("fusionYaml").value],{type:"text/yaml"}));
+    a.download="midi-fusion.yaml";a.click();});
+})();
 </script>
 </body>
 </html>

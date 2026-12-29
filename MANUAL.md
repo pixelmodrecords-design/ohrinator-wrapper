@@ -572,6 +572,27 @@ and the target-specific workflow or format rules.
 
 ---
 
+## 3a. Ohrinator MIDI Fusion
+
+The prompt builder's second mode casts a band from the CC0 MIDI
+archive instead of asking an LLM to compose. The archive lives in
+`midi-archive/`: 581 MIDI files under `midis/` (by source), the
+catalog `katalog.json` (author, license, source URL, tempo, key and
+measured role strengths per file) and `CREDITS.md`. Every file is
+CC0 and was checked individually.
+
+Pick a genre and a mood and roll a seed. An anchor file sets key and
+tempo direction; 6–8 files are drawn by role strength and key/tempo
+compatibility, then cast: strongest melody leads, strongest bass and
+drums form the rhythm section, every drawn file contributes its best
+part. Genre sets the tempo window, drum style, core line-up, song
+form and lead weight – the same genre definitions the prompt builder
+uses. The output is a ready YAML song with the sources in a comment
+header; save it into `inbox/` and render with `render_all.py` as
+usual. Rerolling the seed casts a new band; editing the YAML
+(removing a track, quietening a lead) straightens a song that almost
+works. The logic lives in `midi_fusion.js` and also runs in Node.
+
 ## 4. The YAML song format
 
 ### 4.1 Complete example
